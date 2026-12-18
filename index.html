@@ -61,6 +61,7 @@ aside{border-left:1px solid var(--line);overflow-y:auto}
 .thumb{width:84px;height:64px;border-radius:8px;background:var(--card) center/cover;display:grid;place-items:center;color:var(--mut);font-size:12px;border:1px solid var(--line)}
 .row b{font-size:18px}
 .row small{display:block;color:var(--mut);font-size:14px}
+.pdate{display:block;font-size:13px;color:var(--mut);margin-top:2px}
 .score{font-size:13px;color:var(--mut)}
 .score i{font-style:normal;color:var(--acc2);font-weight:600}
 .empty{padding:20px;color:var(--mut)}
@@ -98,6 +99,7 @@ dialog .bar{grid-column:1/-1;display:flex;gap:8px;justify-content:end;flex-wrap:
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;display:none;z-index:2000}
 textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.twof{position:absolute;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:#0007;color:#fff;font-weight:600;font-size:17px;opacity:0;pointer-events:none;transition:opacity .2s}.twof.on{opacity:1}
 </style>
 </head>
 <body>
@@ -209,7 +211,10 @@ const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clear
 
 // ---------- Callejero real (calles.js) ----------
 const FM=[41.3927,2.1445], GP=[41.3993,2.1529];
-const map=L.map('map',{zoomControl:true,attributionControl:false,doubleClickZoom:false,minZoom:13,maxZoom:19,maxBounds:[[41.348,2.080],[41.437,2.220]],zoomSnap:.25,maxBoundsViscosity:.8,preferCanvas:false}).setView([41.3962,2.1480],16);
+const MOBIL=matchMedia('(max-width:860px)').matches;
+const map=L.map('map',{zoomControl:!MOBIL,dragging:!MOBIL,attributionControl:false,doubleClickZoom:false,minZoom:13,maxZoom:19,maxBounds:[[41.348,2.080],[41.437,2.220]],zoomSnap:.25,maxBoundsViscosity:.8,preferCanvas:false}).setView([41.3962,2.1480],16);
+if(MOBIL){const h=document.createElement('div');h.className='twof';h.textContent='Fes servir dos dits per moure el mapa';map.getContainer().appendChild(h);let t;
+  map.getContainer().addEventListener('touchmove',e=>{if(e.touches.length===1){h.classList.add('on');clearTimeout(t);t=setTimeout(()=>h.classList.remove('on'),1200)}else h.classList.remove('on')},{passive:true});}
 map.createPane('lbl').style.zIndex=450;map.getPane('lbl').style.pointerEvents='none';
 const rend=L.svg({padding:.6});
 (window.AREAS||[]).forEach(a=>L.polygon(a.p,{className:'ar-'+a.t,stroke:false,fillOpacity:1,interactive:false,renderer:rend}).addTo(map));
@@ -278,6 +283,8 @@ function inZone(lat,lon){
 let mine=store.get('mios',[]);
 let estado=store.get('estado',{}); // id -> 'fav' | 'desc'
 let fotos=store.get('fotos',{});   // id -> [dataURL]
+const fDia=d=>{const[y,m,dd]=String(d).split('-');return y&&m&&dd?`${+dd}/${+m}/${y}`:''};
+const dataAnunci=p=>p.publicat?`Publicat el ${fDia(p.publicat)}`:p.actualitzat?`Actualitzat el ${fDia(p.actualitzat)}`:(p.nou||p.visto)?`Trobat el ${fDia(p.nou||p.visto)}`:'';
 const pics=p=>[...(p.fotos||[]),...(fotos[p.id]||[])]; // fotos del anuncio + subidas
 let sel=location.hash.slice(1)||null, placing=null;
 const all=()=>[...window.PISOS,...mine];
@@ -327,7 +334,7 @@ function lista(rows){
       <span>${esNou(p)?'<i class="nou">NOU</i>':''}<b>${esc(eur(p.precio))}</b>${estado[p.id]==='fav'?' ★':''}
       <small>${esc(p.m2)} m² · ${esc(p.hab)} hab. · ${esc(p.banos)} banys · ${p.planta!=null?esc(p.planta)+'a':'planta ?'}</small>
       <small>${esc(p.zona)}</small>
-      <span class="score">Compleix <i>${s.ok} de ${s.tot}</i> requisits</span></span></button>`}).join('')}
+      <span class="score">Compleix <i>${s.ok} de ${s.tot}</i> requisits</span>${dataAnunci(p)?`<span class="pdate">${dataAnunci(p)}</span>`:''}</span></button>`}).join('')}
     </div>`;
   $('side').querySelectorAll('.row').forEach(b=>b.onclick=()=>open(b.dataset.id));
 }

@@ -1,5 +1,6 @@
 // Selecció de pisos. Cada recerca nova afegeix o actualitza entrades aquí. Textos en català.
 // fotos: totes les fotos de l'anunci. planos: plànols ([] = no en té). videos: [{tipus: mp4|youtube|vimeo|tour, url}].
+// publicat: data de publicació de l'anunci; actualitzat: última actualització (yaencontre no dona la de publicació).
 // nou: data en què el pis va aparèixer per primer cop (la web el marca «NOU» 3 dies).
 // approx: true = l'anunci no dona el carrer; el cercle marca la zona probable.
 window.BUSQUEDA = {
@@ -30,6 +31,7 @@ window.PISOS = [
     agencia: "Engel & Völkers Barcelona (ref. W-04CFB5)",
     url: "https://www.yaencontre.com/venta/piso/inmueble-51945-113298502",
     visto: "2026-12-17",
+    actualitzat: "2026-12-15",
     extras: ["Terrassa coberta recuperable","Calefacció de gas natural","Edifici de 1966","Certificat energètic G","Rebaixa de preu","Sense plànol; tour virtual a floorfy.com/tour/2780103"],
     descripcion: "Pis de quatre dormitoris pendent de reforma. Sala d'estar-menjador amb llar de foc i una terrassa coberta que es podria recuperar. Zona central amb cuina independent amb galeria, dos dormitoris i un bany; a la part del darrere, dos dormitoris dobles més i el segon bany.",
     nota: "El que més encaixa en estat (a reformar, exterior, ascensor). Falla en metres (110 davant de 120) i supera el pressupost en 75.000 €, però té rebaixa de preu: marge per negociar.",
@@ -56,6 +58,7 @@ window.PISOS = [
     agencia: "Barna Piso",
     url: "https://www.yaencontre.com/venta/piso/inmueble-53292-112809358",
     visto: "2026-12-05",
+    actualitzat: "2026-11-30",
     extras: ["118 m² construïts, 106 útils","Llar de foc","Parquet d'espiga","Galeria","Certificat E","ITP estimat 73.200 €"],
     descripcion: "Habitatge ampli de quatre dormitoris (tres dobles i un individual), sala d'estar-menjador amb llar de foc, terra de parquet d'espiga, cuina independent i galeria. Estil clàssic barceloní; cuina i banys per actualitzar.",
     nota: "Bon estat, amb cuina i banys per actualitzar. Primera planta, no és alt. Per sobre del pressupost.",
@@ -82,6 +85,7 @@ window.PISOS = [
     agencia: "",
     url: "https://www.yaencontre.com/venta/piso/inmueble-82003-113243758",
     visto: "2026-12-18",
+    actualitzat: "2026-12-12",
     extras: [],
     descripcion: "Pis de 136 m², quatre habitacions i dos banys, tercera planta, exterior i amb ascensor.",
     nota: "Encaixa en mida i distribució; el preu queda molt lluny. De referència per comparar el €/m².",
@@ -108,6 +112,7 @@ window.PISOS = [
     agencia: "",
     url: "https://www.yaencontre.com/venta/piso/inmueble-22886-113277791",
     visto: "2026-12-18",
+    actualitzat: "2026-12-11",
     extras: [],
     descripcion: "Pis de 130 m² amb quatre habitacions i dos banys en una cinquena planta.",
     nota: "Alt i gran; per sobre del pressupost. Falta confirmar ascensor, exterior i estat.",
@@ -134,6 +139,7 @@ window.PISOS = [
     agencia: "",
     url: "https://www.yaencontre.com/venta/piso/inmueble-56981-113334375",
     visto: "2026-12-18",
+    actualitzat: "2026-12-18",
     extras: ["Orientació est"],
     descripcion: "Pis de 96 m² amb quatre habitacions i un bany, quarta planta amb ascensor, orientació est.",
     nota: "Proper al pressupost (ha pujat de 580.000 a 589.000 €), però petit i amb un sol bany.",
@@ -161,6 +167,7 @@ window.PISOS = [
     agencia: "Carolina Martí (ref. CM1581)",
     url: "https://www.yaencontre.com/venta/piso/inmueble-59915-100443050",
     visto: "2026-12-18",
+    actualitzat: "2026-11-20",
     extras: ["3 banys","Balcó","Finca dels anys 70","Aire condicionat i calefacció","Rebaixat de 630.000 €","Actualment llogat"],
     descripcion: "Pis exterior amb balcó, cuina àmplia i actual, saló amb sortida al balcó, finca dels anys 70 amb ascensor, aire condicionat i calefacció.",
     nota: "Dins la zona, 120 m², 4a planta, exterior i amb ascensor. Falla en el preu (600.000 €) i no és per reformar. L'anunci diu que ara està llogat: cal preguntar-ho.",
@@ -188,6 +195,7 @@ window.PISOS = [
     agencia: "Carolina Martí (ref. CM1714)",
     url: "https://www.yaencontre.com/venta/piso/inmueble-59915-113177081",
     visto: "2026-12-18",
+    actualitzat: "2026-12-10",
     extras: ["Plaça de pàrquing a la finca","Assolellat","Vistes obertes","Planta quadrada"],
     descripcion: "Pis exterior i assolellat amb vistes obertes, quatre dormitoris i dos banys, planta quadrada amb les peces exteriors al carrer. Pàrquing a la mateixa finca.",
     nota: "Compleix gairebé tot: per reformar, 121 m², 3a planta, exterior i amb ascensor. Només falla per 10.000 € de preu i perquè queda uns 200 m al nord de la zona.",
@@ -215,6 +223,7 @@ window.PISOS = [
     agencia: "A-House (ref. 02079BR)",
     url: "https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-calefaccion-trastero-ascensor/191473041/d",
     visto: "2026-12-18",
+    publicat: "2026-11-23",
     extras: ["Doble orientació est-oest","2 banys i un lavabo","Calefacció de gas","Aire condicionat"],
     descripcion: "Pis tot exterior amb doble orientació, saló exterior, cuina independent, quatre dormitoris, dos banys i un lavabo, calefacció de gas i aire condicionat.",
     nota: "Alt (6a) i exterior, però per entrar a viure, 116 m² i 625.000 €. Queda just a la vora de la zona.",
