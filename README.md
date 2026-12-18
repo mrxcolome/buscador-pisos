@@ -6,5 +6,6 @@ Web amb la selecció de pisos en venda entre la Pl. Gala Placídia i la Pl. Fran
 - `data.js`: la llista de pisos (`window.PISOS`). Cada pis pot portar `fotos`: enllaços a les fotos originals de l'anunci.
 - `calles.js`: callejero (Overture Maps / OpenStreetMap, ODbL).
 - `leaflet.js`, `leaflet.css`: Leaflet 1.9.4.
+- `fonts/`: tipografia Montserrat (SIL Open Font License).
 
 Es publica amb GitHub Pages des de la branca `main`.

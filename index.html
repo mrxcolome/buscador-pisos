@@ -6,14 +6,14 @@
 <title>Buscador de pisos</title>
 <meta name="claude:search" content="Buscador de pisos en venta en Barcelona con un plano donde cada piso aparece como una etiqueta de precio clicable que abre su ficha con fotos, características, precio por metro y explicación. Permite dibujar una zona sobre el plano, filtrar por precio, metros, habitaciones y requisitos, marcar favoritos y añadir pisos propios. Parecido a los mapas de portales inmobiliarios.">
 <link rel="stylesheet" href="leaflet.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap">
 <style>
+@font-face{font-family:Montserrat;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/montserrat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mut:light-dark(#5d5a66,#a3a1b3);--line:light-dark(#e4e3ea,#262838);--card:light-dark(#f6f6f9,#151726);--acc:#1d2bd8;--acc2:light-dark(#1d2bd8,#8d96ff);--ok:light-dark(#0f7a3a,#5fd28d);--ko:light-dark(#b3261e,#ff8a80);--map:light-dark(#eeede8,#12131f);--street:light-dark(#fff,#2a2c40);--big:light-dark(#d4d0c4,#3a3d55);--main:light-dark(#fff4d6,#3b3a4f);--ped:light-dark(#f6f3ec,#23253a);--park:light-dark(#cde4c3,#1d3326);--plaza:light-dark(#e6e3da,#1c1e30);--halo:light-dark(#eeede8,#12131f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Montserrat,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
 button,input,select{font:inherit;font-size:16px}
 button{cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px}
 button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
@@ -34,19 +34,20 @@ aside{border-left:1px solid var(--line);overflow-y:auto}
 .hint{position:absolute;z-index:500;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:14px;display:none;max-width:90%}
 .mapwrap{position:relative;height:100%}
 .legend{position:absolute;z-index:500;left:10px;bottom:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--mut);max-width:70%}
-.pill{background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:2px 8px;font:700 13px Inter,sans-serif;white-space:nowrap;box-shadow:0 2px 6px #0003;transform:translate(-50%,-50%);display:inline-block}
+.pill{background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:2px 8px;font:700 13px Montserrat,sans-serif;white-space:nowrap;box-shadow:0 2px 6px #0003;transform:translate(-50%,-50%);display:inline-block}
 .pill.match{background:var(--acc);color:#fff;border-color:var(--acc)}
 .pill.fav{border-color:#e0a100;box-shadow:0 0 0 3px #e0a10055}
 .pill.off{opacity:.45}
 .pill.sel{background:var(--ink);color:var(--bg)}
-.lbl{background:none;border:0;box-shadow:none;color:var(--mut);font:600 12px Inter,sans-serif;white-space:nowrap}
+.lbl{background:none;border:0;box-shadow:none;color:var(--mut);font:600 12px Montserrat,sans-serif;white-space:nowrap}
 .lbl.place{color:var(--ink);font-size:13px}
 .leaflet-tooltip.lbl::before{display:none}
 .st-edge{stroke:var(--big);stroke-opacity:1}.st-fill{stroke:var(--street);stroke-opacity:1}.st-fill.k1{stroke:var(--main)}.st-fill.k4{stroke:var(--ped)}.st-fill.k5{stroke:var(--ped)}
 .ar-park,.ar-green{fill:var(--park)}.ar-plaza{fill:var(--plaza)}
-.slbl{position:absolute;white-space:nowrap;font:500 11px Inter,sans-serif;color:var(--mut);text-shadow:0 0 2px var(--halo),0 0 2px var(--halo),0 0 3px var(--halo);pointer-events:none}.slbl.k1{font-weight:700;color:var(--ink);font-size:12px}.slbl.k2{font-weight:600}.leaflet-zoom-anim .slbl{opacity:0}
+.slbl{position:absolute;white-space:nowrap;font:500 11px Montserrat,sans-serif;color:var(--mut);text-shadow:0 0 2px var(--halo),0 0 2px var(--halo),0 0 3px var(--halo);pointer-events:none}.slbl.k1{font-weight:700;color:var(--ink);font-size:12px}.slbl.k2{font-weight:600}.leaflet-zoom-anim .slbl{opacity:0}
+.zfar .lbl.place{display:none}
 .lbl.place{text-shadow:0 0 2px var(--halo),0 0 3px var(--halo)}
-.leaflet-container{font-family:Inter,sans-serif}
+.leaflet-container{font-family:Montserrat,sans-serif}
 .list{padding:8px 0}
 .row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-radius:0;border-width:0 0 1px;text-align:start;width:100%;min-height:0}
 .row:hover{background:var(--card)}
@@ -64,7 +65,7 @@ aside{border-left:1px solid var(--line);overflow-y:auto}
 .noph{display:grid;place-items:center;text-align:center;color:var(--mut);padding:20px;font-size:15px}
 .galnav{display:flex;gap:8px;justify-content:space-between;padding:8px 20px;align-items:center;font-size:14px;color:var(--mut)}
 .ficha section{padding:0 20px}
-.price{font-family:Spectral,Georgia,serif;font-size:42px;font-weight:600;line-height:1.05;margin-top:10px}
+.price{font-family:Montserrat,system-ui,sans-serif;font-size:42px;font-weight:600;line-height:1.05;margin-top:10px}
 .ppm{color:var(--mut);font-size:15px}
 .specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
 .specs div{background:var(--bg);padding:8px 10px;font-size:13px;color:var(--mut)}
@@ -82,10 +83,10 @@ dialog::backdrop{background:#0008}
 dialog form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 dialog label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 dialog .full{grid-column:1/-1}
-dialog input,dialog select,dialog textarea{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:16px Inter,sans-serif}
+dialog input,dialog select,dialog textarea{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:16px Montserrat,sans-serif}
 dialog .bar{grid-column:1/-1;display:flex;gap:8px;justify-content:end;flex-wrap:wrap}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;display:none;z-index:2000}
-textarea#exp{width:100%;height:160px;font:13px ui-monospace,monospace}
+textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -167,7 +168,7 @@ const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clear
 
 // ---------- Callejero real (calles.js) ----------
 const FM=[41.3927,2.1445], GP=[41.3993,2.1529];
-const map=L.map('map',{zoomControl:true,attributionControl:false,doubleClickZoom:false,minZoom:14,maxZoom:19,maxBounds:[[41.380,2.120],[41.414,2.174]],maxBoundsViscosity:.8,preferCanvas:false}).setView([41.3962,2.1480],16);
+const map=L.map('map',{zoomControl:true,attributionControl:false,doubleClickZoom:false,minZoom:13,maxZoom:19,maxBounds:[[41.348,2.080],[41.437,2.220]],maxBoundsViscosity:.8,preferCanvas:false}).setView([41.3962,2.1480],16);
 map.createPane('lbl').style.zIndex=450;map.getPane('lbl').style.pointerEvents='none';
 const rend=L.svg({padding:.6});
 (window.AREAS||[]).forEach(a=>L.polygon(a.p,{className:'ar-'+a.t,stroke:false,fillOpacity:1,interactive:false,renderer:rend}).addTo(map));
@@ -195,15 +196,16 @@ function labels(){
   const z=map.getZoom(),mpp=156543.03*COS/Math.pow(2,z),grid=new Map(),G=16,fs=z>=17?12:11,cw=fs*.56;
   const hit=(x,y)=>{const gx=Math.floor(x/G),gy=Math.floor(y/G);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const c=grid.get((gx+i)+','+(gy+j));if(c&&c.some(q=>Math.hypot(q[0]-x,q[1]-y)<G))return true}return false};
   const put=(x,y)=>{const k=Math.floor(x/G)+','+Math.floor(y/G);(grid.get(k)||grid.set(k,[]).get(k)).push([x,y])};
+  const vb=map.getBounds().pad(.25);
   cands.forEach(c=>{
-    const w=c.n.length*cw+8;let ok=z>=MINZ[c.k]&&c.len/mpp>w*1.1,pts=[];
+    const w=c.n.length*cw+8;let ok=z>=MINZ[c.k]&&c.len/mpp>w*1.1&&vb.contains(c.ll),pts=[];
     if(ok){const p=map.latLngToLayerPoint(c.ll),r=c.ang*Math.PI/180;for(let d=-w/2;d<=w/2;d+=G*.8)pts.push([p.x+d*Math.cos(r),p.y+d*Math.sin(r)]);ok=!pts.some(q=>hit(q[0],q[1]))}
     if(ok){pts.forEach(q=>put(q[0],q[1]));
       if(!c.m)c.m=L.marker(c.ll,{pane:'lbl',interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:null,html:`<span class="slbl k${c.k}" style="transform:translate(-50%,-50%) rotate(${c.ang.toFixed(1)}deg)">${esc(c.n)}</span>`})});
       if(!map.hasLayer(c.m))c.m.addTo(map)}
     else if(c.m&&map.hasLayer(c.m))map.removeLayer(c.m)});
 }
-map.on('zoomend',()=>{restyle();labels()});restyle();labels();
+const far=()=>map.getContainer().classList.toggle('zfar',map.getZoom()<15);map.on('zoomend',()=>{restyle();far()});far();map.on('moveend',labels);restyle();labels();
 const places=[
   {n:'Pl. Francesc Macià',c:FM},{n:'Pl. Gala Placídia',c:GP},
   {n:'Turó Parc',c:[41.3946,2.1407],park:1},{n:'Mercat de Galvany',c:[41.3974,2.1431]},{n:'Pl. Adrià',c:[41.4013,2.1392],park:1}
