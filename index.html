@@ -98,8 +98,6 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
   </div>
   <div class="tools">
     <button id="bCrit" class="pri">Criteris de recerca</button>
-    <button id="bAdd">Afegir pis</button>
-    <button id="bExp">Compartir selecció</button>
   </div>
 </header>
 <div class="filters" id="filters">
@@ -365,7 +363,7 @@ async function addPhotos(id,files){
 }
 
 // ---------- Añadir piso ----------
-$('bAdd').onclick=()=>{$('addForm').reset();$('dAdd').showModal()};
+if($('bAdd'))$('bAdd').onclick=()=>{$('addForm').reset();$('dAdd').showModal()};
 $('aCancel').onclick=()=>$('dAdd').close();
 $('addForm').onsubmit=async e=>{
   e.preventDefault();
@@ -383,7 +381,7 @@ map.on('click',async e=>{
 });
 
 // ---------- Compartir ----------
-$('bExp').onclick=()=>{
+if($('bExp'))$('bExp').onclick=()=>{
   const out={zona:zone,filtros:F(),favoritos:Object.keys(estado).filter(k=>estado[k]==='fav'),descartados:Object.keys(estado).filter(k=>estado[k]==='desc'),mios:mine.map(({mio,...r})=>r)};
   $('exp').value=JSON.stringify(out,null,1);$('dExp').showModal();
 };
