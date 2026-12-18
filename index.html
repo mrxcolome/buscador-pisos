@@ -64,8 +64,8 @@ aside{border-left:1px solid var(--line);overflow-y:auto}
 .score{font-size:13px;color:var(--mut)}
 .score i{font-style:normal;color:var(--acc2);font-weight:600}
 .empty{padding:20px;color:var(--mut)}
-.ficha{padding:0 0 24px}
-.ficha .top{display:flex;justify-content:space-between;gap:8px;padding:12px 20px}
+.ficha{padding:0 0 24px;position:relative}
+.ficha .top{position:absolute;top:12px;left:12px;z-index:2}.ficha .top button{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-color:transparent;box-shadow:0 2px 10px #0004;font-weight:600}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;background:var(--card)}
 .gal>*{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;object-fit:cover;width:100%}
 .noph{display:grid;place-items:center;text-align:center;color:var(--mut);padding:20px;font-size:15px}
