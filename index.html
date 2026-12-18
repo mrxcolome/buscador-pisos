@@ -97,8 +97,7 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
     <p id="sub">Selecció en curs · fins a 575.000 € · 120 m², 4 hab., 2 banys</p>
   </div>
   <div class="tools">
-    <button id="bBus" class="pri">Buscar pisos</button>
-    <button id="bCrit">Criteris de recerca</button>
+    <button id="bCrit" class="pri">Criteris de recerca</button>
     <button id="bDraw">Dibuixar zona</button>
     <button id="bClear">Treure zona</button>
     <button id="bAdd">Afegir pis</button>
@@ -173,13 +172,6 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
     <p class="full" id="cInfo" style="margin:0;color:var(--mut);font-size:13px"></p>
     <div class="bar"><button type="button" id="cCancel">Cancel·lar</button><button type="button" id="cCopy">Copiar per al xat</button><button class="pri" type="submit">Desar</button></div>
   </form>
-</dialog>
-
-<dialog id="dBus">
-  <h2 style="font-size:28px;margin-bottom:8px">Buscar pisos</h2>
-  <p style="color:var(--mut);margin-top:0">Aquesta pàgina no pot cercar sola als portals. Prem «Copiar i obrir Claude», enganxa el text al xat del projecte i faré una recerca nova amb la teva selecció actual: filtres, zona dibuixada, preferits i descartats. Els pisos nous apareixeran aquí.</p>
-  <textarea id="busTxt" readonly style="width:100%;height:190px;font:14px/1.45 Montserrat,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"></textarea>
-  <div class="bar" style="display:flex;gap:8px;justify-content:end;margin-top:10px;flex-wrap:wrap"><button id="busClose">Tancar</button><button id="busCopy">Només copiar</button><button class="pri" id="busGo">Copiar i obrir Claude</button></div>
 </dialog>
 
 <dialog id="dExp">
@@ -398,26 +390,6 @@ $('bExp').onclick=()=>{
   $('exp').value=JSON.stringify(out,null,1);$('dExp').showModal();
 };
 $('eClose').onclick=()=>$('dExp').close();
-// ---------- Buscar pisos (petición a Claude) ----------
-const CLAUDE_URL='https://claude.ai/code/project/chan_019K2AK6gTD4c38HRsEbUfcQ';
-function peticion(){
-  const f=F(),req=[f.asc&&'ascensor',f.alto&&'planta alta (3a o més)',f.ext&&'exterior',f.ref&&'a reformar'].filter(Boolean);
-  const fav=all().filter(p=>estado[p.id]==='fav').map(p=>p.id),des=all().filter(p=>estado[p.id]==='desc').map(p=>p.id);
-  const z=zone&&zone.length>2?'la zona marcada al mapa (polígon lat,lon): '+zone.map(c=>c[0].toFixed(5)+','+c[1].toFixed(5)).join(' ; '):'tota la zona entre la Pl. Gal·la Placídia i la Pl. Francesc Macià';
-  return ['Busca pisos nous en venda amb la meva selecció actual del cercador:',
-    '- Preu màxim: '+(f.precio<1e12?eur(f.precio):'sense límit'),
-    '- Mínim '+f.m2+' m², '+f.hab+'+ habitacions, '+f.ban+'+ banys',
-    '- Imprescindible: '+(req.length?req.join(', '):'res més'),
-    '- Zona: '+z,
-    fav.length?'- Preferits (segueix-ne l\'estat i el preu): '+fav.join(', '):'',
-    des.length?'- Descartats (no els tornis a proposar): '+des.join(', '):'',
-    'Busca a tots els portals, afegeix els nous a la web i treu els que ja no estiguin publicats.'].filter(Boolean).join('\n');
-}
-$('bBus').onclick=()=>{$('busTxt').value=peticion();$('dBus').showModal()};
-$('busClose').onclick=()=>$('dBus').close();
-const copyBus=async()=>{try{await navigator.clipboard.writeText($('busTxt').value);toast('Copiat: enganxa-ho al xat de Claude');return true}catch{$('busTxt').select();toast('Selecciona el text i copia\'l');return false}};
-$('busCopy').onclick=copyBus;
-$('busGo').onclick=async()=>{await copyBus();window.open(CLAUDE_URL,'_blank','noopener');$('dBus').close()};
 $('eCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('exp').value);toast('Copiat')}catch{$('exp').select();toast('Selecciona el text i copia\'l')}};
 
 addEventListener('claude:export',e=>e.detail.setRows('#side',all().map(p=>({Preu:eur(p.precio),'m²':p.m2,Habitacions:p.hab,'Banys':p.banos,Planta:p.planta??'',Zona:p.zona,Estat:estado[p.id]||'',Anunci:p.url||''}))));
