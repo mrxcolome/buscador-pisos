@@ -21,6 +21,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 a{color:var(--acc2)}
 header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
 header h1{font-size:clamp(28px,4vw,40px)}
+#home{color:inherit;text-decoration:none}
 header p{margin:4px 0 0;color:var(--mut);font-size:15px}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
 .crit{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;background:none;border:0;color:var(--mut);border-radius:12px;transition:color .15s}.crit:hover{color:var(--ink);background:none}.crit svg{width:28px;height:28px;transition:transform .4s}.crit:hover svg{transform:rotate(60deg)}
@@ -101,7 +102,7 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
 <body>
 <header>
   <div>
-    <h1>Buscador de pisos</h1>
+    <h1><a id="home" href="./" title="Tornar a l'inici">Buscador de pisos</a></h1>
     <p id="sub">Selecció en curs · fins a 575.000 € · 120 m², 4 hab., 2 banys</p>
   </div>
   <div class="tools">
@@ -196,6 +197,7 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
 {
 const ZDARK=matchMedia('(prefers-color-scheme: dark)');const ZINK=()=>ZDARK.matches?'#ededed':'#141414',ZBG=()=>ZDARK.matches?'#0e0e0e':'#fff';
 const $=id=>document.getElementById(id);
+$('home').onclick=e=>{e.preventDefault();try{history.replaceState(null,'',location.pathname+location.search)}catch{}scrollTo(0,0);location.reload()};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>n.toLocaleString('es-ES')+' €';
 const esNou=p=>p.nou&&(Date.now()-new Date(p.nou+'T00:00:00'))<3*864e5;
