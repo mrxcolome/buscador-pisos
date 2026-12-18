@@ -27,7 +27,7 @@ header p{margin:4px 0 0;color:var(--mut);font-size:15px}
 .filters label{display:flex;gap:6px;align-items:center;color:var(--mut)}
 .filters input[type=number]{width:110px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .filters input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);height:calc(100vh - 150px);min-height:560px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:calc(100vh - 150px);min-height:560px}
 #map{height:100%;background:var(--map)}
 aside{border-left:1px solid var(--line);overflow-y:auto}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);height:auto}#map{height:62vh}aside{border-left:0;border-top:1px solid var(--line)}}
@@ -98,6 +98,7 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
   </div>
   <div class="tools">
     <button id="bBus" class="pri">Buscar pisos</button>
+    <button id="bCrit">Criterios de búsqueda</button>
     <button id="bDraw">Dibujar zona</button>
     <button id="bClear">Quitar zona</button>
     <button id="bAdd">Añadir piso</button>
@@ -144,6 +145,33 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
     <label class="full">Fotos <input id="aFot" type="file" accept="image/*" multiple></label>
     <p class="full" style="margin:0;color:var(--mut);font-size:14px">Después de guardar, toca el plano en el punto donde está el piso.</p>
     <div class="bar"><button type="button" id="aCancel">Cancelar</button><button class="pri" type="submit">Guardar y situar</button></div>
+  </form>
+</dialog>
+
+<dialog id="dCrit">
+  <h2 style="font-size:28px;margin-bottom:6px">Criterios de búsqueda</h2>
+  <p style="color:var(--mut);margin-top:0;font-size:15px">Lo que buscan las búsquedas diarias de las 8:35. Si lo cambias, pulsa «Guardar»: se abrirá GitHub con el cambio preparado y solo tendrás que pulsar <b>Submit new issue</b>. Desde la búsqueda siguiente se usarán estos valores.</p>
+  <form id="critForm" method="dialog">
+    <label>Precio máximo (€) <input id="cPre" type="number" step="5000" min="0" required></label>
+    <label>Superficie mínima (m²) <input id="cM2" type="number" step="5" min="0" required></label>
+    <label>Habitaciones mínimas <input id="cHab" type="number" min="0" max="10" required></label>
+    <label>Baños mínimos <input id="cBan" type="number" min="0" max="6" required></label>
+    <label>Planta mínima <input id="cPla" type="number" min="0" max="20"></label>
+    <label>Estado <select id="cEst"><option value="reformar">A reformar</option><option value="cualquiera">Cualquiera</option><option value="buen-estado">Buen estado</option></select></label>
+    <fieldset class="full" style="border:1px solid var(--line);border-radius:8px;padding:8px 12px"><legend style="color:var(--mut);font-size:14px">Imprescindible</legend>
+      <label style="display:inline-flex;gap:6px;margin-right:14px"><input type="checkbox" id="cAsc"> Ascensor</label>
+      <label style="display:inline-flex;gap:6px;margin-right:14px"><input type="checkbox" id="cExt"> Exterior</label>
+      <label style="display:inline-flex;gap:6px;margin-right:14px"><input type="checkbox" id="cTer"> Terraza o balcón</label>
+      <label style="display:inline-flex;gap:6px"><input type="checkbox" id="cPar"> Parking</label></fieldset>
+    <fieldset class="full" style="border:1px solid var(--line);border-radius:8px;padding:8px 12px"><legend style="color:var(--mut);font-size:14px">Portales</legend>
+      <label style="display:inline-flex;gap:6px;margin-right:14px"><input type="checkbox" name="cPor" value="idealista"> idealista</label>
+      <label style="display:inline-flex;gap:6px;margin-right:14px"><input type="checkbox" name="cPor" value="fotocasa"> fotocasa</label>
+      <label style="display:inline-flex;gap:6px;margin-right:14px"><input type="checkbox" name="cPor" value="habitaclia"> habitaclia</label>
+      <label style="display:inline-flex;gap:6px"><input type="checkbox" name="cPor" value="yaencontre"> yaencontre</label></fieldset>
+    <label class="full"><span><input type="checkbox" id="cZona"> Usar la zona dibujada ahora en el mapa (si no, entre Pl. Gala Placídia y Pl. Francesc Macià)</span></label>
+    <label class="full">Otras indicaciones <textarea id="cNot" rows="3" placeholder="Por ejemplo: acepto 2ª planta si es muy luminoso"></textarea></label>
+    <p class="full" id="cInfo" style="margin:0;color:var(--mut);font-size:13px"></p>
+    <div class="bar"><button type="button" id="cCancel">Cancelar</button><button type="button" id="cCopy">Copiar para el chat</button><button class="pri" type="submit">Guardar</button></div>
   </form>
 </dialog>
 
@@ -394,6 +422,34 @@ $('eCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('exp').va
 
 addEventListener('claude:export',e=>e.detail.setRows('#side',all().map(p=>({Precio:eur(p.precio),'m²':p.m2,Habitaciones:p.hab,'Baños':p.banos,Planta:p.planta??'',Zona:p.zona,Estado:estado[p.id]||'',Anuncio:p.url||''}))));
 // filtros recordados
+// ---------- Criterios de búsqueda ----------
+const DEFCRIT={precioMax:575000,m2Min:120,hab:4,banos:2,plantaMin:3,estado:'reformar',ascensor:true,exterior:true,terraza:false,parking:false,portales:['idealista','fotocasa','habitaclia','yaencontre'],zona:null,notas:''};
+const CRIT=Object.assign({},DEFCRIT,(window.BUSQUEDA||{}).criterios||{});
+if(CRIT.alto===true&&!('plantaMin' in ((window.BUSQUEDA||{}).criterios||{})))CRIT.plantaMin=3;
+if(CRIT.reformar===false&&!('estado' in ((window.BUSQUEDA||{}).criterios||{})))CRIT.estado='cualquiera';
+const critFromForm=()=>({precioMax:+$('cPre').value,m2Min:+$('cM2').value,hab:+$('cHab').value,banos:+$('cBan').value,plantaMin:$('cPla').value===''?0:+$('cPla').value,estado:$('cEst').value,
+  ascensor:$('cAsc').checked,exterior:$('cExt').checked,terraza:$('cTer').checked,parking:$('cPar').checked,
+  portales:[...document.querySelectorAll('input[name=cPor]:checked')].map(x=>x.value),zona:$('cZona').checked&&zone&&zone.length>2?zone.map(c=>[+c[0].toFixed(5),+c[1].toFixed(5)]):null,notas:$('cNot').value.trim()});
+const critTxt=c=>['Precio máximo: '+eur(c.precioMax),'Mínimo '+c.m2Min+' m², '+c.hab+'+ habitaciones, '+c.banos+'+ baños','Planta mínima: '+(c.plantaMin||'cualquiera'),'Estado: '+({reformar:'a reformar',cualquiera:'cualquiera','buen-estado':'buen estado'})[c.estado],
+  'Imprescindible: '+([c.ascensor&&'ascensor',c.exterior&&'exterior',c.terraza&&'terraza o balcón',c.parking&&'parking'].filter(Boolean).join(', ')||'nada más'),'Portales: '+c.portales.join(', '),
+  'Zona: '+(c.zona?'polígono dibujado ('+c.zona.length+' puntos)':'entre Pl. Gala Placídia y Pl. Francesc Macià'),c.notas?'Otras indicaciones: '+c.notas:''].filter(Boolean).join('\n');
+$('bCrit').onclick=()=>{const c=store.get('critPend',null)||CRIT;
+  $('cPre').value=c.precioMax;$('cM2').value=c.m2Min;$('cHab').value=c.hab;$('cBan').value=c.banos;$('cPla').value=c.plantaMin||0;$('cEst').value=c.estado;
+  $('cAsc').checked=!!c.ascensor;$('cExt').checked=!!c.exterior;$('cTer').checked=!!c.terraza;$('cPar').checked=!!c.parking;
+  document.querySelectorAll('input[name=cPor]').forEach(x=>x.checked=c.portales.includes(x.value));$('cZona').checked=!!c.zona;$('cNot').value=c.notas||'';
+  $('cInfo').textContent=store.get('critPend',null)?'Tienes un cambio guardado el '+store.get('critPendFecha','')+' que se aplicará en la próxima búsqueda diaria.':'Vigentes desde el '+window.BUSQUEDA.actualizado.split('-').reverse().join('/')+'.';
+  $('dCrit').showModal()};
+$('cCancel').onclick=()=>$('dCrit').close();
+$('cCopy').onclick=async()=>{const t='Cambia los criterios de búsqueda del buscador a:\n'+critTxt(critFromForm());try{await navigator.clipboard.writeText(t);toast('Copiado: pégalo en el chat de Claude')}catch{toast('No se ha podido copiar')}};
+$('critForm').onsubmit=e=>{e.preventDefault();const c=critFromForm();if(!c.portales.length){toast('Marca al menos un portal');return}
+  const body='Nuevos criterios para las búsquedas diarias:\n\n'+critTxt(c)+'\n\n```json\n'+JSON.stringify(c)+'\n```\n';
+  const u='https://github.com/mrxcolome/buscador-pisos/issues/new?title='+encodeURIComponent('Criterios de búsqueda')+'&body='+encodeURIComponent(body);
+  window.open(u,'_blank','noopener');store.set('critPend',c);store.set('critPendFecha',new Date().toLocaleDateString('es-ES'));
+  aplicaCrit(c);$('dCrit').close();toast('Pulsa «Submit new issue» en GitHub para confirmarlo')};
+function aplicaCrit(c){$('fPrecio').value=c.precioMax;$('fM2').value=c.m2Min;$('fHab').value=c.hab;$('fBan').value=c.banos;$('fAsc').checked=!!c.ascensor;$('fAlto').checked=(c.plantaMin||0)>=3;$('fExt').checked=!!c.exterior;$('fRef').checked=c.estado==='reformar';
+  if(c.zona){zone=c.zona;store.set('zona',zone);drawZone()}store.set('filtros',null)}
+// cuando cambian los criterios vigentes (data.js), los filtros vuelven a ellos
+{const v=JSON.stringify(CRIT);if(store.get('critv',null)!==v){if(store.get('critv',null)!==null||!store.get('filtros',null))aplicaCrit(CRIT);store.set('critv',v);const pend=store.get('critPend',null);if(pend&&JSON.stringify(Object.assign({},DEFCRIT,pend))===v)store.set('critPend',null)}}
 const fids=['fPrecio','fM2','fHab','fBan','fAsc','fAlto','fExt','fRef','fTodos','fDesc'];
 const saved=store.get('filtros',null);if(saved)fids.forEach(i=>{if(i in saved){const el=$(i);if(el.type==='checkbox')el.checked=saved[i];else el.value=saved[i]}});
 $('filters').addEventListener('input',()=>{const o={};fids.forEach(i=>{const el=$(i);o[i]=el.type==='checkbox'?el.checked:el.value});store.set('filtros',o);render()});

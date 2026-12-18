@@ -3,7 +3,9 @@
 // approx: true = el anuncio no da la calle; el círculo marca la zona probable.
 window.BUSQUEDA = {
   actualizado: "2026-12-18",
-  criterios: { precioMax: 575000, m2Min: 120, hab: 4, banos: 2, ascensor: true, alto: true, exterior: true, reformar: true }
+  // criterios: los usa la búsqueda diaria. Se cambian desde «Criterios de búsqueda» en la web.
+  criterios: { precioMax: 575000, m2Min: 120, hab: 4, banos: 2, plantaMin: 3, estado: "reformar", ascensor: true, exterior: true, terraza: false, parking: false,
+    portales: ["idealista", "fotocasa", "habitaclia", "yaencontre"], zona: null, notas: "" }
 };
 window.PISOS = [
   {
