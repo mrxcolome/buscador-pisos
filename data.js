@@ -10,6 +10,7 @@ window.BUSQUEDA = {
 window.PISOS = [
   {
     id: "ya-51945-113298502",
+    planos: [],
     fotos: [
       "https://media.yaencontre.com/img/photo/w1024/51945/51945-58036792-1540198592.jpg",
       "https://media.yaencontre.com/img/photo/w1024/51945/51945-58036792-1540198593.jpg",
@@ -26,16 +27,17 @@ window.PISOS = [
     precio: 650000, m2: 110, hab: 4, banos: 2, planta: 3,
     exterior: true, ascensor: true, reformar: true,
     zona: "Sant Gervasi - Galvany (carrer no publicat)",
-    lat: 41.3962, lon: 2.1452, approx: true,
+    lat: 41.3988, lon: 2.1428, approx: true,
     portal: "yaencontre", agencia: "Engel & Völkers Barcelona (ref. W-04CFB5)",
     url: "https://www.yaencontre.com/venta/piso/inmueble-51945-113298502",
     visto: "2026-12-17",
-    extras: ["Terrassa coberta recuperable", "Calefacció de gas natural", "Edifici de 1966", "Certificat energètic G", "Rebaixa de preu"],
+    extras: ["Terrassa coberta recuperable", "Calefacció de gas natural", "Edifici de 1966", "Certificat energètic G", "Rebaixa de preu", "Sense plànol; tour virtual a floorfy.com/tour/2780103"],
     descripcion: "Pis de quatre dormitoris pendent de reforma. Sala d'estar-menjador amb llar de foc i una terrassa coberta que es podria recuperar. Zona central amb cuina independent amb galeria, dos dormitoris i un bany; a la part del darrere, dos dormitoris dobles més i el segon bany.",
     nota: "El que més encaixa en estat (a reformar, exterior, ascensor). Falla en metres (110 davant de 120) i supera el pressupost en 75.000 €, però té rebaixa de preu: marge per negociar."
   },
   {
     id: "ya-53292-112809358",
+    planos: [],
     fotos: [
       "https://media.yaencontre.com/img/photo/w1024/53292/53292-57976507-1537310122.jpg",
       "https://media.yaencontre.com/img/photo/w1024/53292/53292-57976507-1537310129.jpg",
@@ -62,6 +64,7 @@ window.PISOS = [
   },
   {
     id: "ya-82003-113243758",
+    planos: ["https://media.yaencontre.com/img/photo/w1024/82003/82003-58002782-1538583488.jpg"],
     fotos: [
       "https://media.yaencontre.com/img/photo/w1024/82003/82003-58002782-1538736922.jpg",
       "https://media.yaencontre.com/img/photo/w1024/82003/82003-58002782-1538736923.jpg",
@@ -88,6 +91,7 @@ window.PISOS = [
   },
   {
     id: "ya-22886-113277791",
+    planos: ["https://media.yaencontre.com/img/photo/w1024/22886/22886-58023778-1539804033.jpg"],
     fotos: [
       "https://media.yaencontre.com/img/photo/w1024/22886/22886-58023778-1539803993.jpg",
       "https://media.yaencontre.com/img/photo/w1024/22886/22886-58023778-1539803994.jpg",
@@ -114,6 +118,7 @@ window.PISOS = [
   },
   {
     id: "ya-56981-113334375",
+    planos: ["https://media.yaencontre.com/img/photo/w1024/56981/56981-58062203-1541359720.jpg"],
     fotos: [
       "https://media.yaencontre.com/img/photo/w1024/56981/56981-58062203-1541359663.jpg",
       "https://media.yaencontre.com/img/photo/w1024/56981/56981-58062203-1541359664.jpg",
@@ -127,7 +132,7 @@ window.PISOS = [
       "https://media.yaencontre.com/img/photo/w1024/56981/56981-58062203-1541359681.jpg"
       ],
     titulo: "4 habitacions en una quarta planta, orientació est",
-    precio: 580000, m2: 96, hab: 4, banos: 1, planta: 4,
+    precio: 589000, m2: 96, hab: 4, banos: 1, planta: 4,
     exterior: true, ascensor: true, reformar: null,
     zona: "Sant Gervasi - Galvany (carrer no publicat)",
     lat: 41.3972, lon: 2.1490, approx: true,
@@ -136,6 +141,81 @@ window.PISOS = [
     visto: "2026-12-18",
     extras: ["Orientació est"],
     descripcion: "Pis de 96 m² amb quatre habitacions i un bany, quarta planta amb ascensor, orientació est.",
-    nota: "El més proper al pressupost, però petit i amb un sol bany."
+    nota: "Proper al pressupost (ha pujat de 580.000 a 589.000 €), però petit i amb un sol bany."
+  },
+  {
+    id: "ya-59915-100443050",
+    fotos: ["https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898767.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898770.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898761.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898765.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898759.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898783.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898773.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898758.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898780.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898775.jpg"],
+    planos: ["https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1472193172.jpg"],
+    titulo: "Putxet, carrer de Guillem Tell, 4a planta amb balcó",
+    precio: 600000,
+    m2: 120,
+    hab: 4,
+    banos: 3,
+    planta: 4,
+    exterior: true,
+    ascensor: true,
+    reformar: false,
+    zona: "Carrer de Guillem Tell, el Putxet (prop de la Pl. Molina)",
+    lat: 41.40323,
+    lon: 2.14886,
+    approx: false,
+    portal: "yaencontre · fotocasa · habitaclia",
+    agencia: "Carolina Martí (ref. CM1581)",
+    url: "https://www.yaencontre.com/venta/piso/inmueble-59915-100443050",
+    visto: "2026-12-18",
+    extras: ["3 banys", "Balcó", "Finca dels anys 70", "Aire condicionat i calefacció", "Rebaixat de 630.000 €", "Actualment llogat"],
+    descripcion: "Pis exterior amb balcó, cuina àmplia i actual, saló amb sortida al balcó, finca dels anys 70 amb ascensor, aire condicionat i calefacció.",
+    nota: "Dins la zona, 120 m², 4a planta, exterior i amb ascensor. Falla en el preu (600.000 €) i no és per reformar. L'anunci diu que ara està llogat: cal preguntar-ho."
+  },
+  {
+    id: "ya-59915-113177081",
+    fotos: ["https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536553867.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536553868.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536553869.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549931.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549933.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549934.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549935.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549936.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549937.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549938.jpg"],
+    planos: ["https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1539736617.jpg"],
+    titulo: "Av. República Argentina, per reformar, amb pàrquing a la finca",
+    precio: 585000,
+    m2: 121,
+    hab: 4,
+    banos: 2,
+    planta: 3,
+    exterior: true,
+    ascensor: true,
+    reformar: true,
+    zona: "Av. de la República Argentina, el Putxet (al costat de la Pl. Lesseps)",
+    lat: 41.4078,
+    lon: 2.1476,
+    approx: false,
+    portal: "yaencontre · fotocasa · habitaclia",
+    agencia: "Carolina Martí (ref. CM1714)",
+    url: "https://www.yaencontre.com/venta/piso/inmueble-59915-113177081",
+    visto: "2026-12-18",
+    extras: ["Plaça de pàrquing a la finca", "Assolellat", "Vistes obertes", "Planta quadrada"],
+    descripcion: "Pis exterior i assolellat amb vistes obertes, quatre dormitoris i dos banys, planta quadrada amb les peces exteriors al carrer. Pàrquing a la mateixa finca.",
+    nota: "Compleix gairebé tot: per reformar, 121 m², 3a planta, exterior i amb ascensor. Només falla per 10.000 € de preu i perquè queda uns 200 m al nord de la zona."
+  },
+  {
+    id: "fc-191473041",
+    fotos: ["https://static.fotocasa.es/images/ads/2a4f756a-1545-4b90-9e35-f3843d22fb6b?rule=original", "https://static.fotocasa.es/images/ads/847040d9-51de-4f75-a3d9-4c22c4f431aa?rule=original", "https://static.fotocasa.es/images/ads/40331ccd-9147-4219-8388-fe3303a1b45a?rule=original", "https://static.fotocasa.es/images/ads/84d9f84f-7022-4e12-abea-d4ff790919cc?rule=original", "https://static.fotocasa.es/images/ads/8e3ca8d3-d3cd-4a4d-ac07-b4bedb70fec8?rule=original", "https://static.fotocasa.es/images/ads/d58e28c7-db96-4891-97c9-36c2e3158d21?rule=original", "https://static.fotocasa.es/images/ads/13cfd173-db80-4a53-9fe9-ae1f6087e6db?rule=original", "https://static.fotocasa.es/images/ads/e7985bca-86f8-44d2-add3-004a314207e0?rule=original", "https://static.fotocasa.es/images/ads/ce3bd44a-6db5-486d-90b8-dcb4f862f98a?rule=original", "https://static.fotocasa.es/images/ads/8b7fafcb-dbe0-49f4-a88b-16e6aae97120?rule=original"],
+    planos: ["https://static.fotocasa.es/images/ads/04b0eec9-82d4-44ae-a18d-925c328e938f?rule=original"],
+    titulo: "Av. Riera de Cassoles, 6a planta, doble orientació",
+    precio: 625000,
+    m2: 116,
+    hab: 4,
+    banos: 3,
+    planta: 6,
+    exterior: true,
+    ascensor: true,
+    reformar: false,
+    zona: "Av. de la Riera de Cassoles (vora est de la zona)",
+    lat: 41.4051,
+    lon: 2.1506,
+    approx: true,
+    portal: "fotocasa · habitaclia",
+    agencia: "A-House (ref. 02079BR)",
+    url: "https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-calefaccion-trastero-ascensor/191473041/d",
+    visto: "2026-12-18",
+    extras: ["Doble orientació est-oest", "2 banys i un lavabo", "Calefacció de gas", "Aire condicionat"],
+    descripcion: "Pis tot exterior amb doble orientació, saló exterior, cuina independent, quatre dormitoris, dos banys i un lavabo, calefacció de gas i aire condicionat.",
+    nota: "Alt (6a) i exterior, però per entrar a viure, 116 m² i 625.000 €. Queda just a la vora de la zona."
   }
 ];
