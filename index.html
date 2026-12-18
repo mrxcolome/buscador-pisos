@@ -324,7 +324,7 @@ function lista(rows){
       <small>${esc(p.m2)} m² · ${esc(p.hab)} hab. · ${esc(p.banos)} banys · ${p.planta!=null?esc(p.planta)+'a':'planta ?'}</small>
       <small>${esc(p.zona)}</small>
       <span class="score">Compleix <i>${s.ok} de ${s.tot}</i> requisits</span></span></button>`}).join('')}
-    ${rows.length&&!rows.some(r=>r.s.all)?'<p class="empty">Cap no ho compleix tot alhora: es mostren els més propers, ordenats per quants requisits compleixen.</p>':''}</div>`;
+    </div>`;
   $('side').querySelectorAll('.row').forEach(b=>b.onclick=()=>open(b.dataset.id));
 }
 function open(id){sel=id;try{history.replaceState(null,'','#'+id)}catch{}const p=all().find(x=>x.id===id);if(p)map.panTo([p.lat,p.lon]);render();$('side').scrollTop=0;if(innerWidth<=860)$('side').scrollIntoView({behavior:'smooth'})}
