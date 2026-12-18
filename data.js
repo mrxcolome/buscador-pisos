@@ -1,5 +1,6 @@
 // Selecció de pisos. Cada recerca nova afegeix o actualitza entrades aquí. Textos en català.
 // fotos: enllaços originals de les fotos de l'anunci.
+// nou: data en què el pis va aparèixer per primer cop (la web el marca «NOU» 3 dies).
 // approx: true = l'anunci no dona el carrer; el cercle marca la zona probable.
 window.BUSQUEDA = {
   actualizado: "2026-12-18",
@@ -145,6 +146,7 @@ window.PISOS = [
   },
   {
     id: "ya-59915-100443050",
+    nou: "2026-12-18",
     fotos: ["https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898767.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898770.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898761.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898765.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898759.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898783.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898773.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898758.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898780.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1465898775.jpg"],
     planos: ["https://media.yaencontre.com/img/photo/w1024/59915/59915-48484769-1472193172.jpg"],
     titulo: "Putxet, carrer de Guillem Tell, 4a planta amb balcó",
@@ -170,6 +172,7 @@ window.PISOS = [
   },
   {
     id: "ya-59915-113177081",
+    nou: "2026-12-18",
     fotos: ["https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536553867.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536553868.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536553869.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549931.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549933.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549934.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549935.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549936.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549937.jpg", "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549938.jpg"],
     planos: ["https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1539736617.jpg"],
     titulo: "Av. República Argentina, per reformar, amb pàrquing a la finca",
@@ -195,6 +198,7 @@ window.PISOS = [
   },
   {
     id: "fc-191473041",
+    nou: "2026-12-18",
     fotos: ["https://static.fotocasa.es/images/ads/2a4f756a-1545-4b90-9e35-f3843d22fb6b?rule=original", "https://static.fotocasa.es/images/ads/847040d9-51de-4f75-a3d9-4c22c4f431aa?rule=original", "https://static.fotocasa.es/images/ads/40331ccd-9147-4219-8388-fe3303a1b45a?rule=original", "https://static.fotocasa.es/images/ads/84d9f84f-7022-4e12-abea-d4ff790919cc?rule=original", "https://static.fotocasa.es/images/ads/8e3ca8d3-d3cd-4a4d-ac07-b4bedb70fec8?rule=original", "https://static.fotocasa.es/images/ads/d58e28c7-db96-4891-97c9-36c2e3158d21?rule=original", "https://static.fotocasa.es/images/ads/13cfd173-db80-4a53-9fe9-ae1f6087e6db?rule=original", "https://static.fotocasa.es/images/ads/e7985bca-86f8-44d2-add3-004a314207e0?rule=original", "https://static.fotocasa.es/images/ads/ce3bd44a-6db5-486d-90b8-dcb4f862f98a?rule=original", "https://static.fotocasa.es/images/ads/8b7fafcb-dbe0-49f4-a88b-16e6aae97120?rule=original"],
     planos: ["https://static.fotocasa.es/images/ads/04b0eec9-82d4-44ae-a18d-925c328e938f?rule=original"],
     titulo: "Av. Riera de Cassoles, 6a planta, doble orientació",

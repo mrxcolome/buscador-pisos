@@ -36,6 +36,7 @@ aside{border-left:1px solid var(--line);overflow-y:auto}
 .mapwrap{position:relative;height:100%}
 .legend{position:absolute;z-index:500;left:10px;bottom:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--mut);max-width:70%}
 .pill{background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:2px 8px;font:700 13px Montserrat,sans-serif;white-space:nowrap;box-shadow:0 2px 6px #0003;transform:translate(-50%,-50%);display:inline-block}
+.nou{font-style:normal;background:#e0001b;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700;letter-spacing:.04em;margin-right:6px;vertical-align:2px}
 .pill.match{background:var(--acc);color:#fff;border-color:var(--acc)}
 .pill.fav{border-color:#e0a100;box-shadow:0 0 0 3px #e0a10055}
 .pill.off{opacity:.45}
@@ -192,6 +193,7 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>n.toLocaleString('es-ES')+' €';
+const esNou=p=>p.nou&&(Date.now()-new Date(p.nou+'T00:00:00'))<3*864e5;
 const kfmt=n=>n>=1e6?(n/1e6).toFixed(2).replace('.',',')+' M€':Math.round(n/1000)+'k €';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('pisos.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pisos.'+k,JSON.stringify(v));return true}catch{toast('No s\'ha pogut desar en aquest navegador');return false}}};
 const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)};
@@ -300,7 +302,7 @@ function render(){
   rows.forEach(({p,s})=>{
     if(p.approx) L.circle([p.lat,p.lon],{radius:110,color:'#1d2bd8',weight:1,dashArray:'4 4',fillOpacity:.04,interactive:false}).addTo(layer);
     const cls=['pill',s.all?'match':'',estado[p.id]==='fav'?'fav':'',sel===p.id?'sel':''].join(' ');
-    L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:`<span class="${cls}">${esc(kfmt(p.precio))}</span>`,iconSize:null}),keyboard:true,title:p.titulo,zIndexOffset:sel===p.id?1000:s.all?500:0})
+    L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:`<span class="${cls}">${esNou(p)?'<i class="nou">NOU</i>':''}${esc(kfmt(p.precio))}</span>`,iconSize:null}),keyboard:true,title:p.titulo,zIndexOffset:sel===p.id?1000:s.all?500:0})
       .on('click',()=>open(p.id)).addTo(layer);
   });
   const n=rows.filter(r=>r.s.all).length;
@@ -313,7 +315,7 @@ function lista(rows){
     const ph=pics(p)[0];
     return `<button class="row" data-id="${esc(p.id)}">
       <span class="thumb" style="${ph?`background-image:url('${esc(ph)}')`:''}">${ph?'':'Sense foto'}</span>
-      <span><b>${esc(eur(p.precio))}</b>${estado[p.id]==='fav'?' ★':''}
+      <span>${esNou(p)?'<i class="nou">NOU</i>':''}<b>${esc(eur(p.precio))}</b>${estado[p.id]==='fav'?' ★':''}
       <small>${esc(p.m2)} m² · ${esc(p.hab)} hab. · ${esc(p.banos)} banys · ${p.planta!=null?esc(p.planta)+'a':'planta ?'}</small>
       <small>${esc(p.zona)}</small>
       <span class="score">Compleix <i>${s.ok} de ${s.tot}</i> requisits</span></span></button>`}).join('')}
