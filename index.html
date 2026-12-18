@@ -432,11 +432,11 @@ const critFromForm=()=>({precioMax:+$('cPre').value,m2Min:+$('cM2').value,hab:+$
   portales:[...document.querySelectorAll('input[name=cPor]:checked')].map(x=>x.value),zona:$('cZona').checked&&zone&&zone.length>2?zone.map(c=>[+c[0].toFixed(5),+c[1].toFixed(5)]):null,notas:$('cNot').value.trim()});
 const critTxt=c=>['Preu màxim: '+eur(c.precioMax),'Mínim '+c.m2Min+' m², '+c.hab+'+ habitacions, '+c.banos+'+ banys','Planta mínima: '+(c.plantaMin||'qualsevol'),'Estat: '+({reformar:'a reformar',cualquiera:'qualsevol','buen-estado':'bon estat'})[c.estado],
   'Imprescindible: '+([c.ascensor&&'ascensor',c.exterior&&'exterior',c.terraza&&'terrassa o balcó',c.parking&&'pàrquing'].filter(Boolean).join(', ')||'res més'),'Portals: '+c.portales.join(', '),
-  'Zona: '+(c.zona?'polígon dibuixat ('+c.zona.length+' punts)':'entre la Pl. Gal·la Placídia i la Pl. Francesc Macià'),c.notas?'Altres indicacions: '+c.notas:''].filter(Boolean).join('\n');
+  'Zona: '+(c.zona?'polígon dibuixat al mapa (lat,lon): '+c.zona.map(q=>q[0]+','+q[1]).join(' ; '):'entre la Pl. Gal·la Placídia i la Pl. Francesc Macià'),c.notas?'Altres indicacions: '+c.notas:''].filter(Boolean).join('\n');
 $('bCrit').onclick=()=>{const c=store.get('critPend',null)||CRIT;
   $('cPre').value=c.precioMax;$('cM2').value=c.m2Min;$('cHab').value=c.hab;$('cBan').value=c.banos;$('cPla').value=c.plantaMin||0;$('cEst').value=c.estado;
   $('cAsc').checked=!!c.ascensor;$('cExt').checked=!!c.exterior;$('cTer').checked=!!c.terraza;$('cPar').checked=!!c.parking;
-  document.querySelectorAll('input[name=cPor]').forEach(x=>x.checked=c.portales.includes(x.value));$('cZona').checked=!!c.zona;$('cNot').value=c.notas||'';
+  document.querySelectorAll('input[name=cPor]').forEach(x=>x.checked=c.portales.includes(x.value));$('cZona').checked=!!c.zona||!!(zone&&zone.length>2);$('cNot').value=c.notas||'';
   $('cInfo').textContent=store.get('critPend',null)?'Tens un canvi desat el '+store.get('critPendFecha','')+' que s\'aplicarà a la propera recerca diària.':'Vigents des del '+window.BUSQUEDA.actualizado.split('-').reverse().join('/')+'.';
   $('dCrit').showModal()};
 $('cCancel').onclick=()=>$('dCrit').close();
