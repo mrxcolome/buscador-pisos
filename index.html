@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buscador de pisos</title>
-<meta name="claude:search" content="Buscador de pisos en venta en Barcelona con un plano donde cada piso aparece como una etiqueta de precio clicable que abre su ficha con fotos, características, precio por metro y explicación. Permite dibujar una zona sobre el plano, filtrar por precio, metros, habitaciones y requisitos, marcar favoritos y añadir pisos propios. Parecido a los mapas de portales inmobiliarios.">
+<meta name="claude:search" content="Cercador de pisos en venda a Barcelona amb un plànol on cada pis apareix com una etiqueta de preu clicable que obre la seva fitxa amb fotos, característiques, preu per metre i explicació. Permet dibuixar una zona al plànol, filtrar per preu, metres, habitacions i requisits, marcar preferits i afegir pisos propis.">
 <link rel="stylesheet" href="leaflet.css">
 <style>
 @font-face{font-family:Montserrat;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/montserrat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Montserrat;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mut:light-dark(#5d5a66,#a3a1b3);--line:light-dark(#e4e3ea,#262838);--card:light-dark(#f6f6f9,#151726);--acc:#1d2bd8;--acc2:light-dark(#1d2bd8,#8d96ff);--ok:light-dark(#0f7a3a,#5fd28d);--ko:light-dark(#b3261e,#ff8a80);--map:light-dark(#eeede8,#12131f);--street:light-dark(#fff,#2a2c40);--big:light-dark(#d4d0c4,#3a3d55);--main:light-dark(#fff4d6,#3b3a4f);--ped:light-dark(#f6f3ec,#23253a);--park:light-dark(#cde4c3,#1d3326);--plaza:light-dark(#e6e3da,#1c1e30);--halo:light-dark(#eeede8,#12131f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Montserrat,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
 button,input,select{font:inherit;font-size:16px}
@@ -94,99 +94,99 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
 <header>
   <div>
     <h1>Buscador de pisos</h1>
-    <p id="sub">Selección en curso · hasta 575.000 € · 120 m², 4 hab., 2 baños</p>
+    <p id="sub">Selecció en curs · fins a 575.000 € · 120 m², 4 hab., 2 banys</p>
   </div>
   <div class="tools">
     <button id="bBus" class="pri">Buscar pisos</button>
-    <button id="bCrit">Criterios de búsqueda</button>
-    <button id="bDraw">Dibujar zona</button>
-    <button id="bClear">Quitar zona</button>
-    <button id="bAdd">Añadir piso</button>
-    <button id="bExp">Compartir selección</button>
+    <button id="bCrit">Criteris de recerca</button>
+    <button id="bDraw">Dibuixar zona</button>
+    <button id="bClear">Treure zona</button>
+    <button id="bAdd">Afegir pis</button>
+    <button id="bExp">Compartir selecció</button>
   </div>
 </header>
 <div class="filters" id="filters">
-  <label>Precio máx. <input type="number" id="fPrecio" step="5000" value="575000"></label>
-  <label>m² mín. <input type="number" id="fM2" step="5" value="120"></label>
-  <label>Hab. <input type="number" id="fHab" min="0" max="8" value="4" style="width:70px"></label>
-  <label>Baños <input type="number" id="fBan" min="0" max="5" value="2" style="width:70px"></label>
-  <label><input type="checkbox" id="fAsc" checked> Ascensor</label>
-  <label><input type="checkbox" id="fAlto" checked> Alto (3ª o más)</label>
-  <label><input type="checkbox" id="fExt" checked> Exterior</label>
-  <label><input type="checkbox" id="fRef" checked> A reformar</label>
-  <label><input type="checkbox" id="fTodos" checked> Ver también los que no encajan</label>
-  <label><input type="checkbox" id="fDesc"> Ver descartados</label>
+  <label hidden>Preu màx. <input type="number" id="fPrecio" step="5000" value="575000"></label>
+  <label hidden>m² mín. <input type="number" id="fM2" step="5" value="120"></label>
+  <label hidden>Hab. <input type="number" id="fHab" min="0" max="8" value="4" style="width:70px"></label>
+  <label hidden>Banys <input type="number" id="fBan" min="0" max="5" value="2" style="width:70px"></label>
+  <label hidden><input type="checkbox" id="fAsc" checked> Ascensor</label>
+  <label hidden><input type="checkbox" id="fAlto" checked> Alt (3a o més)</label>
+  <label hidden><input type="checkbox" id="fExt" checked> Exterior</label>
+  <label hidden><input type="checkbox" id="fRef" checked> A reformar</label>
+  <label><input type="checkbox" id="fTodos" checked> Veure també els que no encaixen</label>
+  <label><input type="checkbox" id="fDesc"> Veure descartats</label>
 </div>
 <main>
   <div class="mapwrap">
-    <div id="map" role="region" aria-label="Plano de la zona con los pisos"></div>
-    <div class="hint" id="hint">Toca el plano para marcar los vértices. Pulsa «Terminar zona» cuando acabes.</div>
-    <div class="legend">Callejero © colaboradores de OpenStreetMap (vía Overture Maps). Círculo discontinuo = el anuncio no publica la calle.</div>
+    <div id="map" role="region" aria-label="Plànol de la zona amb els pisos"></div>
+    <div class="hint" id="hint">Toca el plànol per marcar els vèrtexs. Prem «Acabar zona» quan acabis.</div>
+    <div class="legend">Carrers © col·laboradors d'OpenStreetMap (via Overture Maps). Cercle discontinu = l'anunci no publica el carrer.</div>
   </div>
   <aside id="side"></aside>
 </main>
 
 <dialog id="dAdd">
-  <h2 style="font-size:28px;margin-bottom:12px">Añadir piso</h2>
+  <h2 style="font-size:28px;margin-bottom:12px">Afegir pis</h2>
   <form id="addForm" method="dialog">
-    <label class="full">Enlace del anuncio <input id="aUrl" type="url" placeholder="https://www.idealista.com/inmueble/..."></label>
-    <label class="full">Título <input id="aTit" required></label>
-    <label>Precio (€) <input id="aPre" type="number" required></label>
+    <label class="full">Enllaç de l'anunci <input id="aUrl" type="url" placeholder="https://www.idealista.com/inmueble/..."></label>
+    <label class="full">Títol <input id="aTit" required></label>
+    <label>Preu (€) <input id="aPre" type="number" required></label>
     <label>m² <input id="aM2" type="number" required></label>
-    <label>Habitaciones <input id="aHab" type="number" value="4"></label>
-    <label>Baños <input id="aBan" type="number" value="2"></label>
+    <label>Habitacions <input id="aHab" type="number" value="4"></label>
+    <label>Banys <input id="aBan" type="number" value="2"></label>
     <label>Planta <input id="aPla" type="number" value="4"></label>
-    <label>Portal <select id="aPor"><option>idealista</option><option>fotocasa</option><option>habitaclia</option><option>yaencontre</option><option>otro</option></select></label>
+    <label>Portal <select id="aPor"><option>idealista</option><option>fotocasa</option><option>habitaclia</option><option>yaencontre</option><option>altre</option></select></label>
     <label><span><input type="checkbox" id="aExt" checked> Exterior</span></label>
     <label><span><input type="checkbox" id="aAsc" checked> Ascensor</span></label>
     <label><span><input type="checkbox" id="aRef" checked> A reformar</span></label>
-    <label>Calle o zona <input id="aZona"></label>
-    <label class="full">Comentario <textarea id="aDesc" rows="3"></textarea></label>
+    <label>Carrer o zona <input id="aZona"></label>
+    <label class="full">Comentari <textarea id="aDesc" rows="3"></textarea></label>
     <label class="full">Fotos <input id="aFot" type="file" accept="image/*" multiple></label>
-    <p class="full" style="margin:0;color:var(--mut);font-size:14px">Después de guardar, toca el plano en el punto donde está el piso.</p>
-    <div class="bar"><button type="button" id="aCancel">Cancelar</button><button class="pri" type="submit">Guardar y situar</button></div>
+    <p class="full" style="margin:0;color:var(--mut);font-size:14px">Després de desar, toca el plànol al punt on és el pis.</p>
+    <div class="bar"><button type="button" id="aCancel">Cancel·lar</button><button class="pri" type="submit">Desar i situar</button></div>
   </form>
 </dialog>
 
 <dialog id="dCrit">
-  <h2 style="font-size:28px;margin-bottom:6px">Criterios de búsqueda</h2>
-  <p style="color:var(--mut);margin-top:0;font-size:15px">Lo que buscan las búsquedas diarias de las 8:35. Si lo cambias, pulsa «Guardar»: se abrirá GitHub con el cambio preparado y solo tendrás que pulsar <b>Submit new issue</b>. Desde la búsqueda siguiente se usarán estos valores.</p>
+  <h2 style="font-size:28px;margin-bottom:6px">Criteris de recerca</h2>
+  <p style="color:var(--mut);margin-top:0;font-size:15px">El que busquen les recerques diàries de les 8:35. Si ho canvies, prem «Desar»: s'obrirà GitHub amb el canvi preparat i només hauràs de prémer <b>Submit new issue</b>. A partir de la recerca següent es faran servir aquests valors.</p>
   <form id="critForm" method="dialog">
-    <label>Precio máximo (€) <input id="cPre" type="number" step="5000" min="0" required></label>
-    <label>Superficie mínima (m²) <input id="cM2" type="number" step="5" min="0" required></label>
-    <label>Habitaciones mínimas <input id="cHab" type="number" min="0" max="10" required></label>
-    <label>Baños mínimos <input id="cBan" type="number" min="0" max="6" required></label>
+    <label>Preu màxim (€) <input id="cPre" type="number" step="5000" min="0" required></label>
+    <label>Superfície mínima (m²) <input id="cM2" type="number" step="5" min="0" required></label>
+    <label>Habitacions mínimes <input id="cHab" type="number" min="0" max="10" required></label>
+    <label>Banys mínims <input id="cBan" type="number" min="0" max="6" required></label>
     <label>Planta mínima <input id="cPla" type="number" min="0" max="20"></label>
-    <label>Estado <select id="cEst"><option value="reformar">A reformar</option><option value="cualquiera">Cualquiera</option><option value="buen-estado">Buen estado</option></select></label>
+    <label>Estat <select id="cEst"><option value="reformar">A reformar</option><option value="cualquiera">Qualsevol</option><option value="buen-estado">Bon estat</option></select></label>
     <fieldset class="full" style="border:1px solid var(--line);border-radius:8px;padding:8px 12px"><legend style="color:var(--mut);font-size:14px">Imprescindible</legend>
       <label style="display:inline-flex;gap:6px;margin-right:14px"><input type="checkbox" id="cAsc"> Ascensor</label>
       <label style="display:inline-flex;gap:6px;margin-right:14px"><input type="checkbox" id="cExt"> Exterior</label>
-      <label style="display:inline-flex;gap:6px;margin-right:14px"><input type="checkbox" id="cTer"> Terraza o balcón</label>
-      <label style="display:inline-flex;gap:6px"><input type="checkbox" id="cPar"> Parking</label></fieldset>
-    <fieldset class="full" style="border:1px solid var(--line);border-radius:8px;padding:8px 12px"><legend style="color:var(--mut);font-size:14px">Portales</legend>
+      <label style="display:inline-flex;gap:6px;margin-right:14px"><input type="checkbox" id="cTer"> Terrassa o balcó</label>
+      <label style="display:inline-flex;gap:6px"><input type="checkbox" id="cPar"> Pàrquing</label></fieldset>
+    <fieldset class="full" style="border:1px solid var(--line);border-radius:8px;padding:8px 12px"><legend style="color:var(--mut);font-size:14px">Portals</legend>
       <label style="display:inline-flex;gap:6px;margin-right:14px"><input type="checkbox" name="cPor" value="idealista"> idealista</label>
       <label style="display:inline-flex;gap:6px;margin-right:14px"><input type="checkbox" name="cPor" value="fotocasa"> fotocasa</label>
       <label style="display:inline-flex;gap:6px;margin-right:14px"><input type="checkbox" name="cPor" value="habitaclia"> habitaclia</label>
       <label style="display:inline-flex;gap:6px"><input type="checkbox" name="cPor" value="yaencontre"> yaencontre</label></fieldset>
-    <label class="full"><span><input type="checkbox" id="cZona"> Usar la zona dibujada ahora en el mapa (si no, entre Pl. Gala Placídia y Pl. Francesc Macià)</span></label>
-    <label class="full">Otras indicaciones <textarea id="cNot" rows="3" placeholder="Por ejemplo: acepto 2ª planta si es muy luminoso"></textarea></label>
+    <label class="full"><span><input type="checkbox" id="cZona"> Fer servir la zona dibuixada ara al mapa (si no, entre la Pl. Gal·la Placídia i la Pl. Francesc Macià)</span></label>
+    <label class="full">Altres indicacions <textarea id="cNot" rows="3" placeholder="Per exemple: accepto una 2a planta si és molt lluminós"></textarea></label>
     <p class="full" id="cInfo" style="margin:0;color:var(--mut);font-size:13px"></p>
-    <div class="bar"><button type="button" id="cCancel">Cancelar</button><button type="button" id="cCopy">Copiar para el chat</button><button class="pri" type="submit">Guardar</button></div>
+    <div class="bar"><button type="button" id="cCancel">Cancel·lar</button><button type="button" id="cCopy">Copiar per al xat</button><button class="pri" type="submit">Desar</button></div>
   </form>
 </dialog>
 
 <dialog id="dBus">
   <h2 style="font-size:28px;margin-bottom:8px">Buscar pisos</h2>
-  <p style="color:var(--mut);margin-top:0">Esta página no puede buscar por sí sola en los portales. Pulsa «Copiar y abrir Claude», pega el texto en el chat del proyecto y haré una búsqueda nueva con tu selección actual: filtros, zona dibujada, favoritos y descartes. Los pisos nuevos aparecerán aquí.</p>
+  <p style="color:var(--mut);margin-top:0">Aquesta pàgina no pot cercar sola als portals. Prem «Copiar i obrir Claude», enganxa el text al xat del projecte i faré una recerca nova amb la teva selecció actual: filtres, zona dibuixada, preferits i descartats. Els pisos nous apareixeran aquí.</p>
   <textarea id="busTxt" readonly style="width:100%;height:190px;font:14px/1.45 Montserrat,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"></textarea>
-  <div class="bar" style="display:flex;gap:8px;justify-content:end;margin-top:10px;flex-wrap:wrap"><button id="busClose">Cerrar</button><button id="busCopy">Solo copiar</button><button class="pri" id="busGo">Copiar y abrir Claude</button></div>
+  <div class="bar" style="display:flex;gap:8px;justify-content:end;margin-top:10px;flex-wrap:wrap"><button id="busClose">Tancar</button><button id="busCopy">Només copiar</button><button class="pri" id="busGo">Copiar i obrir Claude</button></div>
 </dialog>
 
 <dialog id="dExp">
-  <h2 style="font-size:28px;margin-bottom:8px">Compartir selección</h2>
-  <p style="color:var(--mut);margin-top:0">Copia este texto y pégalo en el chat: así incorporo tus favoritos, descartes, pisos añadidos y la zona dibujada a la próxima búsqueda.</p>
+  <h2 style="font-size:28px;margin-bottom:8px">Compartir selecció</h2>
+  <p style="color:var(--mut);margin-top:0">Copia aquest text i enganxa'l al xat: així incorporo els teus preferits, descartats, pisos afegits i la zona dibuixada a la propera recerca.</p>
   <textarea id="exp" readonly></textarea>
-  <div class="bar" style="display:flex;gap:8px;justify-content:end;margin-top:10px"><button id="eClose">Cerrar</button><button class="pri" id="eCopy">Copiar</button></div>
+  <div class="bar" style="display:flex;gap:8px;justify-content:end;margin-top:10px"><button id="eClose">Tancar</button><button class="pri" id="eCopy">Copiar</button></div>
 </dialog>
 <div class="toast" id="toast"></div>
 
@@ -199,7 +199,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>n.toLocaleString('es-ES')+' €';
 const kfmt=n=>n>=1e6?(n/1e6).toFixed(2).replace('.',',')+' M€':Math.round(n/1000)+'k €';
-const store={get(k,d){try{return JSON.parse(localStorage.getItem('pisos.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pisos.'+k,JSON.stringify(v));return true}catch{toast('No se ha podido guardar en este navegador');return false}}};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('pisos.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pisos.'+k,JSON.stringify(v));return true}catch{toast('No s\'ha pogut desar en aquest navegador');return false}}};
 const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)};
 
 // ---------- Callejero real (calles.js) ----------
@@ -243,7 +243,7 @@ function labels(){
 }
 const far=()=>map.getContainer().classList.toggle('zfar',map.getZoom()<15);map.on('zoomend',()=>{restyle();far()});far();map.on('moveend',labels);restyle();labels();
 const places=[
-  {n:'Pl. Francesc Macià',c:FM},{n:'Pl. Gala Placídia',c:GP},
+  {n:'Pl. Francesc Macià',c:FM},{n:'Pl. Gal·la Placídia',c:GP},
   {n:'Turó Parc',c:[41.3946,2.1407],park:1},{n:'Mercat de Galvany',c:[41.3974,2.1431]},{n:'Pl. Adrià',c:[41.4013,2.1392],park:1}
 ];
 places.forEach(p=>{
@@ -271,13 +271,13 @@ function inZone(lat,lon){
 let drawing=null, drawLine=null;
 $('bDraw').onclick=()=>{
   if(drawing){ // terminar
-    if(drawing.length<3){toast('Marca al menos 3 puntos');return}
-    zone=drawing;store.set('zona',zone);stopDraw();drawZone();render();toast('Zona guardada');return;
+    if(drawing.length<3){toast('Marca almenys 3 punts');return}
+    zone=drawing;store.set('zona',zone);stopDraw();drawZone();render();toast('Zona desada');return;
   }
-  drawing=[];$('hint').style.display='block';$('bDraw').textContent='Terminar zona';map.getContainer().style.cursor='crosshair';
+  drawing=[];$('hint').style.display='block';$('bDraw').textContent='Acabar zona';map.getContainer().style.cursor='crosshair';
 };
-function stopDraw(){drawing=null;if(drawLine)map.removeLayer(drawLine);drawLine=null;$('hint').style.display='none';$('bDraw').textContent='Dibujar zona';map.getContainer().style.cursor=''}
-$('bClear').onclick=()=>{stopDraw();zone=[];store.set('zona',zone);drawZone();render();toast('Sin zona: se muestran todos')};
+function stopDraw(){drawing=null;if(drawLine)map.removeLayer(drawLine);drawLine=null;$('hint').style.display='none';$('bDraw').textContent='Dibuixar zona';map.getContainer().style.cursor=''}
+$('bClear').onclick=()=>{stopDraw();zone=[];store.set('zona',zone);drawZone();render();toast('Sense zona: es mostren tots')};
 
 // ---------- Datos y estado ----------
 let mine=store.get('mios',[]);
@@ -289,11 +289,11 @@ const all=()=>[...window.PISOS,...mine];
 const F=()=>({precio:+$('fPrecio').value||1e12,m2:+$('fM2').value||0,hab:+$('fHab').value||0,ban:+$('fBan').value||0,asc:$('fAsc').checked,alto:$('fAlto').checked,ext:$('fExt').checked,ref:$('fRef').checked});
 function checks(p,f){
   const r=[
-    ['Precio ≤ '+kfmt(f.precio),p.precio<=f.precio],
+    ['Preu ≤ '+kfmt(f.precio),p.precio<=f.precio],
     ['≥ '+f.m2+' m²',p.m2>=f.m2],
-    [f.hab+'+ habitaciones',p.hab>=f.hab],
-    [f.ban+'+ baños',p.banos>=f.ban],
-    ['En la zona',inZone(p.lat,p.lon)]
+    [f.hab+'+ habitacions',p.hab>=f.hab],
+    [f.ban+'+ banys',p.banos>=f.ban],
+    ['A la zona',inZone(p.lat,p.lon)]
   ];
   if(f.asc) r.push(['Ascensor',p.ascensor]);
   if(f.alto) r.push(['Planta alta',p.planta==null?null:p.planta>=3]);
@@ -317,20 +317,20 @@ function render(){
       .on('click',()=>open(p.id)).addTo(layer);
   });
   const n=rows.filter(r=>r.s.all).length;
-  $('sub').textContent=`Selección al ${window.BUSQUEDA.actualizado.split('-').reverse().join('/')} · ${all().length} pisos vistos · ${n} cumplen todos tus filtros`;
+  $('sub').textContent=`Selecció a ${window.BUSQUEDA.actualizado.split('-').reverse().join('/')} · ${all().length} pisos vistos · ${n} compleixen tots els filtres`;
   if(sel&&all().some(p=>p.id===sel)) ficha(all().find(p=>p.id===sel),f); else lista(rows);
 }
 function lista(rows){
   const f=F();
-  $('side').innerHTML=`<div class="list">${rows.length?'':'<p class="empty">Ningún piso con estos filtros.</p>'}${rows.map(({p,s})=>{
+  $('side').innerHTML=`<div class="list">${rows.length?'':'<p class="empty">Cap pis amb aquests filtres.</p>'}${rows.map(({p,s})=>{
     const ph=pics(p)[0];
     return `<button class="row" data-id="${esc(p.id)}">
-      <span class="thumb" style="${ph?`background-image:url('${esc(ph)}')`:''}">${ph?'':'Sin foto'}</span>
+      <span class="thumb" style="${ph?`background-image:url('${esc(ph)}')`:''}">${ph?'':'Sense foto'}</span>
       <span><b>${esc(eur(p.precio))}</b>${estado[p.id]==='fav'?' ★':''}
-      <small>${esc(p.m2)} m² · ${esc(p.hab)} hab. · ${esc(p.banos)} baños · ${p.planta!=null?esc(p.planta)+'ª':'planta ?'}</small>
+      <small>${esc(p.m2)} m² · ${esc(p.hab)} hab. · ${esc(p.banos)} banys · ${p.planta!=null?esc(p.planta)+'a':'planta ?'}</small>
       <small>${esc(p.zona)}</small>
-      <span class="score">Cumple <i>${s.ok} de ${s.tot}</i> requisitos</span></span></button>`}).join('')}
-    ${rows.length&&!rows.some(r=>r.s.all)?'<p class="empty">Ninguno cumple todo a la vez: se muestran los más cercanos, ordenados por cuántos requisitos cumplen.</p>':''}</div>`;
+      <span class="score">Compleix <i>${s.ok} de ${s.tot}</i> requisits</span></span></button>`}).join('')}
+    ${rows.length&&!rows.some(r=>r.s.all)?'<p class="empty">Cap no ho compleix tot alhora: es mostren els més propers, ordenats per quants requisits compleixen.</p>':''}</div>`;
   $('side').querySelectorAll('.row').forEach(b=>b.onclick=()=>open(b.dataset.id));
 }
 function open(id){sel=id;try{history.replaceState(null,'','#'+id)}catch{}const p=all().find(x=>x.id===id);if(p)map.panTo([p.lat,p.lon]);render();$('side').scrollTop=0;if(innerWidth<=860)$('side').scrollIntoView({behavior:'smooth'})}
@@ -339,25 +339,25 @@ const yn=v=>v===true?['y','✓']:v===false?['n','✗']:['q','?'];
 function ficha(p,f){
   const ph=pics(p), st=estado[p.id], c=checks(p,f);
   $('side').innerHTML=`<div class="ficha">
-    <div class="top"><button id="back">← Todos los pisos</button><span style="color:var(--mut);font-size:14px;align-self:center">${esc(p.portal)}</span></div>
-    <div class="gal" id="gal">${ph.length?ph.map((u,i)=>`<img src="${esc(u)}" alt="Foto ${i+1}" loading="${i?'lazy':'eager'}" referrerpolicy="no-referrer">`).join(''):`<div class="noph"><div>Aún sin fotos guardadas.<br><a href="${esc(p.url)}" target="_blank" rel="noopener">Ver las fotos en el anuncio</a><br>o súbelas aquí abajo.</div></div>`}</div>
-    <div class="galnav"><button id="gPrev" aria-label="Foto anterior">‹</button><label style="cursor:pointer">＋ Añadir fotos<input type="file" id="gAdd" accept="image/*" multiple hidden></label><button id="gNext" aria-label="Foto siguiente">›</button></div>
+    <div class="top"><button id="back">← Tots els pisos</button><span style="color:var(--mut);font-size:14px;align-self:center">${esc(p.portal)}</span></div>
+    <div class="gal" id="gal">${ph.length?ph.map((u,i)=>`<img src="${esc(u)}" alt="Foto ${i+1}" loading="${i?'lazy':'eager'}" referrerpolicy="no-referrer">`).join(''):`<div class="noph"><div>Encara no hi ha fotos desades.<br><a href="${esc(p.url)}" target="_blank" rel="noopener">Veure les fotos a l'anunci</a><br>o puja-les aquí sota.</div></div>`}</div>
+    <div class="galnav"><button id="gPrev" aria-label="Foto anterior">‹</button><label style="cursor:pointer">＋ Afegir fotos<input type="file" id="gAdd" accept="image/*" multiple hidden></label><button id="gNext" aria-label="Foto següent">›</button></div>
     <section>
       <h2 style="font-size:26px;margin-top:6px">${esc(p.titulo)}</h2>
       <div class="price">${esc(eur(p.precio))}</div>
-      <div class="ppm">${esc(Math.round(p.precio/p.m2).toLocaleString('es-ES'))} €/m² · ${esc(p.zona)}${p.approx?' · ubicación aproximada':''}</div>
-      <div class="specs"><div><b>${esc(p.m2)}</b>m²</div><div><b>${esc(p.hab)}</b>hab.</div><div><b>${esc(p.banos)}</b>baños</div><div><b>${p.planta!=null?esc(p.planta)+'ª':'?'}</b>planta</div></div>
+      <div class="ppm">${esc(Math.round(p.precio/p.m2).toLocaleString('ca-ES'))} €/m² · ${esc(p.zona)}${p.approx?' · ubicació aproximada':''}</div>
+      <div class="specs"><div><b>${esc(p.m2)}</b>m²</div><div><b>${esc(p.hab)}</b>hab.</div><div><b>${esc(p.banos)}</b>banys</div><div><b>${p.planta!=null?esc(p.planta)+'a':'?'}</b>planta</div></div>
       <ul class="checks">${c.map(([t,v])=>{const[k,s]=yn(v);return`<li class="${k}">${s} ${esc(t)}</li>`}).join('')}</ul>
-      ${p.nota?`<div class="nota"><b>Por qué está en la selección.</b> ${esc(p.nota)}</div>`:''}
+      ${p.nota?`<div class="nota"><b>Per què és a la selecció.</b> ${esc(p.nota)}</div>`:''}
       <p>${esc(p.descripcion)}</p>
       ${p.extras&&p.extras.length?`<div class="tags">${p.extras.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
       <div class="acts">
-        ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">Ver anuncio</a>`:''}
-        <button id="sFav">${st==='fav'?'★ Favorito':'☆ Favorito'}</button>
+        ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">Veure l'anunci</a>`:''}
+        <button id="sFav">${st==='fav'?'★ Preferit':'☆ Preferit'}</button>
         <button id="sDesc">${st==='desc'?'Recuperar':'Descartar'}</button>
-        ${p.mio?'<button id="sDel">Borrar</button>':''}
+        ${p.mio?'<button id="sDel">Esborrar</button>':''}
       </div>
-      <p class="meta">${p.agencia?esc(p.agencia)+' · ':''}visto el ${esc((p.visto||'').split('-').reverse().join('/'))}${p.approx?' · el anuncio no publica la calle':''}</p>
+      <p class="meta">${p.agencia?esc(p.agencia)+' · ':''}vist el ${esc((p.visto||'').split('-').reverse().join('/'))}${p.approx?' · l\'anunci no publica el carrer':''}</p>
     </section></div>`;
   $('back').onclick=close;
   const g=$('gal'),go=d=>g.scrollTo({left:g.scrollLeft+d*g.clientWidth,behavior:'smooth'});
@@ -371,7 +371,7 @@ function ficha(p,f){
 function shrink(file){return new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);r(c.toDataURL('image/jpeg',.72))};i.onerror=()=>r(null);i.src=URL.createObjectURL(file)})}
 async function addPhotos(id,files){
   const list=[...(fotos[id]||[])];for(const f of files){const d=await shrink(f);if(d)list.push(d)}
-  fotos[id]=list;if(!store.set('fotos',fotos)){fotos[id]=list.slice(0,-files.length)}else toast('Fotos guardadas en este navegador');
+  fotos[id]=list;if(!store.set('fotos',fotos)){fotos[id]=list.slice(0,-files.length)}else toast('Fotos desades en aquest navegador');
 }
 
 // ---------- Añadir piso ----------
@@ -380,16 +380,16 @@ $('aCancel').onclick=()=>$('dAdd').close();
 $('addForm').onsubmit=async e=>{
   e.preventDefault();
   const p={id:'mio-'+Date.now(),mio:true,titulo:$('aTit').value,precio:+$('aPre').value,m2:+$('aM2').value,hab:+$('aHab').value,banos:+$('aBan').value,planta:$('aPla').value===''?null:+$('aPla').value,
-    exterior:$('aExt').checked,ascensor:$('aAsc').checked,reformar:$('aRef').checked,zona:$('aZona').value||'Ubicación marcada a mano',portal:$('aPor').value,url:$('aUrl').value,
+    exterior:$('aExt').checked,ascensor:$('aAsc').checked,reformar:$('aRef').checked,zona:$('aZona').value||'Ubicació marcada a mà',portal:$('aPor').value,url:$('aUrl').value,
     descripcion:$('aDesc').value,nota:'',extras:[],visto:new Date().toLocaleDateString('sv'),approx:false};
   const files=$('aFot').files;$('dAdd').close();
-  placing={p,files};$('hint').textContent='Toca el plano donde está el piso.';$('hint').style.display='block';map.getContainer().style.cursor='crosshair';
+  placing={p,files};$('hint').textContent='Toca el plànol on és el pis.';$('hint').style.display='block';map.getContainer().style.cursor='crosshair';
 };
 
 map.on('click',async e=>{
   if(drawing){drawing.push([e.latlng.lat,e.latlng.lng]);if(drawLine)map.removeLayer(drawLine);drawLine=L.polygon(drawing,{color:'#1d2bd8',dashArray:'6 6',weight:2,fillOpacity:.05}).addTo(map);return}
   if(placing){const{p,files}=placing;placing=null;p.lat=e.latlng.lat;p.lon=e.latlng.lng;mine.push(p);store.set('mios',mine);if(files&&files.length)await addPhotos(p.id,files);
-    $('hint').style.display='none';$('hint').textContent='Toca el plano para marcar los vértices. Pulsa «Terminar zona» cuando acabes.';map.getContainer().style.cursor='';open(p.id);toast('Piso añadido')}
+    $('hint').style.display='none';$('hint').textContent='Toca el plànol per marcar els vèrtexs. Prem «Acabar zona» quan acabis.';map.getContainer().style.cursor='';open(p.id);toast('Pis afegit')}
 });
 
 // ---------- Compartir ----------
@@ -401,26 +401,26 @@ $('eClose').onclick=()=>$('dExp').close();
 // ---------- Buscar pisos (petición a Claude) ----------
 const CLAUDE_URL='https://claude.ai/code/project/chan_019K2AK6gTD4c38HRsEbUfcQ';
 function peticion(){
-  const f=F(),req=[f.asc&&'ascensor',f.alto&&'planta alta (3ª o más)',f.ext&&'exterior',f.ref&&'a reformar'].filter(Boolean);
+  const f=F(),req=[f.asc&&'ascensor',f.alto&&'planta alta (3a o més)',f.ext&&'exterior',f.ref&&'a reformar'].filter(Boolean);
   const fav=all().filter(p=>estado[p.id]==='fav').map(p=>p.id),des=all().filter(p=>estado[p.id]==='desc').map(p=>p.id);
-  const z=zone&&zone.length>2?'la zona marcada en el mapa (polígono lat,lon): '+zone.map(c=>c[0].toFixed(5)+','+c[1].toFixed(5)).join(' ; '):'toda la zona entre la Pl. Gala Placídia y la Pl. Francesc Macià';
-  return ['Busca pisos nuevos en venta con mi selección actual del buscador:',
-    '- Precio máximo: '+(f.precio<1e12?eur(f.precio):'sin límite'),
-    '- Mínimo '+f.m2+' m², '+f.hab+'+ habitaciones, '+f.ban+'+ baños',
-    '- Imprescindible: '+(req.length?req.join(', '):'nada más'),
+  const z=zone&&zone.length>2?'la zona marcada al mapa (polígon lat,lon): '+zone.map(c=>c[0].toFixed(5)+','+c[1].toFixed(5)).join(' ; '):'tota la zona entre la Pl. Gal·la Placídia i la Pl. Francesc Macià';
+  return ['Busca pisos nous en venda amb la meva selecció actual del cercador:',
+    '- Preu màxim: '+(f.precio<1e12?eur(f.precio):'sense límit'),
+    '- Mínim '+f.m2+' m², '+f.hab+'+ habitacions, '+f.ban+'+ banys',
+    '- Imprescindible: '+(req.length?req.join(', '):'res més'),
     '- Zona: '+z,
-    fav.length?'- Favoritos (sigue su estado y precio): '+fav.join(', '):'',
-    des.length?'- Descartados (no los vuelvas a proponer): '+des.join(', '):'',
-    'Busca en todos los portales, añade los nuevos a la web y quita los que ya no estén publicados.'].filter(Boolean).join('\n');
+    fav.length?'- Preferits (segueix-ne l\'estat i el preu): '+fav.join(', '):'',
+    des.length?'- Descartats (no els tornis a proposar): '+des.join(', '):'',
+    'Busca a tots els portals, afegeix els nous a la web i treu els que ja no estiguin publicats.'].filter(Boolean).join('\n');
 }
 $('bBus').onclick=()=>{$('busTxt').value=peticion();$('dBus').showModal()};
 $('busClose').onclick=()=>$('dBus').close();
-const copyBus=async()=>{try{await navigator.clipboard.writeText($('busTxt').value);toast('Copiado: pégalo en el chat de Claude');return true}catch{$('busTxt').select();toast('Selecciona el texto y cópialo');return false}};
+const copyBus=async()=>{try{await navigator.clipboard.writeText($('busTxt').value);toast('Copiat: enganxa-ho al xat de Claude');return true}catch{$('busTxt').select();toast('Selecciona el text i copia\'l');return false}};
 $('busCopy').onclick=copyBus;
 $('busGo').onclick=async()=>{await copyBus();window.open(CLAUDE_URL,'_blank','noopener');$('dBus').close()};
-$('eCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('exp').value);toast('Copiado')}catch{$('exp').select();toast('Selecciona el texto y cópialo')}};
+$('eCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('exp').value);toast('Copiat')}catch{$('exp').select();toast('Selecciona el text i copia\'l')}};
 
-addEventListener('claude:export',e=>e.detail.setRows('#side',all().map(p=>({Precio:eur(p.precio),'m²':p.m2,Habitaciones:p.hab,'Baños':p.banos,Planta:p.planta??'',Zona:p.zona,Estado:estado[p.id]||'',Anuncio:p.url||''}))));
+addEventListener('claude:export',e=>e.detail.setRows('#side',all().map(p=>({Preu:eur(p.precio),'m²':p.m2,Habitacions:p.hab,'Banys':p.banos,Planta:p.planta??'',Zona:p.zona,Estat:estado[p.id]||'',Anunci:p.url||''}))));
 // filtros recordados
 // ---------- Criterios de búsqueda ----------
 const DEFCRIT={precioMax:575000,m2Min:120,hab:4,banos:2,plantaMin:3,estado:'reformar',ascensor:true,exterior:true,terraza:false,parking:false,portales:['idealista','fotocasa','habitaclia','yaencontre'],zona:null,notas:''};
@@ -430,22 +430,22 @@ if(CRIT.reformar===false&&!('estado' in ((window.BUSQUEDA||{}).criterios||{})))C
 const critFromForm=()=>({precioMax:+$('cPre').value,m2Min:+$('cM2').value,hab:+$('cHab').value,banos:+$('cBan').value,plantaMin:$('cPla').value===''?0:+$('cPla').value,estado:$('cEst').value,
   ascensor:$('cAsc').checked,exterior:$('cExt').checked,terraza:$('cTer').checked,parking:$('cPar').checked,
   portales:[...document.querySelectorAll('input[name=cPor]:checked')].map(x=>x.value),zona:$('cZona').checked&&zone&&zone.length>2?zone.map(c=>[+c[0].toFixed(5),+c[1].toFixed(5)]):null,notas:$('cNot').value.trim()});
-const critTxt=c=>['Precio máximo: '+eur(c.precioMax),'Mínimo '+c.m2Min+' m², '+c.hab+'+ habitaciones, '+c.banos+'+ baños','Planta mínima: '+(c.plantaMin||'cualquiera'),'Estado: '+({reformar:'a reformar',cualquiera:'cualquiera','buen-estado':'buen estado'})[c.estado],
-  'Imprescindible: '+([c.ascensor&&'ascensor',c.exterior&&'exterior',c.terraza&&'terraza o balcón',c.parking&&'parking'].filter(Boolean).join(', ')||'nada más'),'Portales: '+c.portales.join(', '),
-  'Zona: '+(c.zona?'polígono dibujado ('+c.zona.length+' puntos)':'entre Pl. Gala Placídia y Pl. Francesc Macià'),c.notas?'Otras indicaciones: '+c.notas:''].filter(Boolean).join('\n');
+const critTxt=c=>['Preu màxim: '+eur(c.precioMax),'Mínim '+c.m2Min+' m², '+c.hab+'+ habitacions, '+c.banos+'+ banys','Planta mínima: '+(c.plantaMin||'qualsevol'),'Estat: '+({reformar:'a reformar',cualquiera:'qualsevol','buen-estado':'bon estat'})[c.estado],
+  'Imprescindible: '+([c.ascensor&&'ascensor',c.exterior&&'exterior',c.terraza&&'terrassa o balcó',c.parking&&'pàrquing'].filter(Boolean).join(', ')||'res més'),'Portals: '+c.portales.join(', '),
+  'Zona: '+(c.zona?'polígon dibuixat ('+c.zona.length+' punts)':'entre la Pl. Gal·la Placídia i la Pl. Francesc Macià'),c.notas?'Altres indicacions: '+c.notas:''].filter(Boolean).join('\n');
 $('bCrit').onclick=()=>{const c=store.get('critPend',null)||CRIT;
   $('cPre').value=c.precioMax;$('cM2').value=c.m2Min;$('cHab').value=c.hab;$('cBan').value=c.banos;$('cPla').value=c.plantaMin||0;$('cEst').value=c.estado;
   $('cAsc').checked=!!c.ascensor;$('cExt').checked=!!c.exterior;$('cTer').checked=!!c.terraza;$('cPar').checked=!!c.parking;
   document.querySelectorAll('input[name=cPor]').forEach(x=>x.checked=c.portales.includes(x.value));$('cZona').checked=!!c.zona;$('cNot').value=c.notas||'';
-  $('cInfo').textContent=store.get('critPend',null)?'Tienes un cambio guardado el '+store.get('critPendFecha','')+' que se aplicará en la próxima búsqueda diaria.':'Vigentes desde el '+window.BUSQUEDA.actualizado.split('-').reverse().join('/')+'.';
+  $('cInfo').textContent=store.get('critPend',null)?'Tens un canvi desat el '+store.get('critPendFecha','')+' que s\'aplicarà a la propera recerca diària.':'Vigents des del '+window.BUSQUEDA.actualizado.split('-').reverse().join('/')+'.';
   $('dCrit').showModal()};
 $('cCancel').onclick=()=>$('dCrit').close();
-$('cCopy').onclick=async()=>{const t='Cambia los criterios de búsqueda del buscador a:\n'+critTxt(critFromForm());try{await navigator.clipboard.writeText(t);toast('Copiado: pégalo en el chat de Claude')}catch{toast('No se ha podido copiar')}};
-$('critForm').onsubmit=e=>{e.preventDefault();const c=critFromForm();if(!c.portales.length){toast('Marca al menos un portal');return}
-  const body='Nuevos criterios para las búsquedas diarias:\n\n'+critTxt(c)+'\n\n```json\n'+JSON.stringify(c)+'\n```\n';
-  const u='https://github.com/mrxcolome/buscador-pisos/issues/new?title='+encodeURIComponent('Criterios de búsqueda')+'&body='+encodeURIComponent(body);
-  window.open(u,'_blank','noopener');store.set('critPend',c);store.set('critPendFecha',new Date().toLocaleDateString('es-ES'));
-  aplicaCrit(c);$('dCrit').close();toast('Pulsa «Submit new issue» en GitHub para confirmarlo')};
+$('cCopy').onclick=async()=>{const t='Canvia els criteris de recerca del cercador a:\n'+critTxt(critFromForm());try{await navigator.clipboard.writeText(t);toast('Copiat: enganxa-ho al xat de Claude')}catch{toast('No s\'ha pogut copiar')}};
+$('critForm').onsubmit=e=>{e.preventDefault();const c=critFromForm();if(!c.portales.length){toast('Marca almenys un portal');return}
+  const body='Criteris nous per a les recerques diàries:\n\n'+critTxt(c)+'\n\n```json\n'+JSON.stringify(c)+'\n```\n';
+  const u='https://github.com/mrxcolome/buscador-pisos/issues/new?title='+encodeURIComponent('Criteris de recerca')+'&body='+encodeURIComponent(body);
+  window.open(u,'_blank','noopener');store.set('critPend',c);store.set('critPendFecha',new Date().toLocaleDateString('ca-ES'));
+  aplicaCrit(c);$('dCrit').close();toast('Prem «Submit new issue» a GitHub per confirmar-ho')};
 function aplicaCrit(c){$('fPrecio').value=c.precioMax;$('fM2').value=c.m2Min;$('fHab').value=c.hab;$('fBan').value=c.banos;$('fAsc').checked=!!c.ascensor;$('fAlto').checked=(c.plantaMin||0)>=3;$('fExt').checked=!!c.exterior;$('fRef').checked=c.estado==='reformar';
   if(c.zona){zone=c.zona;store.set('zona',zone);drawZone()}store.set('filtros',null)}
 // cuando cambian los criterios vigentes (data.js), los filtros vuelven a ellos
