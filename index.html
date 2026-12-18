@@ -194,6 +194,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>n.toLocaleString('es-ES')+' €';
 const esNou=p=>p.nou&&(Date.now()-new Date(p.nou+'T00:00:00'))<3*864e5;
+const portalDe=u=>{const h=(u.match(/\/\/(?:www\.)?([^/.]+)/)||[])[1]||'';return({idealista:'idealista',fotocasa:'fotocasa',habitaclia:'habitaclia',yaencontre:'yaencontre'})[h]||h||'el portal'};
 const kfmt=n=>n>=1e6?(n/1e6).toFixed(2).replace('.',',')+' M€':Math.round(n/1000)+'k €';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('pisos.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pisos.'+k,JSON.stringify(v));return true}catch{toast('No s\'ha pogut desar en aquest navegador');return false}}};
 const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)};
@@ -343,9 +344,7 @@ function ficha(p,f){
       <p>${esc(p.descripcion)}</p>
       ${p.extras&&p.extras.length?`<div class="tags">${p.extras.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
       <div class="acts">
-        ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">Veure l'anunci</a>`:''}
-        <button id="sFav">${st==='fav'?'★ Preferit':'☆ Preferit'}</button>
-        <button id="sDesc">${st==='desc'?'Recuperar':'Descartar'}</button>
+        ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">Veure l'anunci a ${esc(portalDe(p.url))}</a>`:''}
         ${p.mio?'<button id="sDel">Esborrar</button>':''}
       </div>
       <p class="meta">${p.agencia?esc(p.agencia)+' · ':''}vist el ${esc((p.visto||'').split('-').reverse().join('/'))}${p.approx?' · l\'anunci no publica el carrer':''}</p>
@@ -355,8 +354,6 @@ function ficha(p,f){
   $('gPrev').onclick=()=>go(-1);$('gNext').onclick=()=>go(1);
   g.tabIndex=0;g.onkeydown=e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)};
   $('gAdd').onchange=async e=>{await addPhotos(p.id,e.target.files);render()};
-  $('sFav').onclick=()=>{estado[p.id]=st==='fav'?undefined:'fav';store.set('estado',estado);render()};
-  $('sDesc').onclick=()=>{estado[p.id]=st==='desc'?undefined:'desc';store.set('estado',estado);if(st!=='desc')close();else render()};
   if(p.mio) $('sDel').onclick=()=>{mine=mine.filter(x=>x.id!==p.id);delete fotos[p.id];store.set('mios',mine);store.set('fotos',fotos);close()};
 }
 function shrink(file){return new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);r(c.toDataURL('image/jpeg',.72))};i.onerror=()=>r(null);i.src=URL.createObjectURL(file)})}
