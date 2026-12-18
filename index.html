@@ -112,7 +112,7 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
   <label hidden><input type="checkbox" id="fAlto" checked> Alt (3a o més)</label>
   <label hidden><input type="checkbox" id="fExt" checked> Exterior</label>
   <label hidden><input type="checkbox" id="fRef" checked> A reformar</label>
-  <label><input type="checkbox" id="fTodos" checked> Veure també els que no encaixen</label>
+  <label><input type="checkbox" id="fTodos" checked> Veure també els que s'hi acosten (±10%)</label>
   <label><input type="checkbox" id="fDesc"> Veure descartats</label>
 </div>
 <main>
@@ -292,7 +292,10 @@ const layer=L.layerGroup().addTo(map);
 function render(){
   const f=F(), showAll=$('fTodos').checked, showDesc=$('fDesc').checked;
   layer.clearLayers();
-  const rows=all().map(p=>({p,s:score(p,f)})).filter(({p,s})=>(showAll||s.all)&&(showDesc||estado[p.id]!=='desc'))
+  // marge màxim del 10% respecte als criteris: el que s'allunya més no es mostra mai
+  const marge=p=>p.precio<=f.precio*1.1&&p.m2>=f.m2*0.9&&p.hab>=f.hab*0.9&&p.banos>=f.ban*0.9;
+  const vis=all().filter(marge);
+  const rows=vis.map(p=>({p,s:score(p,f)})).filter(({p,s})=>(showAll||s.all)&&(showDesc||estado[p.id]!=='desc'))
     .sort((a,b)=>(b.s.all-a.s.all)||(b.s.ok/b.s.tot-a.s.ok/a.s.tot)||(a.p.precio-b.p.precio));
   rows.forEach(({p,s})=>{
     if(p.approx) L.circle([p.lat,p.lon],{radius:110,color:'#1d2bd8',weight:1,dashArray:'4 4',fillOpacity:.04,interactive:false}).addTo(layer);
@@ -301,7 +304,7 @@ function render(){
       .on('click',()=>open(p.id)).addTo(layer);
   });
   const n=rows.filter(r=>r.s.all).length;
-  $('sub').textContent=`Selecció a ${window.BUSQUEDA.actualizado.split('-').reverse().join('/')} · ${all().length} pisos vistos · ${n} compleixen tots els filtres`;
+  $('sub').textContent=`Selecció a ${window.BUSQUEDA.actualizado.split('-').reverse().join('/')} · ${vis.length} pisos dins del marge del 10% · ${n} compleixen tots els criteris`;
   if(sel&&all().some(p=>p.id===sel)) ficha(all().find(p=>p.id===sel),f); else lista(rows);
 }
 function lista(rows){
