@@ -255,7 +255,7 @@ let zone=defaultZone();
 let zoneLayer=null;
 function drawZone(){
   if(zoneLayer) map.removeLayer(zoneLayer);
-  zoneLayer=zone&&zone.length>2?L.polygon(zone,{color:'#1d2bd8',weight:2,fillColor:'#1d2bd8',fillOpacity:.05,interactive:false}).addTo(map):null;
+  zoneLayer=zone&&zone.length>2?L.polygon(zone,{color:'#1d2bd8',weight:2.5,dashArray:'2 7',lineCap:'round',fill:false,interactive:false}).addTo(map):null;
 }
 function inZone(lat,lon){
   if(!zone||zone.length<3) return true;
