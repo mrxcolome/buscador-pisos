@@ -198,7 +198,7 @@ const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clear
 
 // ---------- Callejero real (calles.js) ----------
 const FM=[41.3927,2.1445], GP=[41.3993,2.1529];
-const map=L.map('map',{zoomControl:true,attributionControl:false,doubleClickZoom:false,minZoom:13,maxZoom:19,maxBounds:[[41.348,2.080],[41.437,2.220]],maxBoundsViscosity:.8,preferCanvas:false}).setView([41.3962,2.1480],16);
+const map=L.map('map',{zoomControl:true,attributionControl:false,doubleClickZoom:false,minZoom:13,maxZoom:19,maxBounds:[[41.348,2.080],[41.437,2.220]],zoomSnap:.25,maxBoundsViscosity:.8,preferCanvas:false}).setView([41.3962,2.1480],16);
 map.createPane('lbl').style.zIndex=450;map.getPane('lbl').style.pointerEvents='none';
 const rend=L.svg({padding:.6});
 (window.AREAS||[]).forEach(a=>L.polygon(a.p,{className:'ar-'+a.t,stroke:false,fillOpacity:1,interactive:false,renderer:rend}).addTo(map));
@@ -402,7 +402,9 @@ const critTxt=c=>['Preu màxim: '+eur(c.precioMax),'Mínim '+c.m2Min+' m², '+c.
   'Imprescindible: '+([c.ascensor&&'ascensor',c.exterior&&'exterior',c.terraza&&'terrassa o balcó',c.parking&&'pàrquing'].filter(Boolean).join(', ')||'res més'),'Portals: '+c.portales.join(', '),
   'Zona: '+(c.zona?'polígon dibuixat al mapa (lat,lon): '+c.zona.map(q=>q[0]+','+q[1]).join(' ; '):'entre la Pl. Gal·la Placídia i la Pl. Francesc Macià'),c.notas?'Altres indicacions: '+c.notas:''].filter(Boolean).join('\n');
 let critZona=null;
-const critVig=()=>store.get('critPend',null)||CRIT;
+const CRITV=JSON.stringify(CRIT);
+const pendOk=()=>store.get('critPend',null)&&store.get('critPendBase',null)===CRITV;
+const critVig=()=>pendOk()?store.get('critPend',null):CRIT;
 let cmap=null,cLayer=null,cDraw=null,cLine=null;
 function miniMap(){if(cmap){cmap.invalidateSize();return}
   cmap=L.map('cMap',{attributionControl:false,doubleClickZoom:false,minZoom:13,maxZoom:18,maxBounds:[[41.348,2.080],[41.437,2.220]]}).setView([41.398,2.142],14);
@@ -423,18 +425,19 @@ function omplirCrit(c){
   $('cPre').value=c.precioMax;$('cM2').value=c.m2Min;$('cHab').value=c.hab;$('cBan').value=c.banos;$('cPla').value=c.plantaMin||0;$('cEst').value=c.estado;
   $('cAsc').checked=!!c.ascensor;$('cExt').checked=!!c.exterior;$('cTer').checked=!!c.terraza;$('cPar').checked=!!c.parking;
   document.querySelectorAll('input[name=cPor]').forEach(x=>x.checked=c.portales.includes(x.value));critZona=c.zona||null;zonaTxt();$('cNot').value=c.notas||'';
-  $('cInfo').textContent=store.get('critPend',null)?'Tens un canvi desat el '+store.get('critPendFecha','')+' que s\'aplicarà a la propera recerca diària.':'Vigents des del '+window.BUSQUEDA.actualizado.split('-').reverse().join('/')+'.';}
+  $('cInfo').textContent=pendOk()?'Tens un canvi desat el '+store.get('critPendFecha','')+' que s\'aplicarà a la propera recerca diària.':'Vigents des del '+window.BUSQUEDA.actualizado.split('-').reverse().join('/')+'.';}
 $('cCancel').onclick=()=>$('dCrit').close();
 $('cCopy').onclick=async()=>{const t='Canvia els criteris de recerca del cercador a:\n'+critTxt(critFromForm());try{await navigator.clipboard.writeText(t);toast('Copiat: enganxa-ho al xat de Claude')}catch{toast('No s\'ha pogut copiar')}};
 $('critForm').onsubmit=e=>{e.preventDefault();const c=critFromForm();if(!c.portales.length){toast('Marca almenys un portal');return}
   const body='Criteris nous per a les recerques diàries:\n\n'+critTxt(c)+'\n\n```json\n'+JSON.stringify(c)+'\n```\n';
   const u='https://github.com/mrxcolome/buscador-pisos/issues/new?title='+encodeURIComponent('Criteris de recerca')+'&body='+encodeURIComponent(body);
-  window.open(u,'_blank','noopener');store.set('critPend',c);store.set('critPendFecha',new Date().toLocaleDateString('ca-ES'));
+  window.open(u,'_blank','noopener');store.set('critPend',c);store.set('critPendBase',CRITV);store.set('critPendFecha',new Date().toLocaleDateString('ca-ES'));
   aplicaCrit(c);$('dCrit').close();toast('Prem «Submit new issue» a GitHub per confirmar-ho')};
 function aplicaCrit(c){$('fPrecio').value=c.precioMax;$('fM2').value=c.m2Min;$('fHab').value=c.hab;$('fBan').value=c.banos;$('fAsc').checked=!!c.ascensor;$('fAlto').checked=(c.plantaMin||0)>=3;$('fExt').checked=!!c.exterior;$('fRef').checked=c.estado==='reformar';
   zone=c.zona||defaultZone();drawZone();store.set('filtros',null)}
 // cuando cambian los criterios vigentes (data.js), los filtros vuelven a ellos
-{const v=JSON.stringify(CRIT);if(store.get('critv',null)!==v){if(store.get('critv',null)!==null||!store.get('filtros',null))aplicaCrit(CRIT);store.set('critv',v);store.set('critPend',null)}}
+// els filtres ja no es veuen: sempre surten dels criteris vigents (o del canvi pendent d'aplicar)
+if(!pendOk())store.set('critPend',null);aplicaCrit(critVig());
 zone=critVig().zona||defaultZone();
 const fids=['fPrecio','fM2','fHab','fBan','fAsc','fAlto','fExt','fRef','fTodos','fDesc'];
 const saved=store.get('filtros',null);if(saved)fids.forEach(i=>{if(i in saved){const el=$(i);if(el.type==='checkbox')el.checked=saved[i];else el.value=saved[i]}});
