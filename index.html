@@ -97,7 +97,8 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
     <p id="sub">Selección en curso · hasta 575.000 € · 120 m², 4 hab., 2 baños</p>
   </div>
   <div class="tools">
-    <button id="bDraw" class="pri">Dibujar zona</button>
+    <button id="bBus" class="pri">Buscar pisos</button>
+    <button id="bDraw">Dibujar zona</button>
     <button id="bClear">Quitar zona</button>
     <button id="bAdd">Añadir piso</button>
     <button id="bExp">Compartir selección</button>
@@ -144,6 +145,13 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
     <p class="full" style="margin:0;color:var(--mut);font-size:14px">Después de guardar, toca el plano en el punto donde está el piso.</p>
     <div class="bar"><button type="button" id="aCancel">Cancelar</button><button class="pri" type="submit">Guardar y situar</button></div>
   </form>
+</dialog>
+
+<dialog id="dBus">
+  <h2 style="font-size:28px;margin-bottom:8px">Buscar pisos</h2>
+  <p style="color:var(--mut);margin-top:0">Esta página no puede buscar por sí sola en los portales. Pulsa «Copiar y abrir Claude», pega el texto en el chat del proyecto y haré una búsqueda nueva con tu selección actual: filtros, zona dibujada, favoritos y descartes. Los pisos nuevos aparecerán aquí.</p>
+  <textarea id="busTxt" readonly style="width:100%;height:190px;font:14px/1.45 Montserrat,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"></textarea>
+  <div class="bar" style="display:flex;gap:8px;justify-content:end;margin-top:10px;flex-wrap:wrap"><button id="busClose">Cerrar</button><button id="busCopy">Solo copiar</button><button class="pri" id="busGo">Copiar y abrir Claude</button></div>
 </dialog>
 
 <dialog id="dExp">
@@ -362,6 +370,26 @@ $('bExp').onclick=()=>{
   $('exp').value=JSON.stringify(out,null,1);$('dExp').showModal();
 };
 $('eClose').onclick=()=>$('dExp').close();
+// ---------- Buscar pisos (petición a Claude) ----------
+const CLAUDE_URL='https://claude.ai/code/project/chan_019K2AK6gTD4c38HRsEbUfcQ';
+function peticion(){
+  const f=F(),req=[f.asc&&'ascensor',f.alto&&'planta alta (3ª o más)',f.ext&&'exterior',f.ref&&'a reformar'].filter(Boolean);
+  const fav=all().filter(p=>estado[p.id]==='fav').map(p=>p.id),des=all().filter(p=>estado[p.id]==='desc').map(p=>p.id);
+  const z=zone&&zone.length>2?'la zona marcada en el mapa (polígono lat,lon): '+zone.map(c=>c[0].toFixed(5)+','+c[1].toFixed(5)).join(' ; '):'toda la zona entre la Pl. Gala Placídia y la Pl. Francesc Macià';
+  return ['Busca pisos nuevos en venta con mi selección actual del buscador:',
+    '- Precio máximo: '+(f.precio<1e12?eur(f.precio):'sin límite'),
+    '- Mínimo '+f.m2+' m², '+f.hab+'+ habitaciones, '+f.ban+'+ baños',
+    '- Imprescindible: '+(req.length?req.join(', '):'nada más'),
+    '- Zona: '+z,
+    fav.length?'- Favoritos (sigue su estado y precio): '+fav.join(', '):'',
+    des.length?'- Descartados (no los vuelvas a proponer): '+des.join(', '):'',
+    'Busca en todos los portales, añade los nuevos a la web y quita los que ya no estén publicados.'].filter(Boolean).join('\n');
+}
+$('bBus').onclick=()=>{$('busTxt').value=peticion();$('dBus').showModal()};
+$('busClose').onclick=()=>$('dBus').close();
+const copyBus=async()=>{try{await navigator.clipboard.writeText($('busTxt').value);toast('Copiado: pégalo en el chat de Claude');return true}catch{$('busTxt').select();toast('Selecciona el texto y cópialo');return false}};
+$('busCopy').onclick=copyBus;
+$('busGo').onclick=async()=>{await copyBus();window.open(CLAUDE_URL,'_blank','noopener');$('dBus').close()};
 $('eCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('exp').value);toast('Copiado')}catch{$('exp').select();toast('Selecciona el texto y cópialo')}};
 
 addEventListener('claude:export',e=>e.detail.setRows('#side',all().map(p=>({Precio:eur(p.precio),'m²':p.m2,Habitaciones:p.hab,'Baños':p.banos,Planta:p.planta??'',Zona:p.zona,Estado:estado[p.id]||'',Anuncio:p.url||''}))));
