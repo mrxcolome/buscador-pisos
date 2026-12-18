@@ -427,7 +427,7 @@ $('critForm').onsubmit=e=>{e.preventDefault();const c=critFromForm();if(!c.porta
 function aplicaCrit(c){$('fPrecio').value=c.precioMax;$('fM2').value=c.m2Min;$('fHab').value=c.hab;$('fBan').value=c.banos;$('fAsc').checked=!!c.ascensor;$('fAlto').checked=(c.plantaMin||0)>=3;$('fExt').checked=!!c.exterior;$('fRef').checked=c.estado==='reformar';
   zone=c.zona||defaultZone();drawZone();store.set('filtros',null)}
 // cuando cambian los criterios vigentes (data.js), los filtros vuelven a ellos
-{const v=JSON.stringify(CRIT);if(store.get('critv',null)!==v){if(store.get('critv',null)!==null||!store.get('filtros',null))aplicaCrit(CRIT);store.set('critv',v);const pend=store.get('critPend',null);if(pend&&JSON.stringify(Object.assign({},DEFCRIT,pend))===v)store.set('critPend',null)}}
+{const v=JSON.stringify(CRIT);if(store.get('critv',null)!==v){if(store.get('critv',null)!==null||!store.get('filtros',null))aplicaCrit(CRIT);store.set('critv',v);store.set('critPend',null)}}
 zone=critVig().zona||defaultZone();
 const fids=['fPrecio','fM2','fHab','fBan','fAsc','fAlto','fExt','fRef','fTodos','fDesc'];
 const saved=store.get('filtros',null);if(saved)fids.forEach(i=>{if(i in saved){const el=$(i);if(el.type==='checkbox')el.checked=saved[i];else el.value=saved[i]}});
