@@ -1,4 +1,5 @@
 // Selección de pisos. Cada búsqueda nueva añade o actualiza entradas aquí.
+// fotos: enlaces originales de las fotos del anuncio.
 // approx: true = el anuncio no da la calle; el círculo marca la zona probable.
 window.BUSQUEDA = {
   actualizado: "2026-12-18",
@@ -7,6 +8,18 @@ window.BUSQUEDA = {
 window.PISOS = [
   {
     id: "ya-51945-113298502",
+    fotos: [
+      "https://media.yaencontre.com/img/photo/w1024/51945/51945-58036792-1540198592.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/51945/51945-58036792-1540198593.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/51945/51945-58036792-1540198594.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/51945/51945-58036792-1540198595.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/51945/51945-58036792-1540198596.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/51945/51945-58036792-1540198597.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/51945/51945-58036792-1540198598.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/51945/51945-58036792-1540198599.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/51945/51945-58036792-1540198600.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/51945/51945-58036792-1540198631.jpg"
+      ],
     titulo: "4 habitaciones por reformar, con chimenea y terraza cubierta",
     precio: 650000, m2: 110, hab: 4, banos: 2, planta: 3,
     exterior: true, ascensor: true, reformar: true,
@@ -20,21 +33,19 @@ window.PISOS = [
     nota: "El que más encaja en estado (a reformar, exterior, ascensor). Falla en metros (110 frente a 120) y supera el presupuesto en 75.000 €, pero tiene bajada de precio: margen para negociar."
   },
   {
-    id: "ya-86463-112775021",
-    titulo: "126 m², 4 habitaciones, oportunidad de reforma",
-    precio: 650000, m2: 126, hab: 4, banos: 2, planta: 2,
-    exterior: null, ascensor: true, reformar: true,
-    zona: "Entorno Balmes - Pàdua (calle no publicada)",
-    lat: 41.4031, lon: 2.1434, approx: true,
-    portal: "yaencontre", agencia: "",
-    url: "https://www.yaencontre.com/venta/piso/inmueble-86463-112775021",
-    visto: "2026-10-29",
-    extras: ["Ascensor"],
-    descripcion: "Piso de 126 m² con cuatro habitaciones y dos baños, anunciado como oportunidad de reforma en la zona Balmes - Pàdua.",
-    nota: "Único con más de 120 m² y a reformar. Está algo por encima de Gala Placídia, fuera de la zona inicial. Visto en octubre: puede estar ya vendido."
-  },
-  {
     id: "ya-53292-112809358",
+    fotos: [
+      "https://media.yaencontre.com/img/photo/w1024/53292/53292-57976507-1537310122.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/53292/53292-57976507-1537310129.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/53292/53292-57976507-1537310131.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/53292/53292-57976507-1537310128.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/53292/53292-57976507-1537310116.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/53292/53292-57976507-1537310117.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/53292/53292-57976507-1537310125.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/53292/53292-57976507-1537310112.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/53292/53292-57976507-1537310119.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/53292/53292-57976507-1537310113.jpg"
+      ],
     titulo: "4 habitaciones clásico junto a Plaça Adrià",
     precio: 720000, m2: 118, hab: 4, banos: 2, planta: 1,
     exterior: true, ascensor: true, reformar: false,
@@ -49,6 +60,18 @@ window.PISOS = [
   },
   {
     id: "ya-82003-113243758",
+    fotos: [
+      "https://media.yaencontre.com/img/photo/w1024/82003/82003-58002782-1538736922.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/82003/82003-58002782-1538736923.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/82003/82003-58002782-1538583465.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/82003/82003-58002782-1538736924.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/82003/82003-58002782-1538583466.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/82003/82003-58002782-1538583467.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/82003/82003-58002782-1538583468.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/82003/82003-58002782-1538583469.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/82003/82003-58002782-1538583470.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/82003/82003-58002782-1538583486.jpg"
+      ],
     titulo: "136 m², 4 habitaciones, exterior con ascensor",
     precio: 850000, m2: 136, hab: 4, banos: 2, planta: 3,
     exterior: true, ascensor: true, reformar: null,
@@ -63,6 +86,18 @@ window.PISOS = [
   },
   {
     id: "ya-22886-113277791",
+    fotos: [
+      "https://media.yaencontre.com/img/photo/w1024/22886/22886-58023778-1539803993.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/22886/22886-58023778-1539803994.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/22886/22886-58023778-1539803995.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/22886/22886-58023778-1539803996.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/22886/22886-58023778-1539803997.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/22886/22886-58023778-1539803998.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/22886/22886-58023778-1539803999.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/22886/22886-58023778-1539804000.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/22886/22886-58023778-1539804001.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/22886/22886-58023778-1539804011.jpg"
+      ],
     titulo: "130 m² en quinta planta",
     precio: 900000, m2: 130, hab: 4, banos: 2, planta: 5,
     exterior: null, ascensor: null, reformar: null,
@@ -77,6 +112,18 @@ window.PISOS = [
   },
   {
     id: "ya-56981-113334375",
+    fotos: [
+      "https://media.yaencontre.com/img/photo/w1024/56981/56981-58062203-1541359663.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/56981/56981-58062203-1541359664.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/56981/56981-58062203-1541359665.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/56981/56981-58062203-1541359666.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/56981/56981-58062203-1541359667.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/56981/56981-58062203-1541359668.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/56981/56981-58062203-1541359669.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/56981/56981-58062203-1541359670.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/56981/56981-58062203-1541359671.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/56981/56981-58062203-1541359681.jpg"
+      ],
     titulo: "4 habitaciones en cuarta planta, orientación este",
     precio: 580000, m2: 96, hab: 4, banos: 1, planta: 4,
     exterior: true, ascensor: true, reformar: null,
