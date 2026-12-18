@@ -9,14 +9,14 @@
 <style>
 @font-face{font-family:Montserrat;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/montserrat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Montserrat;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mut:light-dark(#5d5a66,#a3a1b3);--line:light-dark(#e4e3ea,#262838);--card:light-dark(#f6f6f9,#151726);--acc:#1d2bd8;--acc2:light-dark(#1d2bd8,#8d96ff);--ok:light-dark(#0f7a3a,#5fd28d);--ko:light-dark(#b3261e,#ff8a80);--map:light-dark(#eeede8,#12131f);--street:light-dark(#fff,#2a2c40);--big:light-dark(#d4d0c4,#3a3d55);--main:light-dark(#fff4d6,#3b3a4f);--ped:light-dark(#f6f3ec,#23253a);--park:light-dark(#cde4c3,#1d3326);--plaza:light-dark(#e6e3da,#1c1e30);--halo:light-dark(#eeede8,#12131f)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#141414,#ededed);--mut:light-dark(#5e5e5e,#a6a6a6);--line:light-dark(#e4e4e4,#2a2a2a);--card:light-dark(#f5f5f5,#171717);--acc:light-dark(#141414,#ededed);--acc2:light-dark(#141414,#ededed);--onacc:light-dark(#fff,#0e0e0e);--ok:light-dark(#0f7a3a,#5fd28d);--ko:light-dark(#b3261e,#ff8a80);--map:light-dark(#eeeeee,#141414);--street:light-dark(#fff,#2e2e2e);--big:light-dark(#d2d2d2,#3c3c3c);--main:light-dark(#fafafa,#3a3a3a);--ped:light-dark(#f4f4f4,#242424);--park:light-dark(#dcdcdc,#222222);--plaza:light-dark(#e4e4e4,#1e1e1e);--halo:light-dark(#eeeeee,#141414)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Montserrat,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
 button,input,select{font:inherit;font-size:16px}
 button{cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px}
-button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.pri{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 a{color:var(--acc2)}
 header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
@@ -39,8 +39,8 @@ aside{border-left:1px solid var(--line);overflow-y:auto}
 .legend{position:absolute;z-index:500;left:10px;bottom:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--mut);max-width:70%}
 .pill{background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:2px 8px;font:700 13px Montserrat,sans-serif;white-space:nowrap;box-shadow:0 2px 6px #0003;transform:translate(-50%,-50%);display:inline-block}
 .nou{font-style:normal;background:#e0001b;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700;letter-spacing:.04em;margin-right:6px;vertical-align:2px}
-.pill.match{background:var(--acc);color:#fff;border-color:var(--acc)}
-.pill.fav{border-color:#e0a100;box-shadow:0 0 0 3px #e0a10055}
+.pill.match{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.pill.fav{border-color:var(--ink);box-shadow:0 0 0 3px #8888}
 .pill.off{opacity:.45}
 .pill.sel{background:var(--ink);color:var(--bg)}
 .lbl{background:none;border:0;box-shadow:none;color:var(--mut);font:600 12px Montserrat,sans-serif;white-space:nowrap}
@@ -82,7 +82,7 @@ aside{border-left:1px solid var(--line);overflow-y:auto}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .tags span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.acts a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+.acts a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--acc);color:var(--onacc);text-decoration:none;font-weight:600}
 .meta{color:var(--mut);font-size:13px;margin-top:12px}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);max-width:760px;width:calc(100% - 24px);padding:20px}
 #cMap{height:340px;border-radius:8px;border:1px solid var(--line);background:var(--map);margin-bottom:8px}#cMap.drawing{cursor:crosshair}
@@ -193,6 +193,7 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
 <script src="data.js"></script>
 <script>
 {
+const ZDARK=matchMedia('(prefers-color-scheme: dark)');const ZINK=()=>ZDARK.matches?'#ededed':'#141414',ZBG=()=>ZDARK.matches?'#0e0e0e':'#fff';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>n.toLocaleString('es-ES')+' €';
@@ -247,7 +248,7 @@ const places=[
   {n:'Turó Parc',c:[41.3946,2.1407],park:1},{n:'Mercat de Galvany',c:[41.3974,2.1431]},{n:'Pl. Adrià',c:[41.4013,2.1392],park:1}
 ];
 places.forEach(p=>{
-  if(!p.park)L.circleMarker(p.c,{radius:6,color:'#14110f',weight:2,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(map);
+  if(!p.park)L.circleMarker(p.c,{radius:6,color:ZINK(),weight:2,fillColor:ZBG(),fillOpacity:1,interactive:false}).addTo(map);
   L.tooltip({permanent:true,direction:'bottom',offset:[0,8],className:'lbl place',pane:'lbl'}).setLatLng(p.c).setContent(p.n).addTo(map);
 });
 
@@ -262,7 +263,7 @@ let zone=defaultZone();
 let zoneLayer=null;
 function drawZone(){
   if(zoneLayer) map.removeLayer(zoneLayer);
-  zoneLayer=zone&&zone.length>2?L.polygon(zone,{color:'#1d2bd8',weight:2.5,dashArray:'2 7',lineCap:'round',fill:false,interactive:false}).addTo(map):null;
+  zoneLayer=zone&&zone.length>2?L.polygon(zone,{color:ZINK(),weight:2.5,dashArray:'2 7',lineCap:'round',fill:false,interactive:false}).addTo(map):null;
 }
 function inZone(lat,lon){
   if(!zone||zone.length<3) return true;
@@ -304,7 +305,7 @@ function render(){
   const rows=vis.map(p=>({p,s:score(p,f)})).filter(({p,s})=>(showAll||s.all)&&(showDesc||estado[p.id]!=='desc'))
     .sort((a,b)=>(b.s.all-a.s.all)||(b.s.ok/b.s.tot-a.s.ok/a.s.tot)||(a.p.precio-b.p.precio));
   rows.forEach(({p,s})=>{
-    if(p.approx) L.circle([p.lat,p.lon],{radius:110,color:'#1d2bd8',weight:1,dashArray:'4 4',fillOpacity:.04,interactive:false}).addTo(layer);
+    if(p.approx) L.circle([p.lat,p.lon],{radius:110,color:ZINK(),weight:1,dashArray:'4 4',fillOpacity:.04,interactive:false}).addTo(layer);
     const cls=['pill',s.all?'match':'',estado[p.id]==='fav'?'fav':'',sel===p.id?'sel':''].join(' ');
     L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:`<span class="${cls}">${esNou(p)?'<i class="nou">NOU</i>':''}${esc(kfmt(p.precio))}</span>`,iconSize:null}),keyboard:true,title:p.titulo,zIndexOffset:sel===p.id?1000:s.all?500:0})
       .on('click',()=>open(p.id)).addTo(layer);
@@ -434,8 +435,8 @@ function miniMap(){if(cmap){cmap.invalidateSize();return}
   (window.AREAS||[]).forEach(a=>{if(a.t!=='plaza')L.polygon(a.p,{className:'ar-'+a.t,stroke:false,fillOpacity:1,interactive:false,renderer:r}).addTo(cmap)});
   CALLES.forEach(s=>{if(s.k<=3)L.polyline(s.l,{className:'st-fill k'+s.k,weight:s.k===1?5:s.k===2?3.5:2,interactive:false,renderer:r}).addTo(cmap)});
   places.forEach(p=>L.tooltip({permanent:true,direction:'center',className:'lbl place'}).setLatLng(p.c).setContent(p.n).addTo(cmap));
-  cmap.on('click',e=>{if(!cDraw)return;cDraw.push([e.latlng.lat,e.latlng.lng]);if(cLine)cmap.removeLayer(cLine);cLine=L.polygon(cDraw,{color:'#1d2bd8',dashArray:'6 6',weight:2,fillOpacity:.08,interactive:false}).addTo(cmap)})}
-function cShow(fit){if(!cmap)return;if(cLayer)cmap.removeLayer(cLayer);cLayer=L.polygon(critZona||defaultZone(),{color:'#1d2bd8',weight:2.5,dashArray:'2 7',lineCap:'round',fill:false,interactive:false}).addTo(cmap);if(fit)cmap.fitBounds(cLayer.getBounds(),{padding:[20,20]})}
+  cmap.on('click',e=>{if(!cDraw)return;cDraw.push([e.latlng.lat,e.latlng.lng]);if(cLine)cmap.removeLayer(cLine);cLine=L.polygon(cDraw,{color:ZINK(),dashArray:'6 6',weight:2,fillOpacity:.08,interactive:false}).addTo(cmap)})}
+function cShow(fit){if(!cmap)return;if(cLayer)cmap.removeLayer(cLayer);cLayer=L.polygon(critZona||defaultZone(),{color:ZINK(),weight:2.5,dashArray:'2 7',lineCap:'round',fill:false,interactive:false}).addTo(cmap);if(fit)cmap.fitBounds(cLayer.getBounds(),{padding:[20,20]})}
 function cStop(){cDraw=null;if(cLine&&cmap)cmap.removeLayer(cLine);cLine=null;$('cZFin').hidden=true;$('cZDraw').hidden=false;$('cMap').classList.remove('drawing')}
 const zonaTxt=(fit)=>{$('cZonaTxt').textContent=critZona?'Zona dibuixada ('+critZona.length+' punts).':'Zona per defecte: entre la Pl. Gal·la Placídia i la Pl. Francesc Macià.';cShow(fit)};
 $('cZDraw').onclick=()=>{cDraw=[];if(cLayer)cmap.removeLayer(cLayer);cLayer=null;$('cZFin').hidden=false;$('cZDraw').hidden=true;$('cMap').classList.add('drawing');$('cZonaTxt').textContent='Toca el mapa per marcar els vèrtexs de la zona i prem «Acabar zona».'};
