@@ -28,7 +28,7 @@ header p{margin:4px 0 0;color:var(--mut);font-size:15px}
 .filters label{display:flex;gap:6px;align-items:center;color:var(--mut)}
 .filters input[type=number]{width:110px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .filters input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:calc(100vh - 150px);min-height:560px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:calc(100vh - 105px);min-height:560px}
 #map{height:100%;background:var(--map)}
 aside{border-left:1px solid var(--line);overflow-y:auto}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);height:auto}#map{height:62vh}aside{border-left:0;border-top:1px solid var(--line)}}
@@ -103,7 +103,7 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
     <button id="bCrit" class="pri crit"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Criteris de recerca</span></button>
   </div>
 </header>
-<div class="filters" id="filters">
+<div class="filters" id="filters" hidden>
   <label hidden>Preu màx. <input type="number" id="fPrecio" step="5000" value="575000"></label>
   <label hidden>m² mín. <input type="number" id="fM2" step="5" value="120"></label>
   <label hidden>Hab. <input type="number" id="fHab" min="0" max="8" value="4" style="width:70px"></label>
@@ -439,9 +439,10 @@ zone=critVig().zona||defaultZone();
 const fids=['fPrecio','fM2','fHab','fBan','fAsc','fAlto','fExt','fRef','fTodos','fDesc'];
 const saved=store.get('filtros',null);if(saved)fids.forEach(i=>{if(i in saved){const el=$(i);if(el.type==='checkbox')el.checked=saved[i];else el.value=saved[i]}});
 $('filters').addEventListener('input',()=>{const o={};fids.forEach(i=>{const el=$(i);o[i]=el.type==='checkbox'?el.checked:el.value});store.set('filtros',o);render()});
+$('fTodos').checked=true;$('fDesc').checked=false; // ja no es mostren: sempre els del marge, sense descartats
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==sel){sel=h;render()}});
 drawZone();render();
-setTimeout(()=>map.invalidateSize(),200);
+setTimeout(()=>{map.invalidateSize();if(zoneLayer&&!sel)map.fitBounds(zoneLayer.getBounds(),{padding:[20,20]})},200);
 }
 </script>
 </body>
