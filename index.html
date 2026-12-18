@@ -355,8 +355,8 @@ function ficha(p,f){
   const ph=pics(p), st=estado[p.id], c=checks(p,f);
   $('side').innerHTML=`<div class="ficha">
     <div class="top"><button id="back">← Tots els pisos</button><span style="color:var(--mut);font-size:14px;align-self:center">${esc(p.portal)}</span></div>
-    <div class="gal" id="gal">${ph.length?ph.map((u,i)=>`<img src="${esc(u)}" alt="Foto ${i+1}" loading="${i?'lazy':'eager'}" referrerpolicy="no-referrer">`).join(''):`<div class="noph"><div>Encara no hi ha fotos desades.<br><a href="${esc(p.url)}" target="_blank" rel="noopener">Veure les fotos a l'anunci</a><br>o puja-les aquí sota.</div></div>`}</div>
-    <div class="galnav"><button id="gPrev" aria-label="Foto anterior">‹</button><span class="gcount" id="gCount">${ph.length?'1 / '+ph.length:''}</span><label style="cursor:pointer">＋ Afegir fotos<input type="file" id="gAdd" accept="image/*" multiple hidden></label><button id="gNext" aria-label="Foto següent">›</button></div>
+    <div class="gal" id="gal">${ph.length?ph.map((u,i)=>`<img src="${esc(u)}" alt="Foto ${i+1}" loading="${i?'lazy':'eager'}" referrerpolicy="no-referrer">`).join(''):`<div class="noph"><div>Encara no hi ha fotos desades.<br><a href="${esc(p.url)}" target="_blank" rel="noopener">Veure les fotos a l'anunci</a></div></div>`}</div>
+    <div class="galnav"><button id="gPrev" aria-label="Foto anterior">‹</button><span class="gcount" id="gCount">${ph.length?'1 / '+ph.length:''}</span><button id="gNext" aria-label="Foto següent">›</button></div>
     <section>
       <h2 style="font-size:26px;margin-top:6px">${esc(p.titulo)}</h2>
       <div class="price">${esc(eur(p.precio))}</div>
@@ -380,7 +380,6 @@ function ficha(p,f){
   $('gPrev').onclick=()=>go(-1);$('gNext').onclick=()=>go(1);
   g.onscroll=()=>{const n=g.querySelectorAll('img').length;if(n)$('gCount').textContent=(Math.round(g.scrollLeft/g.clientWidth)+1)+' / '+n};
   g.tabIndex=0;g.onkeydown=e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)};
-  $('gAdd').onchange=async e=>{await addPhotos(p.id,e.target.files);render()};
   if(p.mio) $('sDel').onclick=()=>{mine=mine.filter(x=>x.id!==p.id);delete fotos[p.id];store.set('mios',mine);store.set('fotos',fotos);close()};
 }
 function shrink(file){return new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);r(c.toDataURL('image/jpeg',.72))};i.onerror=()=>r(null);i.src=URL.createObjectURL(file)})}
