@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador de pisos</title>
+<meta name="claude:search" content="Buscador de pisos en venta en Barcelona con un plano donde cada piso aparece como una etiqueta de precio clicable que abre su ficha con fotos, características, precio por metro y explicación. Permite dibujar una zona sobre el plano, filtrar por precio, metros, habitaciones y requisitos, marcar favoritos y añadir pisos propios. Parecido a los mapas de portales inmobiliarios.">
+<link rel="stylesheet" href="leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mut:light-dark(#5d5a66,#a3a1b3);--line:light-dark(#e4e3ea,#262838);--card:light-dark(#f6f6f9,#151726);--acc:#1d2bd8;--acc2:light-dark(#1d2bd8,#8d96ff);--ok:light-dark(#0f7a3a,#5fd28d);--ko:light-dark(#b3261e,#ff8a80);--map:light-dark(#eeede8,#12131f);--street:light-dark(#fff,#2a2c40);--big:light-dark(#d4d0c4,#3a3d55);--main:light-dark(#fff4d6,#3b3a4f);--ped:light-dark(#f6f3ec,#23253a);--park:light-dark(#cde4c3,#1d3326);--plaza:light-dark(#e6e3da,#1c1e30);--halo:light-dark(#eeede8,#12131f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+a{color:var(--acc2)}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(28px,4vw,40px)}
+header p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line);font-size:15px}
+.filters label{display:flex;gap:6px;align-items:center;color:var(--mut)}
+.filters input[type=number]{width:110px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.filters input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);height:calc(100vh - 150px);min-height:560px}
+#map{height:100%;background:var(--map)}
+aside{border-left:1px solid var(--line);overflow-y:auto}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);height:auto}#map{height:62vh}aside{border-left:0;border-top:1px solid var(--line)}}
+.hint{position:absolute;z-index:500;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:14px;display:none;max-width:90%}
+.mapwrap{position:relative;height:100%}
+.legend{position:absolute;z-index:500;left:10px;bottom:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--mut);max-width:70%}
+.pill{background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:2px 8px;font:700 13px Inter,sans-serif;white-space:nowrap;box-shadow:0 2px 6px #0003;transform:translate(-50%,-50%);display:inline-block}
+.pill.match{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pill.fav{border-color:#e0a100;box-shadow:0 0 0 3px #e0a10055}
+.pill.off{opacity:.45}
+.pill.sel{background:var(--ink);color:var(--bg)}
+.lbl{background:none;border:0;box-shadow:none;color:var(--mut);font:600 12px Inter,sans-serif;white-space:nowrap}
+.lbl.place{color:var(--ink);font-size:13px}
+.leaflet-tooltip.lbl::before{display:none}
+.st-edge{stroke:var(--big);stroke-opacity:1}.st-fill{stroke:var(--street);stroke-opacity:1}.st-fill.k1{stroke:var(--main)}.st-fill.k4{stroke:var(--ped)}.st-fill.k5{stroke:var(--ped)}
+.ar-park,.ar-green{fill:var(--park)}.ar-plaza{fill:var(--plaza)}
+.slbl{position:absolute;white-space:nowrap;font:500 11px Inter,sans-serif;color:var(--mut);text-shadow:0 0 2px var(--halo),0 0 2px var(--halo),0 0 3px var(--halo);pointer-events:none}.slbl.k1{font-weight:700;color:var(--ink);font-size:12px}.slbl.k2{font-weight:600}.leaflet-zoom-anim .slbl{opacity:0}
+.lbl.place{text-shadow:0 0 2px var(--halo),0 0 3px var(--halo)}
+.leaflet-container{font-family:Inter,sans-serif}
+.list{padding:8px 0}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-radius:0;border-width:0 0 1px;text-align:start;width:100%;min-height:0}
+.row:hover{background:var(--card)}
+.row.off{opacity:.55}
+.thumb{width:84px;height:64px;border-radius:8px;background:var(--card) center/cover;display:grid;place-items:center;color:var(--mut);font-size:12px;border:1px solid var(--line)}
+.row b{font-size:18px}
+.row small{display:block;color:var(--mut);font-size:14px}
+.score{font-size:13px;color:var(--mut)}
+.score i{font-style:normal;color:var(--acc2);font-weight:600}
+.empty{padding:20px;color:var(--mut)}
+.ficha{padding:0 0 24px}
+.ficha .top{display:flex;justify-content:space-between;gap:8px;padding:12px 20px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;background:var(--card)}
+.gal>*{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;object-fit:cover;width:100%}
+.noph{display:grid;place-items:center;text-align:center;color:var(--mut);padding:20px;font-size:15px}
+.galnav{display:flex;gap:8px;justify-content:space-between;padding:8px 20px;align-items:center;font-size:14px;color:var(--mut)}
+.ficha section{padding:0 20px}
+.price{font-family:Spectral,Georgia,serif;font-size:42px;font-weight:600;line-height:1.05;margin-top:10px}
+.ppm{color:var(--mut);font-size:15px}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.specs div{background:var(--bg);padding:8px 10px;font-size:13px;color:var(--mut)}
+.specs b{display:block;font-size:20px;color:var(--ink)}
+.checks{list-style:none;padding:0;margin:8px 0 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:15px}
+.checks .y{color:var(--ok)}.checks .n{color:var(--ko)}.checks .q{color:var(--mut)}
+.nota{background:var(--card);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;margin:12px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tags span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acts a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+.meta{color:var(--mut);font-size:13px;margin-top:12px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);max-width:560px;width:calc(100% - 24px);padding:20px}
+dialog::backdrop{background:#0008}
+dialog form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+dialog label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+dialog .full{grid-column:1/-1}
+dialog input,dialog select,dialog textarea{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:16px Inter,sans-serif}
+dialog .bar{grid-column:1/-1;display:flex;gap:8px;justify-content:end;flex-wrap:wrap}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;display:none;z-index:2000}
+textarea#exp{width:100%;height:160px;font:13px ui-monospace,monospace}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Pisos entre Gala Placídia y Francesc Macià</h1>
+    <p id="sub">Selección en curso · hasta 575.000 € · 120 m², 4 hab., 2 baños</p>
+  </div>
+  <div class="tools">
+    <button id="bDraw" class="pri">Dibujar zona</button>
+    <button id="bClear">Quitar zona</button>
+    <button id="bAdd">Añadir piso</button>
+    <button id="bExp">Compartir selección</button>
+  </div>
+</header>
+<div class="filters" id="filters">
+  <label>Precio máx. <input type="number" id="fPrecio" step="5000" value="575000"></label>
+  <label>m² mín. <input type="number" id="fM2" step="5" value="120"></label>
+  <label>Hab. <input type="number" id="fHab" min="0" max="8" value="4" style="width:70px"></label>
+  <label>Baños <input type="number" id="fBan" min="0" max="5" value="2" style="width:70px"></label>
+  <label><input type="checkbox" id="fAsc" checked> Ascensor</label>
+  <label><input type="checkbox" id="fAlto" checked> Alto (3ª o más)</label>
+  <label><input type="checkbox" id="fExt" checked> Exterior</label>
+  <label><input type="checkbox" id="fRef" checked> A reformar</label>
+  <label><input type="checkbox" id="fTodos" checked> Ver también los que no encajan</label>
+  <label><input type="checkbox" id="fDesc"> Ver descartados</label>
+</div>
+<main>
+  <div class="mapwrap">
+    <div id="map" role="region" aria-label="Plano de la zona con los pisos"></div>
+    <div class="hint" id="hint">Toca el plano para marcar los vértices. Pulsa «Terminar zona» cuando acabes.</div>
+    <div class="legend">Callejero © colaboradores de OpenStreetMap (vía Overture Maps). Círculo discontinuo = el anuncio no publica la calle.</div>
+  </div>
+  <aside id="side"></aside>
+</main>
+
+<dialog id="dAdd">
+  <h2 style="font-size:28px;margin-bottom:12px">Añadir piso</h2>
+  <form id="addForm" method="dialog">
+    <label class="full">Enlace del anuncio <input id="aUrl" type="url" placeholder="https://www.idealista.com/inmueble/..."></label>
+    <label class="full">Título <input id="aTit" required></label>
+    <label>Precio (€) <input id="aPre" type="number" required></label>
+    <label>m² <input id="aM2" type="number" required></label>
+    <label>Habitaciones <input id="aHab" type="number" value="4"></label>
+    <label>Baños <input id="aBan" type="number" value="2"></label>
+    <label>Planta <input id="aPla" type="number" value="4"></label>
+    <label>Portal <select id="aPor"><option>idealista</option><option>fotocasa</option><option>habitaclia</option><option>yaencontre</option><option>otro</option></select></label>
+    <label><span><input type="checkbox" id="aExt" checked> Exterior</span></label>
+    <label><span><input type="checkbox" id="aAsc" checked> Ascensor</span></label>
+    <label><span><input type="checkbox" id="aRef" checked> A reformar</span></label>
+    <label>Calle o zona <input id="aZona"></label>
+    <label class="full">Comentario <textarea id="aDesc" rows="3"></textarea></label>
+    <label class="full">Fotos <input id="aFot" type="file" accept="image/*" multiple></label>
+    <p class="full" style="margin:0;color:var(--mut);font-size:14px">Después de guardar, toca el plano en el punto donde está el piso.</p>
+    <div class="bar"><button type="button" id="aCancel">Cancelar</button><button class="pri" type="submit">Guardar y situar</button></div>
+  </form>
+</dialog>
+
+<dialog id="dExp">
+  <h2 style="font-size:28px;margin-bottom:8px">Compartir selección</h2>
+  <p style="color:var(--mut);margin-top:0">Copia este texto y pégalo en el chat: así incorporo tus favoritos, descartes, pisos añadidos y la zona dibujada a la próxima búsqueda.</p>
+  <textarea id="exp" readonly></textarea>
+  <div class="bar" style="display:flex;gap:8px;justify-content:end;margin-top:10px"><button id="eClose">Cerrar</button><button class="pri" id="eCopy">Copiar</button></div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script src="leaflet.js"></script>
+<script src="calles.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>n.toLocaleString('es-ES')+' €';
+const kfmt=n=>n>=1e6?(n/1e6).toFixed(2).replace('.',',')+' M€':Math.round(n/1000)+'k €';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('pisos.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pisos.'+k,JSON.stringify(v));return true}catch{toast('No se ha podido guardar en este navegador');return false}}};
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)};
+
+// ---------- Callejero real (calles.js) ----------
+const FM=[41.3927,2.1445], GP=[41.3993,2.1529];
+const map=L.map('map',{zoomControl:true,attributionControl:false,doubleClickZoom:false,minZoom:14,maxZoom:19,maxBounds:[[41.380,2.120],[41.414,2.174]],maxBoundsViscosity:.8,preferCanvas:false}).setView([41.3962,2.1480],16);
+map.createPane('lbl').style.zIndex=450;map.getPane('lbl').style.pointerEvents='none';
+const rend=L.svg({padding:.6});
+(window.AREAS||[]).forEach(a=>L.polygon(a.p,{className:'ar-'+a.t,stroke:false,fillOpacity:1,interactive:false,renderer:rend}).addTo(map));
+const CALLES=(window.CALLES||[]).slice().sort((a,b)=>b.k-a.k);
+const WID={1:[13,10],2:[9,7],3:[6.5,4.8],4:[0,3.6],5:[0,2.2]};
+const roads=[];
+CALLES.forEach(s=>{if(WID[s.k][0])roads.push([L.polyline(s.l,{className:'st-edge',interactive:false,renderer:rend}).addTo(map),WID[s.k][0]])});
+CALLES.forEach(s=>roads.push([L.polyline(s.l,{className:'st-fill k'+s.k,interactive:false,renderer:rend}).addTo(map),WID[s.k][1]]));
+function restyle(){const f=Math.max(.35,Math.pow(2,map.getZoom()-16));roads.forEach(([l,w])=>l.setStyle({weight:Math.max(1,w*f)}))}
+// nombres de calles a lo largo de la línea
+const short=n=>n.replace(/\s*\(lateral[^)]*\)/,'').replace(/^Carrer (de |d'|del |dels |de la |de les )/,'C. $1').replace(/^C\. de /,'C. ').replace(/^Avinguda (de |d'|del )?/,'Av. $1').replace(/^Av\. de /,'Av. ').replace(/^Passatge (de |d'|del )?/,'Ptge. $1').replace(/^Ptge\. de /,'Ptge. ').replace(/^Plaça (de |d'|del )?/,'Pl. $1').replace(/^Pl\. de /,'Pl. ').replace(/^Placeta /,'Plta. ').replace(/^Ronda (de |del )?/,'Rda. $1').replace(/^Rda\. de /,'Rda. ');
+const COS=Math.cos(41.396*Math.PI/180),MD=111320;
+const segLen=(a,b)=>Math.hypot((b[0]-a[0])*MD,(b[1]-a[1])*MD*COS);
+const cands=[];
+CALLES.forEach(s=>{if(!s.n||s.k>4)return;const name=short(s.n);
+  s.l.forEach(line=>{let L0=0;const cum=[0];for(let i=1;i<line.length;i++){L0+=segLen(line[i-1],line[i]);cum.push(L0)}
+    if(L0<60)return;const step=420,pos=L0<step?[L0/2]:Array.from({length:Math.floor(L0/step)},(_,j)=>step/2+j*step+(L0-Math.floor(L0/step)*step)/2);
+    pos.forEach(d=>{let i=1;while(i<cum.length-1&&cum[i]<d)i++;const a=line[i-1],b=line[i],t=(d-cum[i-1])/Math.max(1e-9,cum[i]-cum[i-1]);
+      let ang=Math.atan2(-(b[0]-a[0]),(b[1]-a[1])*COS)*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;
+      // longitud útil alrededor del punto (para no rotular calles muy cortas)
+      cands.push({n:name,k:s.k,ll:[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],ang,len:L0,m:null})})})});
+cands.sort((a,b)=>a.k-b.k||b.len-a.len);
+const MINZ={1:14,2:15,3:16,4:17};
+function labels(){
+  const z=map.getZoom(),mpp=156543.03*COS/Math.pow(2,z),grid=new Map(),G=16,fs=z>=17?12:11,cw=fs*.56;
+  const hit=(x,y)=>{const gx=Math.floor(x/G),gy=Math.floor(y/G);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const c=grid.get((gx+i)+','+(gy+j));if(c&&c.some(q=>Math.hypot(q[0]-x,q[1]-y)<G))return true}return false};
+  const put=(x,y)=>{const k=Math.floor(x/G)+','+Math.floor(y/G);(grid.get(k)||grid.set(k,[]).get(k)).push([x,y])};
+  cands.forEach(c=>{
+    const w=c.n.length*cw+8;let ok=z>=MINZ[c.k]&&c.len/mpp>w*1.1,pts=[];
+    if(ok){const p=map.latLngToLayerPoint(c.ll),r=c.ang*Math.PI/180;for(let d=-w/2;d<=w/2;d+=G*.8)pts.push([p.x+d*Math.cos(r),p.y+d*Math.sin(r)]);ok=!pts.some(q=>hit(q[0],q[1]))}
+    if(ok){pts.forEach(q=>put(q[0],q[1]));
+      if(!c.m)c.m=L.marker(c.ll,{pane:'lbl',interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:null,html:`<span class="slbl k${c.k}" style="transform:translate(-50%,-50%) rotate(${c.ang.toFixed(1)}deg)">${esc(c.n)}</span>`})});
+      if(!map.hasLayer(c.m))c.m.addTo(map)}
+    else if(c.m&&map.hasLayer(c.m))map.removeLayer(c.m)});
+}
+map.on('zoomend',()=>{restyle();labels()});restyle();labels();
+const places=[
+  {n:'Pl. Francesc Macià',c:FM},{n:'Pl. Gala Placídia',c:GP},
+  {n:'Turó Parc',c:[41.3946,2.1407],park:1},{n:'Mercat de Galvany',c:[41.3974,2.1431]},{n:'Pl. Adrià',c:[41.4013,2.1392],park:1}
+];
+places.forEach(p=>{
+  if(!p.park)L.circleMarker(p.c,{radius:6,color:'#14110f',weight:2,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(map);
+  L.tooltip({permanent:true,direction:'bottom',offset:[0,8],className:'lbl place',pane:'lbl'}).setLatLng(p.c).setContent(p.n).addTo(map);
+});
+
+// ---------- Zona ----------
+function defaultZone(){
+  const k=Math.cos(FM[0]*Math.PI/180), dl=GP[0]-FM[0], dn=(GP[1]-FM[1])*k, len=Math.hypot(dl,dn);
+  const u=[dl/len,dn/len], v=[u[1],-u[0]], w=0.0028, e=0.0012;
+  const P=(b,a,s)=>[b[0]+a*u[0]+s*v[0],b[1]+(a*u[1]+s*v[1])/k];
+  return [P(FM,-e,w),P(GP,e,w),P(GP,e,-w),P(FM,-e,-w)];
+}
+let zone=store.get('zona',null); if(zone===null) zone=defaultZone();
+let zoneLayer=null;
+function drawZone(){
+  if(zoneLayer) map.removeLayer(zoneLayer);
+  zoneLayer=zone&&zone.length>2?L.polygon(zone,{color:'#1d2bd8',weight:2,fillColor:'#1d2bd8',fillOpacity:.05,interactive:false}).addTo(map):null;
+}
+function inZone(lat,lon){
+  if(!zone||zone.length<3) return true;
+  let c=false;for(let i=0,j=zone.length-1;i<zone.length;j=i++){const[yi,xi]=zone[i],[yj,xj]=zone[j];if(((yi>lat)!==(yj>lat))&&(lon<(xj-xi)*(lat-yi)/(yj-yi)+xi))c=!c}return c;
+}
+let drawing=null, drawLine=null;
+$('bDraw').onclick=()=>{
+  if(drawing){ // terminar
+    if(drawing.length<3){toast('Marca al menos 3 puntos');return}
+    zone=drawing;store.set('zona',zone);stopDraw();drawZone();render();toast('Zona guardada');return;
+  }
+  drawing=[];$('hint').style.display='block';$('bDraw').textContent='Terminar zona';map.getContainer().style.cursor='crosshair';
+};
+function stopDraw(){drawing=null;if(drawLine)map.removeLayer(drawLine);drawLine=null;$('hint').style.display='none';$('bDraw').textContent='Dibujar zona';map.getContainer().style.cursor=''}
+$('bClear').onclick=()=>{stopDraw();zone=[];store.set('zona',zone);drawZone();render();toast('Sin zona: se muestran todos')};
+
+// ---------- Datos y estado ----------
+let mine=store.get('mios',[]);
+let estado=store.get('estado',{}); // id -> 'fav' | 'desc'
+let fotos=store.get('fotos',{});   // id -> [dataURL]
+const pics=p=>[...(p.fotos||[]),...(fotos[p.id]||[])]; // fotos del anuncio + subidas
+let sel=location.hash.slice(1)||null, placing=null;
+const all=()=>[...window.PISOS,...mine];
+const F=()=>({precio:+$('fPrecio').value||1e12,m2:+$('fM2').value||0,hab:+$('fHab').value||0,ban:+$('fBan').value||0,asc:$('fAsc').checked,alto:$('fAlto').checked,ext:$('fExt').checked,ref:$('fRef').checked});
+function checks(p,f){
+  const r=[
+    ['Precio ≤ '+kfmt(f.precio),p.precio<=f.precio],
+    ['≥ '+f.m2+' m²',p.m2>=f.m2],
+    [f.hab+'+ habitaciones',p.hab>=f.hab],
+    [f.ban+'+ baños',p.banos>=f.ban],
+    ['En la zona',inZone(p.lat,p.lon)]
+  ];
+  if(f.asc) r.push(['Ascensor',p.ascensor]);
+  if(f.alto) r.push(['Planta alta',p.planta==null?null:p.planta>=3]);
+  if(f.ext) r.push(['Exterior',p.exterior]);
+  if(f.ref) r.push(['A reformar',p.reformar]);
+  return r;
+}
+const score=(p,f)=>{const c=checks(p,f);return{ok:c.filter(x=>x[1]===true).length,tot:c.length,all:c.every(x=>x[1]!==false)}};
+
+// ---------- Marcadores ----------
+const layer=L.layerGroup().addTo(map);
+function render(){
+  const f=F(), showAll=$('fTodos').checked, showDesc=$('fDesc').checked;
+  layer.clearLayers();
+  const rows=all().map(p=>({p,s:score(p,f)})).filter(({p,s})=>(showAll||s.all)&&(showDesc||estado[p.id]!=='desc'))
+    .sort((a,b)=>(b.s.all-a.s.all)||(b.s.ok/b.s.tot-a.s.ok/a.s.tot)||(a.p.precio-b.p.precio));
+  rows.forEach(({p,s})=>{
+    if(p.approx) L.circle([p.lat,p.lon],{radius:110,color:'#1d2bd8',weight:1,dashArray:'4 4',fillOpacity:.04,interactive:false}).addTo(layer);
+    const cls=['pill',s.all?'match':'',estado[p.id]==='fav'?'fav':'',sel===p.id?'sel':''].join(' ');
+    L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:`<span class="${cls}">${esc(kfmt(p.precio))}</span>`,iconSize:null}),keyboard:true,title:p.titulo,zIndexOffset:sel===p.id?1000:s.all?500:0})
+      .on('click',()=>open(p.id)).addTo(layer);
+  });
+  const n=rows.filter(r=>r.s.all).length;
+  $('sub').textContent=`Selección al ${window.BUSQUEDA.actualizado.split('-').reverse().join('/')} · ${all().length} pisos vistos · ${n} cumplen todos tus filtros`;
+  if(sel&&all().some(p=>p.id===sel)) ficha(all().find(p=>p.id===sel),f); else lista(rows);
+}
+function lista(rows){
+  const f=F();
+  $('side').innerHTML=`<div class="list">${rows.length?'':'<p class="empty">Ningún piso con estos filtros.</p>'}${rows.map(({p,s})=>{
+    const ph=pics(p)[0];
+    return `<button class="row" data-id="${esc(p.id)}">
+      <span class="thumb" style="${ph?`background-image:url('${esc(ph)}')`:''}">${ph?'':'Sin foto'}</span>
+      <span><b>${esc(eur(p.precio))}</b>${estado[p.id]==='fav'?' ★':''}
+      <small>${esc(p.m2)} m² · ${esc(p.hab)} hab. · ${esc(p.banos)} baños · ${p.planta!=null?esc(p.planta)+'ª':'planta ?'}</small>
+      <small>${esc(p.zona)}</small>
+      <span class="score">Cumple <i>${s.ok} de ${s.tot}</i> requisitos</span></span></button>`}).join('')}
+    ${rows.length&&!rows.some(r=>r.s.all)?'<p class="empty">Ninguno cumple todo a la vez: se muestran los más cercanos, ordenados por cuántos requisitos cumplen.</p>':''}</div>`;
+  $('side').querySelectorAll('.row').forEach(b=>b.onclick=()=>open(b.dataset.id));
+}
+function open(id){sel=id;try{history.replaceState(null,'','#'+id)}catch{}const p=all().find(x=>x.id===id);if(p)map.panTo([p.lat,p.lon]);render();$('side').scrollTop=0;if(innerWidth<=860)$('side').scrollIntoView({behavior:'smooth'})}
+function close(){sel=null;try{history.replaceState(null,'',location.pathname+location.search)}catch{}render()}
+const yn=v=>v===true?['y','✓']:v===false?['n','✗']:['q','?'];
+function ficha(p,f){
+  const ph=pics(p), st=estado[p.id], c=checks(p,f);
+  $('side').innerHTML=`<div class="ficha">
+    <div class="top"><button id="back">← Todos los pisos</button><span style="color:var(--mut);font-size:14px;align-self:center">${esc(p.portal)}</span></div>
+    <div class="gal" id="gal">${ph.length?ph.map((u,i)=>`<img src="${esc(u)}" alt="Foto ${i+1}" loading="${i?'lazy':'eager'}" referrerpolicy="no-referrer">`).join(''):`<div class="noph"><div>Aún sin fotos guardadas.<br><a href="${esc(p.url)}" target="_blank" rel="noopener">Ver las fotos en el anuncio</a><br>o súbelas aquí abajo.</div></div>`}</div>
+    <div class="galnav"><button id="gPrev" aria-label="Foto anterior">‹</button><label style="cursor:pointer">＋ Añadir fotos<input type="file" id="gAdd" accept="image/*" multiple hidden></label><button id="gNext" aria-label="Foto siguiente">›</button></div>
+    <section>
+      <h2 style="font-size:26px;margin-top:6px">${esc(p.titulo)}</h2>
+      <div class="price">${esc(eur(p.precio))}</div>
+      <div class="ppm">${esc(Math.round(p.precio/p.m2).toLocaleString('es-ES'))} €/m² · ${esc(p.zona)}${p.approx?' · ubicación aproximada':''}</div>
+      <div class="specs"><div><b>${esc(p.m2)}</b>m²</div><div><b>${esc(p.hab)}</b>hab.</div><div><b>${esc(p.banos)}</b>baños</div><div><b>${p.planta!=null?esc(p.planta)+'ª':'?'}</b>planta</div></div>
+      <ul class="checks">${c.map(([t,v])=>{const[k,s]=yn(v);return`<li class="${k}">${s} ${esc(t)}</li>`}).join('')}</ul>
+      ${p.nota?`<div class="nota"><b>Por qué está en la selección.</b> ${esc(p.nota)}</div>`:''}
+      <p>${esc(p.descripcion)}</p>
+      ${p.extras&&p.extras.length?`<div class="tags">${p.extras.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+      <div class="acts">
+        ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">Ver anuncio</a>`:''}
+        <button id="sFav">${st==='fav'?'★ Favorito':'☆ Favorito'}</button>
+        <button id="sDesc">${st==='desc'?'Recuperar':'Descartar'}</button>
+        ${p.mio?'<button id="sDel">Borrar</button>':''}
+      </div>
+      <p class="meta">${p.agencia?esc(p.agencia)+' · ':''}visto el ${esc((p.visto||'').split('-').reverse().join('/'))}${p.approx?' · el anuncio no publica la calle':''}</p>
+    </section></div>`;
+  $('back').onclick=close;
+  const g=$('gal'),go=d=>g.scrollTo({left:g.scrollLeft+d*g.clientWidth,behavior:'smooth'});
+  $('gPrev').onclick=()=>go(-1);$('gNext').onclick=()=>go(1);
+  g.tabIndex=0;g.onkeydown=e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)};
+  $('gAdd').onchange=async e=>{await addPhotos(p.id,e.target.files);render()};
+  $('sFav').onclick=()=>{estado[p.id]=st==='fav'?undefined:'fav';store.set('estado',estado);render()};
+  $('sDesc').onclick=()=>{estado[p.id]=st==='desc'?undefined:'desc';store.set('estado',estado);if(st!=='desc')close();else render()};
+  if(p.mio) $('sDel').onclick=()=>{mine=mine.filter(x=>x.id!==p.id);delete fotos[p.id];store.set('mios',mine);store.set('fotos',fotos);close()};
+}
+function shrink(file){return new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);r(c.toDataURL('image/jpeg',.72))};i.onerror=()=>r(null);i.src=URL.createObjectURL(file)})}
+async function addPhotos(id,files){
+  const list=[...(fotos[id]||[])];for(const f of files){const d=await shrink(f);if(d)list.push(d)}
+  fotos[id]=list;if(!store.set('fotos',fotos)){fotos[id]=list.slice(0,-files.length)}else toast('Fotos guardadas en este navegador');
+}
+
+// ---------- Añadir piso ----------
+$('bAdd').onclick=()=>{$('addForm').reset();$('dAdd').showModal()};
+$('aCancel').onclick=()=>$('dAdd').close();
+$('addForm').onsubmit=async e=>{
+  e.preventDefault();
+  const p={id:'mio-'+Date.now(),mio:true,titulo:$('aTit').value,precio:+$('aPre').value,m2:+$('aM2').value,hab:+$('aHab').value,banos:+$('aBan').value,planta:$('aPla').value===''?null:+$('aPla').value,
+    exterior:$('aExt').checked,ascensor:$('aAsc').checked,reformar:$('aRef').checked,zona:$('aZona').value||'Ubicación marcada a mano',portal:$('aPor').value,url:$('aUrl').value,
+    descripcion:$('aDesc').value,nota:'',extras:[],visto:new Date().toLocaleDateString('sv'),approx:false};
+  const files=$('aFot').files;$('dAdd').close();
+  placing={p,files};$('hint').textContent='Toca el plano donde está el piso.';$('hint').style.display='block';map.getContainer().style.cursor='crosshair';
+};
+
+map.on('click',async e=>{
+  if(drawing){drawing.push([e.latlng.lat,e.latlng.lng]);if(drawLine)map.removeLayer(drawLine);drawLine=L.polygon(drawing,{color:'#1d2bd8',dashArray:'6 6',weight:2,fillOpacity:.05}).addTo(map);return}
+  if(placing){const{p,files}=placing;placing=null;p.lat=e.latlng.lat;p.lon=e.latlng.lng;mine.push(p);store.set('mios',mine);if(files&&files.length)await addPhotos(p.id,files);
+    $('hint').style.display='none';$('hint').textContent='Toca el plano para marcar los vértices. Pulsa «Terminar zona» cuando acabes.';map.getContainer().style.cursor='';open(p.id);toast('Piso añadido')}
+});
+
+// ---------- Compartir ----------
+$('bExp').onclick=()=>{
+  const out={zona:zone,filtros:F(),favoritos:Object.keys(estado).filter(k=>estado[k]==='fav'),descartados:Object.keys(estado).filter(k=>estado[k]==='desc'),mios:mine.map(({mio,...r})=>r)};
+  $('exp').value=JSON.stringify(out,null,1);$('dExp').showModal();
+};
+$('eClose').onclick=()=>$('dExp').close();
+$('eCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('exp').value);toast('Copiado')}catch{$('exp').select();toast('Selecciona el texto y cópialo')}};
+
+addEventListener('claude:export',e=>e.detail.setRows('#side',all().map(p=>({Precio:eur(p.precio),'m²':p.m2,Habitaciones:p.hab,'Baños':p.banos,Planta:p.planta??'',Zona:p.zona,Estado:estado[p.id]||'',Anuncio:p.url||''}))));
+// filtros recordados
+const fids=['fPrecio','fM2','fHab','fBan','fAsc','fAlto','fExt','fRef','fTodos','fDesc'];
+const saved=store.get('filtros',null);if(saved)fids.forEach(i=>{if(i in saved){const el=$(i);if(el.type==='checkbox')el.checked=saved[i];else el.value=saved[i]}});
+$('filters').addEventListener('input',()=>{const o={};fids.forEach(i=>{const el=$(i);o[i]=el.type==='checkbox'?el.checked:el.value});store.set('filtros',o);render()});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==sel){sel=h;render()}});
+drawZone();render();
+setTimeout(()=>map.invalidateSize(),200);
+}
+</script>
+</body>
+</html>
