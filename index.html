@@ -73,6 +73,7 @@ aside{border-left:1px solid var(--line);overflow-y:auto}
 .specs b{display:block;font-size:20px;color:var(--ink)}
 .checks{list-style:none;padding:0;margin:8px 0 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:15px}
 .checks .y{color:var(--ok)}.checks .n{color:var(--ko)}.checks .q{color:var(--mut)}
+.plt{font-size:18px;margin:16px 0 8px;font-weight:700}.plans{display:grid;gap:8px}.plans img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}.plans a{color:var(--acc2);font-weight:600}.noplan{color:var(--mut);font-size:14px;margin:0 0 8px}
 .nota{background:var(--card);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;margin:12px 0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .tags span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
@@ -337,6 +338,8 @@ function ficha(p,f){
       <div class="ppm">${esc(Math.round(p.precio/p.m2).toLocaleString('ca-ES'))} €/m² · ${esc(p.zona)}${p.approx?' · ubicació aproximada':''}</div>
       <div class="specs"><div><b>${esc(p.m2)}</b>m²</div><div><b>${esc(p.hab)}</b>hab.</div><div><b>${esc(p.banos)}</b>banys</div><div><b>${p.planta!=null?esc(p.planta)+'a':'?'}</b>planta</div></div>
       <ul class="checks">${c.map(([t,v])=>{const[k,s]=yn(v);return`<li class="${k}">${s} ${esc(t)}</li>`}).join('')}</ul>
+      <h3 class="plt">Plànol</h3>
+      ${p.planos&&p.planos.length?`<div class="plans">${p.planos.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Plànol ${i+1}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode('Obrir plànol ${i+1}'))"></a>`).join('')}</div>`:`<p class="noplan">${p.planos?'Aquest anunci no té plànol.':'Encara no s\'ha comprovat si té plànol.'}</p>`}
       ${p.nota?`<div class="nota"><b>Per què és a la selecció.</b> ${esc(p.nota)}</div>`:''}
       <p>${esc(p.descripcion)}</p>
       ${p.extras&&p.extras.length?`<div class="tags">${p.extras.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
