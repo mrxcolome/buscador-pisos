@@ -45,6 +45,7 @@ main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);height:calc(
 aside{border-left:1px solid var(--line);overflow-y:auto}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);height:auto}#map{height:46.5vh}aside{border-left:0;border-top:1px solid var(--line);overflow:visible}}
 #home{display:inline-flex;align-items:center;gap:12px}.logo{width:1.35em;height:1.35em;flex:none}.lg-d{display:none}@media(prefers-color-scheme:dark){.lg-l{display:none}.lg-d{display:block}}:root[data-theme=dark] .lg-l{display:none}:root[data-theme=dark] .lg-d{display:block}:root[data-theme=light] .lg-l{display:block}:root[data-theme=light] .lg-d{display:none}#bHipo:hover,#bCrit:hover{color:var(--acc2)}@media(min-width:861px){header{position:sticky;top:0;z-index:1000;background:var(--page);box-shadow:0 0 0 100vw var(--page);clip-path:inset(0 -100vw)}main .mapwrap{position:sticky;top:var(--hh,125px);height:calc(100vh - var(--hh,125px) - 24px);align-self:start}main aside{overflow:visible}main .ficha .top{position:sticky;top:var(--hh,125px);left:auto;height:0;overflow:visible;padding-left:12px}main .ficha .top button{margin-top:12px}body{background:var(--page);padding:0 clamp(16px,3vw,48px) 24px}header,main{max-width:1680px;margin-inline:auto}header{border-bottom:0;padding:20px 4px 16px}main{background:var(--bg);overflow:clip;height:auto;min-height:calc(100vh - var(--hh,125px) - 24px);}}
+.inst{position:fixed;z-index:6000;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 30px #0003;font-size:14px;line-height:1.35}.inst img{border-radius:10px;flex:none}.inst .it{flex:1}.inst .ix{border:0;background:none;color:var(--mut);width:36px;height:36px;min-height:0;padding:0;font-size:16px}.inst .pri{min-height:40px;white-space:nowrap}
 .hint{position:absolute;z-index:500;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:14px;display:none;max-width:90%}
 .mapwrap{position:relative;height:100%}
 .attr{position:absolute;right:0;bottom:0;z-index:500;background:color-mix(in srgb,var(--bg) 75%,transparent);color:var(--mut);font-size:10px;line-height:1.4;padding:1px 6px;border-top-left-radius:6px}.attr a{color:inherit}
@@ -498,6 +499,15 @@ $('cZDef').onclick=()=>{cStop();critZona=null;zonaTxt(true)};
 $('dCrit').addEventListener('close',()=>{cStop();zone=critVig().zona||defaultZone();drawZone();render()});
 {const foot=document.createElement('footer');foot.id='foot';document.body.appendChild(foot);const tools=document.querySelector('header .tools'),hdr=tools.parentNode,mq=matchMedia('(max-width:860px)');
  const place=()=>{(mq.matches?foot:hdr).appendChild(tools)};place();mq.addEventListener('change',place);}
+// ---------- Avís per instal·lar l'app ----------
+{const st=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ const tret=+localStorage.getItem('pisos.inst')||0, cal=!st&&Date.now()-tret>7*864e5;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
+ const bar=(html,onOk)=>{const d=document.createElement('div');d.className='inst';d.innerHTML=`<img src="icons/icon-192.png" alt="" width="40" height="40"><div class="it">${html}</div>${onOk?'<button class="pri" id="iOk">Instal·lar</button>':''}<button class="ix" id="iX" aria-label="Tancar">✕</button>`;document.body.appendChild(d);
+   $('iX').onclick=()=>{localStorage.setItem('pisos.inst',Date.now());d.remove()};if(onOk)$('iOk').onclick=()=>{d.remove();onOk()};return d};
+ let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(cal&&!document.querySelector('.inst'))bar('<b>Instal·la el Buscador de pisos</b><br>Tindràs l\'app a la pantalla d\'inici.',async()=>{ev.prompt();await ev.userChoice;ev=null})});
+ addEventListener('appinstalled',()=>{const d=document.querySelector('.inst');if(d)d.remove()});
+ if(cal&&ios)setTimeout(()=>bar('<b>Instal·la el Buscador de pisos</b><br>Toca <svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px"><path d="M7 1v10M3.5 4.5 7 1l3.5 3.5M2 7.5V15h10V7.5"/></svg> Compartir i després «Afegir a la pantalla d\'inici».'),1500);}
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 $('bHipo').onclick=()=>window.obrirHipoteca();
 $('bCrit').onclick=()=>{omplirCrit(critVig());$('dCrit').showModal();setTimeout(()=>{miniMap();cShow(true)},30)};
