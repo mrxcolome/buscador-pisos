@@ -20,6 +20,7 @@ const quota=(P,iAnual,anys)=>{const n=anys*12,i=iAnual/100/12;return P<=0?0:i===
 
 const css=`
 #dHipo{max-width:980px}
+#dHipo .hx{position:sticky;top:0;float:right;z-index:5;width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--bg);color:var(--mut);margin:-6px -6px 0 8px}#dHipo .hx:hover{color:var(--ink);background:var(--card)}
 #dHipo h2{font-size:28px;margin:0 0 4px}
 #dHipo .hsub{color:var(--mut);margin:0 0 14px;font-size:15px}
 #dHipo .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px}
@@ -60,6 +61,7 @@ const css=`
 @media(max-width:860px){#dHipo .hgrid{grid-template-columns:minmax(0,1fr)}#dHipo .hres{order:-1}#dHipo .big .q{font-size:36px}}
 `;
 const html=`
+<button type="button" class="hx" id="hX" aria-label="Tancar" title="Tancar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <h2>Simulador hipotecari</h2>
 <p class="hsub">Calcula la quota mensual i tot el que costa la compra. Els valors són orientatius: el banc et donarà les condicions reals.</p>
 <div id="hPis" class="hpis" hidden></div>
@@ -123,6 +125,7 @@ function build(){
   $('hRefH').addEventListener('change',()=>{st.reformaHipo=$('hRefH').checked;calc()});
   dlg.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{st.tipus=b.dataset.t;calc()});
   $('hClose').onclick=()=>dlg.close();
+  $('hX').onclick=()=>dlg.close();
   $('hSave').onclick=()=>{const v=Object.assign({},st);if(pis)v.preu=llegir().preu;$('hMsg').textContent=desar(v)?'Preferències desades en aquest navegador'+(pis?' (el preu del pis no es desa: es desa el preu per defecte).':'.'):'No s\'han pogut desar en aquest navegador.'};
   $('hReset').onclick=()=>{const pr=pis?st.preu:DEF.preu;st=Object.assign({},DEF,{preu:pr});omplir();$('hMsg').textContent='Valors per defecte (prem «Desar preferències» per guardar-los).'};
 }
