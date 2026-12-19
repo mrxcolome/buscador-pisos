@@ -184,7 +184,7 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="cZDraw">Dibuixar zona nova</button><button type="button" class="pri" id="cZFin" hidden>Acabar zona</button><button type="button" id="cZDef">Zona per defecte</button></div></fieldset>
     <label class="full">Altres indicacions <textarea id="cNot" rows="3" placeholder="Per exemple: accepto una 2a planta si és molt lluminós"></textarea></label>
     <p class="full" id="cInfo" style="margin:0;color:var(--mut);font-size:13px"></p>
-    <div class="bar"><button type="button" id="cCancel">Cancel·lar</button><button type="button" id="cCopy">Copiar per al xat</button><button class="pri" type="submit">Desar</button></div>
+    <div class="bar"><button type="button" id="cCopy">Copiar per al xat</button><button class="pri" type="submit">Desar</button></div>
   </form>
 </dialog>
 
@@ -467,7 +467,6 @@ function omplirCrit(c){
   $('cAsc').checked=!!c.ascensor;$('cExt').checked=!!c.exterior;$('cTer').checked=!!c.terraza;$('cPar').checked=!!c.parking;
   document.querySelectorAll('input[name=cPor]').forEach(x=>x.checked=c.portales.includes(x.value));critZona=c.zona||null;zonaTxt();$('cNot').value=c.notas||'';
   $('cInfo').textContent=pendOk()?'Tens un canvi desat el '+store.get('critPendFecha','')+' que s\'aplicarà a la propera recerca diària.':'Vigents des del '+window.BUSQUEDA.actualizado.split('-').reverse().join('/')+'.';}
-$('cCancel').onclick=()=>$('dCrit').close();
 $('cX').onclick=()=>$('dCrit').close();
 $('cCopy').onclick=async()=>{const t='Canvia els criteris de recerca del cercador a:\n'+critTxt(critFromForm());try{await navigator.clipboard.writeText(t);toast('Copiat: enganxa-ho al xat de Claude')}catch{toast('No s\'ha pogut copiar')}};
 $('critForm').onsubmit=e=>{e.preventDefault();const c=critFromForm();if(!c.portales.length){toast('Marca almenys un portal');return}

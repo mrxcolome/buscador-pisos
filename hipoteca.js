@@ -99,7 +99,7 @@ const html=`
  </div>
 </div>
 <p id="hMsg" style="color:var(--mut);font-size:13px;margin:10px 0 0"></p>
-<div class="hbar"><button type="button" id="hReset">Restablir valors</button><button type="button" id="hClose">Tancar</button><button type="button" class="pri" id="hSave">Desar preferències</button></div>`;
+<div class="hbar"><button type="button" class="pri" id="hSave">Desar preferències</button></div>`;
 
 let st=llegir(), pis=null, dlg;
 const $=id=>document.getElementById(id);
@@ -116,10 +116,8 @@ function build(){
   $('hItpR').addEventListener('change',()=>{st.itpReduit=$('hItpR').checked;calc()});
   $('hRefH').addEventListener('change',()=>{st.reformaHipo=$('hRefH').checked;calc()});
   dlg.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{st.tipus=b.dataset.t;calc()});
-  $('hClose').onclick=()=>dlg.close();
   $('hX').onclick=()=>dlg.close();
   $('hSave').onclick=()=>{const v=Object.assign({},st);if(pis)v.preu=llegir().preu;$('hMsg').textContent=desar(v)?'Preferències desades en aquest navegador'+(pis?' (el preu del pis no es desa: es desa el preu per defecte).':'.'):'No s\'han pogut desar en aquest navegador.'};
-  $('hReset').onclick=()=>{const pr=pis?st.preu:DEF.preu;st=Object.assign({},DEF,{preu:pr});omplir();$('hMsg').textContent='Valors per defecte (prem «Desar preferències» per guardar-los).'};
 }
 function omplir(){
   $('hPreu').value=st.preu;$('hEntPct').value=Math.round(st.entradaPct*10)/10;$('hEntEur').value=Math.round(st.preu*st.entradaPct/100);
