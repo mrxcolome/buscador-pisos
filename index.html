@@ -124,7 +124,7 @@ textarea#exp{width:100%;height:160px;font:calc(13px*var(--fz,1)) Montserrat,sans
 .twof{position:absolute;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:#0007;color:#fff;font-weight:600;font-size:calc(17px*var(--fz,1));opacity:0;pointer-events:none;transition:opacity .2s}.twof.on{opacity:1}
 .fora{font-style:normal;border:1.5px solid var(--mut);color:var(--mut);border-radius:999px;padding:0 7px;font-size:calc(11px*var(--fz,1));font-weight:700;letter-spacing:.04em;margin-left:8px;vertical-align:2px;white-space:nowrap}.pill.pfora{border-style:dashed}.foranota{border:1.5px dashed var(--mut);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:calc(14px*var(--fz,1));color:var(--ink)}
 #splash{position:fixed;inset:0;z-index:5000;background:var(--page,#fff);display:grid;place-items:center;padding:24px}#splash[hidden]{display:none}.spl{display:grid;justify-items:center;gap:14px;max-width:360px;text-align:center}.spl img{width:120px;height:120px}.spl h2{margin:4px 0 0;font-size:calc(30px*var(--fz,1));font-weight:800}.spl p{margin:0 0 10px;color:var(--mut);line-height:1.45}#splGo{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:2px solid var(--acc);color:var(--ink);background:var(--bg);font-weight:700}#splGo:hover{background:color-mix(in srgb,var(--acc) 12%,var(--bg))}.spl #splMsg{color:var(--ink);font-weight:600}.spl #splMsg[hidden]{display:none}
-#dUser h3{font-size:calc(18px*var(--fz,1));margin:18px 0 4px}#dUser .umut{color:var(--mut);margin:0 0 10px;font-size:calc(14px*var(--fz,1));line-height:1.45}#uQui{margin:0;font-size:calc(15px*var(--fz,1));overflow-wrap:anywhere}#uLlista{list-style:none;margin:0 0 10px;padding:0}#uLlista li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#uLlista li.buit{color:var(--mut);border:0}#uLlista button{flex:none;border:0;background:none;color:var(--mut);text-decoration:underline;min-height:44px;padding:0;font-size:calc(14px*var(--fz,1))}#uLlista button:hover{color:var(--ink)}#uForm{display:flex;gap:8px}#uForm input{flex:1;min-width:0}#dUser .bar{display:flex;gap:8px;justify-content:end;margin-top:18px}
+#dUser h3{font-size:calc(18px*var(--fz,1));margin:18px 0 4px}#dUser .umut{color:var(--mut);margin:0 0 10px;font-size:calc(14px*var(--fz,1));line-height:1.45}#uQui{margin:0;font-size:calc(15px*var(--fz,1));overflow-wrap:anywhere}#uDe{margin:10px 0 0;font-size:calc(15px*var(--fz,1));line-height:1.45}#dUser ul{list-style:none;margin:0 0 10px;padding:0}#dUser li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#dUser li.buit{color:var(--mut);border:0}#dUser li button{flex:none;border:0;background:none;color:var(--mut);text-decoration:underline;min-height:44px;padding:0;font-size:calc(14px*var(--fz,1))}#dUser li button:hover{color:var(--ink)}#dUser form{display:flex;gap:8px}#dUser form input{flex:1;min-width:0}#sRes{margin:0 0 6px;color:var(--mut);font-size:calc(15px*var(--fz,1))}#sLlista{list-style:none;margin:0;padding:0}#sLlista li{padding:14px 0;border-top:1px solid var(--line)}#sLlista .sn{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;overflow-wrap:anywhere}#sLlista .sn b{font-size:calc(17px*var(--fz,1))}#sLlista .sn span{color:var(--mut);font-size:calc(14px*var(--fz,1))}#sLlista p{margin:4px 0 0;font-size:calc(14px*var(--fz,1));line-height:1.45}#sLlista .st{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#sLlista .st i{font-style:normal;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:2px 10px;font-size:calc(13px*var(--fz,1))}#dUser .bar{display:flex;gap:8px;justify-content:end;margin-top:18px}
 </style>
 </head>
 <body>
@@ -225,13 +225,30 @@ textarea#exp{width:100%;height:160px;font:calc(13px*var(--fz,1)) Montserrat,sans
   <button type="button" class="dx" id="uX" aria-label="Tancar" title="Tancar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2 style="font-size:calc(28px*var(--fz,1));margin-bottom:6px">El meu compte</h2>
   <p id="uQui"></p>
+  <p id="uDe" hidden></p>
+  <section id="uComp" hidden>
+    <h3>Compte compartit</h3>
+    <p class="umut">Comparteix el teu compte amb una altra persona, per exemple la parella. Entra amb el seu Google i veieu i canvieu el mateix: criteris de recerca, preferits, valoracions i comentaris.</p>
+    <ul id="uCLlista"></ul>
+    <form id="uCForm"><input type="email" id="uCMail" aria-label="Adreça del compte de Google amb qui vols compartir" placeholder="nom@gmail.com" autocomplete="off" required><button class="pri" type="submit">Compartir</button></form>
+  </section>
   <section id="uAdm" hidden>
     <h3>Persones convidades</h3>
-    <p class="umut">Només poden entrar els comptes de Google d'aquesta llista. Cada persona té els seus criteris de recerca, preferits i valoracions.</p>
+    <p class="umut">Només poden entrar els comptes de Google d'aquesta llista. Cada persona té la seva pròpia recerca: criteris, preferits i valoracions.</p>
     <ul id="uLlista"></ul>
     <form id="uForm"><input type="email" id="uMail" aria-label="Adreça del compte de Google" placeholder="nom@gmail.com" autocomplete="off" required><button class="pri" type="submit">Convidar</button></form>
+    <h3>Activitat</h3>
+    <p class="umut">Qui ha entrat a l'aplicació, quan ho ha fet per última vegada i quants preferits i valoracions té.</p>
+    <button type="button" id="uStats">Veure els usuaris</button>
   </section>
   <div class="bar"><button type="button" id="uOut">Tancar la sessió</button></div>
+</dialog>
+
+<dialog id="dStats">
+  <button type="button" class="dx" id="sX" aria-label="Tancar" title="Tancar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 style="font-size:calc(28px*var(--fz,1));margin-bottom:6px">Usuaris</h2>
+  <p id="sRes" role="status"></p>
+  <ul id="sLlista"></ul>
 </dialog>
 
 <dialog id="dExp">

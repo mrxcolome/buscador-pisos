@@ -4,28 +4,52 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function admin() {
-      return request.auth != null && request.auth.token.email == 'ADMIN_EMAIL';
-    }
-    // Només entren l'administrador i les adreces de la llista config/acces.emails
+    function adreca() { return request.auth.token.email; }
+    function verificat() { return request.auth != null && request.auth.token.email_verified == true; }
+    function admin() { return request.auth != null && adreca() == 'ADMIN_EMAIL'; }
+    // Convidat: l'administrador o una adreça de la llista config/acces.emails
     function convidat() {
-      return request.auth != null && request.auth.token.email_verified == true &&
-        (admin() || request.auth.token.email in get(/databases/$(database)/documents/config/acces).data.emails);
+      return verificat() && (admin() || adreca() in get(/databases/$(database)/documents/config/acces).data.emails);
+    }
+    // El compte propi d'una persona convidada
+    function propi(uid) { return request.auth != null && request.auth.uid == uid && convidat(); }
+    // Compte compartit: compartits/{adreça}.uid és el compte que algú comparteix amb aquesta adreça
+    function comparteix(uid) {
+      return verificat() && exists(/databases/$(database)/documents/compartits/$(adreca()))
+        && get(/databases/$(database)/documents/compartits/$(adreca())).data.uid == uid;
     }
 
-    // Preferits, valoracions i comentaris: privats de cada persona
+    // Preferits, valoracions i comentaris: del compte i de qui el comparteix (que no pot canviar amb qui es comparteix)
     match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid && convidat();
+      allow read: if propi(uid) || comparteix(uid);
+      allow write: if propi(uid)
+        || (comparteix(uid) && request.resource.data.get('compartit', []) == resource.data.get('compartit', []));
     }
 
-    // Criteris de recerca de cada persona, sense nom ni adreça.
+    // Criteris de recerca de cada compte, sense nom ni adreça.
     // La lectura és oberta perquè la recerca diària els pugui llegir sense cap clau.
     match /cerques/{uid} {
       allow read: if true;
-      allow write: if request.auth != null && request.auth.uid == uid && convidat()
+      allow write: if (propi(uid) || comparteix(uid))
         && request.resource.data.keys().hasOnly(['json', 'actualitzat', 'admin'])
         && request.resource.data.json is string && request.resource.data.json.size() < 20000
-        && (!('admin' in request.resource.data) || admin());
+        && (admin() || request.resource.data.get('admin', false) == (resource == null ? false : resource.data.get('admin', false)));
+    }
+
+    // Amb qui es comparteix cada compte. El document és de qui comparteix (uid); per deixar de compartir hi posa uid: null.
+    match /compartits/{a} {
+      allow read: if request.auth != null && (adreca() == a || (resource != null && resource.data.uid == request.auth.uid));
+      allow create: if convidat() && request.resource.data.uid == request.auth.uid;
+      allow update: if convidat() && (resource.data.uid == null || resource.data.uid == request.auth.uid)
+        && (request.resource.data.uid == null || request.resource.data.uid == request.auth.uid);
+    }
+
+    // Activitat de cada persona (nom, darrer accés, recomptes): l'escriu ella mateixa i només la llegeix l'administrador
+    match /registre/{a} {
+      allow read: if admin() || (request.auth != null && adreca() == a);
+      allow write: if verificat() && adreca() == a && (convidat() || (
+        exists(/databases/$(database)/documents/compartits/$(adreca()))
+        && get(/databases/$(database)/documents/compartits/$(adreca())).data.uid != null));
     }
 
     // Llista de persones convidades: només l'administrador

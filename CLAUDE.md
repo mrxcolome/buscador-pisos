@@ -31,6 +31,8 @@ Eina personal d'en Xavi (GitHub `mrxcolome`) per buscar pis a Barcelona. És una
 ## Usuaris i criteris de recerca
 - L'app és **multiusuari per invitació**. En Xavi és l'administrador i convida adreces de Google des d'«El meu compte» (la icona de l'usuari).
 - **Cada usuari té els seus criteris**: `precioMax`, `m2Min`, `hab`, `banos`, `plantaMin`, `estado`, `ascensor`, `exterior`, `terraza`, `parking`, `portales`, `zona` (polígon [[lat,lon]…]) i `notas`. Els canvia a la fitxa «Criteris de recerca» i es desen a Firestore (`cerques/{uid}`), no a GitHub.
+- **Compte compartit**: qualsevol persona convidada pot compartir el seu compte amb una altra adreça de Google (la parella) des d'«El meu compte». Les dues persones veuen i canvien el mateix: criteris, preferits, valoracions, comentaris i, si el compte és el de l'administrador, els «FORA DE CRITERI». En Xavi el comparteix amb la seva dona, la Núria. Per a la recerca diària és una sola cerca.
+- **Panell «Usuaris»** (només l'administrador, a «El meu compte» → «Veure els usuaris»): qui té accés, darrer accés, dies d'ús i recomptes de preferits, descartats, valoracions i comentaris.
 - **`data.js` és la llista comuna** de pisos trobats per a tots els usuaris. La web mostra a cadascú només els que s'acosten als seus criteris (marge del 10% i 200 m de zona).
 - `window.BUSQUEDA.criterios` només és la reserva si la recerca no pot llegir Firestore (i el que es veu a les proves sense sessió). La recerca diària el manté igual que els criteris de l'administrador. **Un usuari nou no l'ha de veure mai**.
 - **Un usuari nou ho troba tot buit** (decisió d'en Xavi): cap pis, cap zona al mapa i el formulari de criteris en blanc, amb els portals marcats. Només el preu màxim i la zona són obligatoris; la resta de mínims en blanc volen dir «Qualsevol» i es desen com a 0. Ja no hi ha «Zona per defecte».
@@ -51,15 +53,19 @@ Eina personal d'en Xavi (GitHub `mrxcolome`) per buscar pis a Barcelona. És una
 - `GOOGLE_CLIENT_ID` = `787489462285-a51qt4qk51s6ggbgpqh0b0b08qvq5tcg.apps.googleusercontent.com`. L'origen autoritzat és `https://mrxcolome.github.io` i l'URI de redirecció és `https://mrxcolome.github.io/buscador-pisos/`. Es gestionen a Google Cloud Console → Credencials → «Web client (auto created by Google Service)».
 - **L'entrada es fa per redirecció OAuth** (`response_type=token` → `#access_token` → `signInWithCredential`). Al Chrome d'en Xavi les finestres emergents (signInWithPopup i GIS) no tornen a la web i acaben a `github.io/#https://…`: no hi tornis.
 - Documents de Firestore (regles a `firestore.rules`):
-  - `users/{uid}` = `{estado, notes, actualitzat}`: privat de cada usuari convidat.
+  - `users/{uid}` = `{estado, notes, compartit, actualitzat}`: privat del compte i de qui el comparteix. `compartit` és la llista d'adreces amb qui es comparteix.
+  - `compartits/{adreça}` = `{uid, nom}`: el compte `uid` es comparteix amb aquesta adreça. Qui entra amb aquesta adreça fa servir `users/{uid}` i `cerques/{uid}` en lloc dels seus. Per deixar de compartir s'hi posa `uid: null` (el bundle no té `deleteDoc`).
+  - `registre/{adreça}` = `{nom, primer, darrer, dies, dia, favs, desc, valorats, comentaris, criteris, compartit, de}`: activitat de cada persona. L'escriu ella mateixa en entrar (com a molt cada 10 minuts) i només la llegeix l'administrador. El panell llegeix els documents un per un a partir de la llista de convidats i dels `compartit`, perquè el bundle no pot llistar col·leccions.
   - `cerques/{uid}` = `{json, actualitzat[, admin]}`: els criteris de l'usuari com a text JSON (Firestore no admet llistes dins de llistes). **Lectura oberta i anònima**, perquè la recerca diària no té cap clau; només hi escriu el seu usuari.
   - `config/acces` = `{emails: […]}`: les adreces convidades. Només el llegeix i l'escriu l'administrador; l'app sap que ets administrador perquè el pots llegir.
 - Un compte no convidat rep un `permission-denied` en llegir `users/{uid}`: la pantalla d'entrada li diu que no té accés i tanca la sessió.
 - Si en llegir `cerques/{uid}` hi ha `permission-denied`, vol dir que encara hi ha les regles antigues: l'app continua com abans i els criteris només es desen al dispositiu.
 - `estado[id]` és `'fav'` o `'desc'`. `notes[id]` és `{stars 0–5, txt}`. El primer cop a cada dispositiu s'ajunten les dades locals i les del núvol (`pisos.syncUid`). Si entra un altre usuari al mateix dispositiu o es tanca la sessió, les dades locals s'esborren. Les dades es tornen a llegir quan es torna a la pestanya.
+- **Sincronització a tres bandes**: com que un compte el poden fer servir dues persones alhora, abans de desar es llegeix el núvol i només s'hi apliquen els canvis locals fets des de l'última sincronització (`pisos.base`), pis per pis. Els criteris són un sol document: val l'últim que es desa.
+- Si en llegir `compartits/{adreça}` o `registre` hi ha `permission-denied`, vol dir que hi ha unes regles anteriors: l'app continua sense comptes compartits ni registre.
 - El primer cop, l'administrador puja al núvol els criteris que ja tenia. Un usuari sense document a `cerques` queda en estat «sense criteris» (`pisos.buit`): se li obre «Criteris de recerca» amb una benvinguda i, si la tanca, la llista només mostra el botó «Definir els criteris».
 - Pantalla d'entrada (`#splash`): mostra el logo, «L'aplicació que et troba el pis que estàs buscant.» i el botó «Entrar amb Google». Cal iniciar sessió; `sessionStorage pisos.skipLogin=1` la salta, només per a les proves.
-- `localStorage` fa servir el prefix `pisos.`: estado, notes, crit, critQuan, critDirty, buit, admin, barris, inst, hipo, syncUid.
+- `localStorage` fa servir el prefix `pisos.`: estado, notes, base, crit, critQuan, critDirty, buit, admin, barris, inst, hipo, syncUid.
 
 ## Disseny (decisions d'en Xavi)
 - Paleta del logo: taronja `#f28c1b` (`--acc`, amb text `#16181d` a sobre), `--acc2` `#b35a00` en mode clar i `#f6a24a` en mode fosc per als textos, i fons blanc. La pastilla «NOU» és taronja `#ee7a12`. No es fa servir el blau.
@@ -87,4 +93,4 @@ Eina personal d'en Xavi (GitHub `mrxcolome`) per buscar pis a Barcelona. És una
 ## Proves locals
 Es fa servir Playwright, que ja està instal·lat. Serveix el repo amb `python3 -m http.server`, avorta les peticions externes, posa `sessionStorage pisos.skipLogin=1` per saltar la pantalla d'entrada, i comprova que no hi hagi errors de JS a escriptori, a escriptori fosc i a mòbil.
 
-Per provar res que toqui usuaris, criteris o sincronització, executa `node proves/usuaris.js` amb el servidor al port 8765. Substitueix `firebase.js` per `proves/firebase-simulat.js`, que imita les regles, i comprova l'administrador, una convidada, un no convidat i el canvi d'usuari.
+Per provar res que toqui usuaris, criteris o sincronització, executa `node proves/usuaris.js` amb el servidor al port 8765. Substitueix `firebase.js` per `proves/firebase-simulat.js`, que imita les regles, i comprova l'administrador, una convidada, un no convidat, el canvi d'usuari, el compte compartit i el panell d'usuaris.

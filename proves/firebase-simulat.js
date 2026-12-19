@@ -3,11 +3,17 @@ const ADMIN='xavi@example.com';
 const db=()=>JSON.parse(localStorage.getItem('__db')||'{}'), save=d=>localStorage.setItem('__db',JSON.stringify(d));
 const usr=()=>JSON.parse(localStorage.getItem('__user')||'null');
 const deny=()=>Object.assign(new Error('Missing or insufficient permissions.'),{code:'permission-denied'});
-function ok(op,path,data){const u=usr(),[col,id]=path.split('/'),d=db();
-  if((localStorage.getItem('__rules')||'new')==='old')return col==='users'&&u&&u.uid===id;
+const eqv=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+// Imita firestore.rules ('new'). 'v1' són les regles sense comptes compartits; 'old', les d'abans de la versió multiusuari.
+function ok(op,path,data){const u=usr(),[col,id]=path.split('/'),d=db(),cur=d[path],R=localStorage.getItem('__rules')||'new';
+  if(R==='old')return col==='users'&&u&&u.uid===id;
   const admin=!!u&&u.email===ADMIN,acc=d['config/acces'],conv=!!u&&(admin||(!!acc&&(acc.emails||[]).includes(u.email)));
-  if(col==='users')return !!u&&u.uid===id&&conv;
-  if(col==='cerques')return op==='read'?true:(!!u&&u.uid===id&&conv&&Object.keys(data).every(k=>['json','actualitzat','admin'].includes(k))&&typeof data.json==='string'&&(!('admin' in data)||admin));
+  const propi=!!u&&u.uid===id&&conv,sh=u&&R!=='v1'?d['compartits/'+u.email]:null,comp=!!sh&&sh.uid===id;
+  if(col==='users')return op==='read'?propi||comp:propi||(comp&&!!cur&&eqv(data.compartit||[],cur.compartit||[]));
+  if(col==='cerques')return op==='read'?true:((propi||comp)&&Object.keys(data).every(k=>['json','actualitzat','admin'].includes(k))&&typeof data.json==='string'&&(admin||(data.admin||false)===((cur&&cur.admin)||false)));
+  if(col==='compartits'){if(R==='v1')return false;if(op==='read')return !!u&&(u.email===id||(!!cur&&cur.uid===u.uid));
+    return conv&&(!cur||cur.uid===null||cur.uid===u.uid)&&(data.uid===u.uid||(!!cur&&data.uid===null))}
+  if(col==='registre'){if(R==='v1')return false;return op==='read'?admin||(!!u&&u.email===id):!!u&&u.email===id&&(conv||(!!sh&&sh.uid!==null))}
   if(col==='config')return admin;return false}
 let cbs=[];
 export const initializeApp=()=>({}),getAuth=()=>({}),getFirestore=()=>({}),browserLocalPersistence={},setPersistence=async()=>{},getRedirectResult=async()=>null;

@@ -2,7 +2,8 @@
 // Ús: python3 -m http.server 8765 &   i després   node proves/usuaris.js   (CAPTURES=carpeta per desar-hi les captures)
 const {chromium}=require('playwright');const fs=require('fs');
 const BASE=process.env.BASE||'http://localhost:8765/',MOCK=fs.readFileSync(__dirname+'/firebase-simulat.js','utf8');
-const X={uid:'ux',email:'xavi@example.com',displayName:'Xavi'},B={uid:'ub',email:'b@example.com',displayName:'Berta'},C={uid:'uc',email:'c@example.com',displayName:'Carles'};
+const localStorage_crit=v=>v;
+const X={uid:'ux',email:'xavi@example.com',displayName:'Xavi'},B={uid:'ub',email:'b@example.com',displayName:'Berta'},C={uid:'uc',email:'c@example.com',displayName:'Carles'},N={uid:'un',email:'nuria@example.com',displayName:'Núria'};
 let fails=0;const eq=(n,a,b)=>{const o=JSON.stringify(a)===JSON.stringify(b);if(!o)fails++;console.log((o?'  ok   ':'  FAIL ')+n+(o?'':'  → '+JSON.stringify(a)+' ≠ '+JSON.stringify(b)))};
 (async()=>{
   const br=await chromium.launch();
@@ -82,12 +83,57 @@ let fails=0;const eq=(n,a,b)=>{const o=JSON.stringify(a)===JSON.stringify(b);if(
 
   // 6. Xavi en un dispositiu nou amb dades locals: s'ajunten amb el núvol
   s=await ses('6 Xavi, dispositiu nou',{ls:{__user:X,__db:dbB,'pisos.estado':{'id-111469805':'fav'}}});
-  d=await s.db();eq('favorit local pujat',d['users/ux'].estado,{'id-111469805':'fav'});eq('criteris del núvol',[await s.rows(),await s.foras()],[16,3]);await s.end();
+  d=await s.db();eq('favorit local pujat',d['users/ux'].estado,{'id-111469805':'fav'});eq('criteris del núvol',[await s.rows(),await s.foras()],[16,3]);const db6=await s.db();await s.end();
+
+  // 10. Compte compartit: en Xavi comparteix el seu compte amb la Núria
+  s=await ses('10 Xavi comparteix el compte',{ls:{__user:X,__db:db6,'pisos.syncUid':'ux'}});
+  await s.pg.click('#bUser');await s.pg.waitForTimeout(200);eq('secció «Compte compartit» visible',[await s.pg.locator('#uComp').isVisible(),await s.pg.locator('#uDe').isVisible()],[true,false]);
+  await s.pg.fill('#uCMail',' Nuria@Example.com');await s.pg.click('#uCForm button');await s.pg.waitForTimeout(500);
+  d=await s.db();eq('compartit desat',[d['compartits/nuria@example.com'],d['users/ux'].compartit,d['users/ux'].estado],[{uid:'ux',nom:'Xavi'},['nuria@example.com'],{'id-111469805':'fav'}]);
+  await s.shot('compartit-escriptori');const db10=d;await s.end();
+
+  // 11. La Núria entra amb el seu Google: veu i canvia el mateix que en Xavi
+  s=await ses('11 Núria, compte compartit',{ls:{__user:N,__db:db10}});
+  eq('veu el mateix que en Xavi',[await s.rows(),await s.foras(),await s.pg.locator('.row .heart.on').count(),await s.pg.locator('#dCrit').isVisible(),await s.splash()],[16,3,1,false,false]);
+  await s.pg.locator('.row[data-id="id-112795926"] .heart').click();await s.pg.waitForTimeout(1200);
+  d=await s.db();eq('el seu preferit va al compte d\'en Xavi',[d['users/ux'].estado,d['users/ux'].compartit,Object.keys(d).filter(k=>k==='users/un'||k==='cerques/un')],[{'id-111469805':'fav','id-112795926':'fav'},['nuria@example.com'],[]]);
+  await s.pg.click('#bCrit');await s.pg.waitForTimeout(400);eq('criteris d\'en Xavi al formulari',[await s.pg.inputValue('#cPre'),await s.pg.locator('#cZonaTxt').textContent()],['600000','Zona dibuixada (18 punts).']);
+  await s.pg.fill('#cPre','590000');await s.pg.click('#critForm button[type=submit]');await s.pg.waitForTimeout(500);
+  d=await s.db();eq('els criteris canvien per a tots dos i continuen sent els de l\'admin',[JSON.parse(d['cerques/ux'].json).precioMax,d['cerques/ux'].admin],[590000,true]);
+  await s.pg.click('#bUser');await s.pg.waitForTimeout(200);
+  eq('el seu compte',[await s.pg.locator('#uDe').textContent(),await s.pg.locator('#uComp').isVisible(),await s.pg.locator('#uAdm').isVisible()],['Comparteixes el compte de Xavi: veieu i canvieu els mateixos criteris de recerca, preferits, valoracions i comentaris.',false,false]);
+  await s.shot('compartit-nuria');await s.pg.click('#uX');
+  eq('registre de la Núria',[d['registre/nuria@example.com'].nom,d['registre/nuria@example.com'].de,d['registre/nuria@example.com'].dies],['Núria','Xavi',1]);
+  const db11=await s.db();await s.end();
+
+  // 12. Tots dos alhora: en Xavi té el mòbil amb dades antigues i un canvi sense desar; no es trepitgen
+  s=await ses('12 canvis de tots dos',{ls:{__user:X,__db:db11,'pisos.syncUid':'ux','pisos.estado':{'id-111469805':'fav','id-112582747':'fav'},'pisos.base':{o:'ux',estado:{'id-111469805':'fav'},notes:{}}}});
+  d=await s.db();eq('queden els preferits de tots dos',[d['users/ux'].estado,await s.pg.locator('.row .heart.on').count(),d['users/ux'].compartit],[{'id-111469805':'fav','id-112582747':'fav','id-112795926':'fav'},3,['nuria@example.com']]);
+  eq('i els criteris que ha canviat la Núria',JSON.parse(localStorage_crit(await s.pg.evaluate(()=>localStorage.getItem('pisos.crit')))).precioMax,590000);
+  // treure un preferit aquí no el torna a posar l'altre dispositiu
+  await s.pg.locator('.row[data-id="id-112795926"] .heart').click();await s.pg.waitForTimeout(1200);
+  d=await s.db();eq('treure un preferit',Object.keys(d['users/ux'].estado).sort(),['id-111469805','id-112582747']);
+  // panell d'usuaris
+  await s.pg.click('#bUser');await s.pg.waitForTimeout(200);await s.pg.click('#uStats');await s.pg.waitForTimeout(700);
+  eq('panell d\'usuaris',[await s.pg.locator('#sRes').textContent(),await s.pg.locator('#sLlista li').count(),await s.pg.locator('#sLlista li .sn b').allTextContents().then(a=>a.sort())],['3 persones amb accés · 3 han entrat els últims 7 dies',3,['Berta','Núria','Xavi']]);
+  eq('etiquetes',await s.pg.locator('#sLlista .st i').allTextContents().then(a=>a.sort()),['Administrador','Comparteix el compte de Xavi','Comparteix el seu compte']);
+  await s.shot('usuaris-escriptori');await s.pg.click('#sX');
+  // deixar de compartir
+  await s.pg.click('#bUser');await s.pg.waitForTimeout(200);await s.pg.locator('#uCLlista button').click();await s.pg.waitForTimeout(500);
+  d=await s.db();eq('ja no es comparteix',[d['compartits/nuria@example.com'],d['users/ux'].compartit],[{uid:null},[]]);const db12=d;await s.end();
+  s=await ses('13 Núria sense compte compartit',{ls:{__user:N,__db:db12}});
+  eq('ja no té accés',[await s.splash(),(await s.pg.locator('#splMsg').textContent()).slice(0,36)],[true,'nuria@example.com no té accés al Fla']);await s.end();
+  // una convidada (Berta) no veu el panell ni pot llegir el registre dels altres
+  s=await ses('14 Berta no veu el panell',{ls:{__user:B,__db:db12,'pisos.syncUid':'ub'}});
+  await s.pg.click('#bUser');await s.pg.waitForTimeout(200);eq('sense panell, però pot compartir el seu compte',[await s.pg.locator('#uStats').isVisible(),await s.pg.locator('#uComp').isVisible()],[false,true]);await s.end();
+  // amb les regles d'abans dels comptes compartits, tot continua funcionant
+  s=await ses('15 regles sense compartits',{ls:{__user:X,__db:db12,__rules:'v1','pisos.syncUid':'ux'}});
+  eq('funciona igual',[await s.rows(),await s.foras()],[15,3]);await s.end();
 
   // 7. Aspecte: fosc i mòbil
   s=await ses('7 fosc',{ls:{__user:X,__db:dbB,'pisos.syncUid':'ux'},opts:{colorScheme:'dark'}});await s.pg.click('#bUser');await s.pg.waitForTimeout(300);await s.shot('compte-fosc');await s.end();
   s=await ses('8 mòbil',{ls:{__user:X,__db:dbB,'pisos.syncUid':'ux'},opts:{viewport:{width:390,height:844},isMobile:true,hasTouch:true}});await s.pg.click('#bUser');await s.pg.waitForTimeout(300);await s.shot('compte-mobil');
-  await s.pg.click('#uX');await s.pg.click('#bCrit');await s.pg.waitForTimeout(400);await s.shot('criteris-mobil');await s.end();
+  await s.pg.click('#uStats');await s.pg.waitForTimeout(700);await s.shot('usuaris-mobil');await s.pg.click('#sX');await s.pg.click('#bCrit');await s.pg.waitForTimeout(400);await s.shot('criteris-mobil');await s.end();
   s=await ses('9 mòbil sense accés',{ls:{__user:C,__db:dbB},opts:{viewport:{width:390,height:844},isMobile:true,hasTouch:true,colorScheme:'dark'}});await s.shot('sense-acces-mobil-fosc');await s.end();
   await br.close();console.log(fails?fails+' FALLADES':'TOT BÉ');process.exit(fails?1:0)
 })();
