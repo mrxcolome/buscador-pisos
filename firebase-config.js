@@ -9,4 +9,4 @@ window.FIREBASE_CONFIG = {
   appId: "1:787489462285:web:e6ddb3f7e3ec485d4cdd44"
 };
 // Client web d'OAuth de Google (Firebase → Authentication → Google → Configuració de l'SDK web).
-window.GOOGLE_CLIENT_ID = null;
+window.GOOGLE_CLIENT_ID = "787489462285-a51qt4qk51s6ggbgpqh0b0b08qvq5tcg.apps.googleusercontent.com";
