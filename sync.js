@@ -71,7 +71,31 @@ async function init() {
   });
   const go = document.getElementById('splGo'); go.addEventListener('click', login); go.disabled = false;
 
+  // Entrar amb el client de Google (accounts.google.com): no depèn de la finestra de firebaseapp.com,
+  // que alguns navegadors deixen penjada. Si no hi ha client_id, es fa servir la finestra de Firebase.
+  let tokenClient = null;
+  function gis() {
+    if (window.google && google.accounts && google.accounts.oauth2) return Promise.resolve();
+    return new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); });
+  }
+  if (window.GOOGLE_CLIENT_ID) gis().catch(() => {});
   async function login() {
+    if (window.GOOGLE_CLIENT_ID) {
+      try {
+        await gis();
+        tokenClient = tokenClient || google.accounts.oauth2.initTokenClient({
+          client_id: window.GOOGLE_CLIENT_ID, scope: 'openid email profile', prompt: 'select_account',
+          callback: async r => {
+            if (r.error || !r.access_token) { if (r.error !== 'access_denied') FH.toast('No s\'ha pogut iniciar la sessió'); return; }
+            try { await fb.signInWithCredential(auth, fb.GoogleAuthProvider.credential(null, r.access_token)); FH.toast('Sessió iniciada: ara es sincronitza entre dispositius'); }
+            catch (e) { console.error(e); FH.toast('No s\'ha pogut iniciar la sessió'); }
+          },
+          error_callback: e => { if (e && e.type !== 'popup_closed') { console.error(e); FH.toast('No s\'ha pogut obrir la finestra de Google'); } }
+        });
+        tokenClient.requestAccessToken();
+        return;
+      } catch (e) { console.error(e); }
+    }
     const prov = new fb.GoogleAuthProvider();
     prov.setCustomParameters({ prompt: 'select_account' });
     try { await fb.signInWithPopup(auth, prov); FH.toast('Sessió iniciada: ara es sincronitza entre dispositius'); }

@@ -8,3 +8,5 @@ window.FIREBASE_CONFIG = {
   messagingSenderId: "787489462285",
   appId: "1:787489462285:web:e6ddb3f7e3ec485d4cdd44"
 };
+// Client web d'OAuth de Google (Firebase → Authentication → Google → Configuració de l'SDK web).
+window.GOOGLE_CLIENT_ID = null;

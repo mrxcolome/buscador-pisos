@@ -128,6 +128,7 @@ textarea#exp{width:100%;height:160px;font:calc(13px*var(--fz,1)) Montserrat,sans
 </head>
 <body>
 <script src="firebase-config.js"></script>
+<script>if(/__\/auth\/handler/.test(location.hash)){try{window.close()}catch(e){}history.replaceState(null,'',location.pathname)}</script>
 <div id="splash" hidden><div class="spl">
   <img class="lg-l" src="icons/logo-clar.png" alt="" width="120" height="120"><img class="lg-d" src="icons/logo.png" alt="" width="120" height="120">
   <h2>Flat-Hunter</h2>
