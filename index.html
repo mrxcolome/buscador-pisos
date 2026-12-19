@@ -288,6 +288,7 @@ let mine=store.get('mios',[]);
 let estado=store.get('estado',{}); // id -> 'fav' | 'desc'
 let fotos=store.get('fotos',{});   // id -> [dataURL]
 const fDia=d=>{const[y,m,dd]=String(d).split('-');return y&&m&&dd?`${+dd}/${+m}/${y}`:''};
+const dataOrd=p=>p.publicat||p.actualitzat||p.nou||p.visto||'';
 const dataAnunci=p=>p.publicat?`Publicat el ${fDia(p.publicat)}`:p.actualitzat?`Actualitzat el ${fDia(p.actualitzat)}`:(p.nou||p.visto)?`Trobat el ${fDia(p.nou||p.visto)}`:'';
 const pics=p=>[...(p.fotos||[]),...(fotos[p.id]||[])]; // fotos del anuncio + subidas
 let sel=location.hash.slice(1)||null, placing=null;
@@ -318,7 +319,7 @@ function render(){
   const marge=p=>!!p.fora||p.precio<=f.precio*1.1&&p.m2>=f.m2*0.9&&p.hab>=f.hab*0.9&&p.banos>=f.ban*0.9;
   const vis=all().filter(marge);
   const rows=vis.map(p=>({p,s:score(p,f)})).filter(({p,s})=>(showAll||s.all)&&(showDesc||estado[p.id]!=='desc'))
-    .sort((a,b)=>(!!a.p.fora-!!b.p.fora)||(b.s.all-a.s.all)||(b.s.ok/b.s.tot-a.s.ok/a.s.tot)||(a.p.precio-b.p.precio));
+    .sort((a,b)=>(!!a.p.fora-!!b.p.fora)||String(dataOrd(b.p)).localeCompare(String(dataOrd(a.p)))||(a.p.precio-b.p.precio));
   rows.forEach(({p,s})=>{
     if(p.approx) L.circle([p.lat,p.lon],{radius:110,color:ZINK(),weight:1,dashArray:'4 4',fillOpacity:.04,interactive:false}).addTo(layer);
     const cls=['pill',p.fora?'pfora':'',s.all?'match':'',estado[p.id]==='fav'?'fav':'',sel===p.id?'sel':''].join(' ');
