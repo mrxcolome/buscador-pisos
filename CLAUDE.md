@@ -36,13 +36,14 @@ Eina personal d'en Xavi (GitHub `mrxcolome`) per buscar pis a Barcelona. És una
 - Criteris d'en Xavi des del 19/12: màxim 575.000 €, mínim 120 m², 4 habitacions, 2 banys, planta 3 o més, a reformar, **ascensor i terrassa o balcó imprescindibles** (exterior ja no), polígon de 18 punts entre Sant Gervasi, Galvany i l'Eixample esquerre, i tots els portals.
 
 ## Recerca diària (8:35, hora de Madrid)
-- És la tasca programada `trig_017wVL3pcofn2G6JrwqXwh1S`, que s'executa dins la sessió de treball del projecte (`session_01LticCyEsQpvkkDkfXsCzXv`). El seu prompt té tot el procediment i es pot canviar des d'aquella sessió. L'antiga, `trig_01YUcNpGvoFymDMosnwdGhuo`, està en pausa des del 20/12.
-- Busca per a **tots els usuaris**: llegeix les cerques sense clau a `https://firestore.googleapis.com/v1/projects/flat-hunter-c0c3e/databases/(default)/documents/cerques` (camp `json` de cada document; el document amb `admin: true` és el d'en Xavi).
-- **Idealista i yaencontre bloquegen el núvol** (403), així que s'han de mirar des de l'ordinador d'en Xavi, encès les 24 h: `list_computer_folders` i `request_computer_folder` amb la carpeta `claude_remote`. L'ordinador ha de tenir l'app de Claude oberta. Només es pot llegir: no s'ha de contactar ningú, ni iniciar sessió, ni omplir formularis.
-- **Fotocasa i habitaclia responen des del núvol** amb `curl` i un User-Agent de navegador; es fan sempre, encara que l'ordinador no respongui. Tenen el mateix inventari.
-- A yaencontre, la llista completa de fotos, plànols i vídeos és a les dades de l'anunci un cop carregat. A fotocasa, és al camp `multimedias` de l'HTML.
-- El 19/12 la carpeta `claude_remote` de l'ordinador `OrdenadorTorreXavi` sortia com a no disponible per a sessions del núvol. Mentre sigui així, la recerca només cobreix fotocasa i habitaclia.
+- És la tasca programada `trig_01YUcNpGvoFymDMosnwdGhuo`. El seu prompt té tot el procediment. **El prompt només es pot canviar des del fil on la tasca escriu els resultats**: des d'una altra sessió, `update_trigger` només permet pausar-la o reactivar-la.
+- Els portals bloquegen el núvol, així que es busca amb **Remote Control a l'ordinador d'en Xavi** (`OrdenadorTorreXavi`, encès les 24 h, carpeta `~\Documents\claude_remote`, navegador integrat), amb `start_remote_control`. L'ordinador ha de tenir l'app de Claude oberta. Només es pot llegir: no s'ha de contactar ningú, ni iniciar sessió, ni omplir formularis. Quan s'acaba, cal fer `stop_remote_control`.
+- **No moguis la tasca a la sessió de treball**: una sessió amb una tasca programada pendent no pot connectar cap ordinador (`routine_pinned`), i pausar-la no n'hi ha prou. Es va provar el 20/12 i es va desfer.
+- Ha de buscar per a **tots els usuaris**: les cerques es llegeixen sense clau a `https://firestore.googleapis.com/v1/projects/flat-hunter-c0c3e/databases/(default)/documents/cerques` (camp `json` de cada document; el document amb `admin: true` és el d'en Xavi). El 20/12 el prompt encara era el d'un sol usuari (criteris de `window.BUSQUEDA.criterios`); en Xavi hi ha d'enganxar el prompt multiusuari.
+- Idealista i yaencontre donen un 403 des del núvol. Fotocasa i habitaclia sí que responen des del núvol amb `curl` i un User-Agent de navegador, i tenen el mateix inventari.
+- Idealista funciona al navegador integrat. Habitaclia té un mur de galetes. A yaencontre, la llista completa de fotos, plànols i vídeos és a les dades de l'anunci un cop carregat. A fotocasa, és al camp `multimedias` de l'HTML.
 - Si hi ha un pis nou o una baixada de preu per a en Xavi: s'envia una notificació al mòbil i un missatge «🔔 Pis nou» amb l'enllaç `https://mrxcolome.github.io/buscador-pisos/#ID`. Els altres usuaris veuen l'etiqueta «NOU» a l'app.
+- La sessió de treball també pot fer servir l'ordinador per a feines puntuals: `list_computer_folders` i `request_computer_folder` amb la carpeta `claude_remote` (a l'app de l'ordinador ha d'estar activat «Let cloud sessions use this computer»).
 
 ## Login i sincronització (Firebase)
 - El projecte Firebase `flat-hunter-c0c3e` és d'en Xavi. La configuració és a `firebase-config.js` i no és secreta.
