@@ -71,6 +71,7 @@ aside{border-left:1px solid var(--line);overflow-y:auto}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;background:var(--card)}
 .gal>*{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;object-fit:cover;width:100%}
 .noph{display:grid;place-items:center;text-align:center;color:var(--mut);padding:20px;font-size:15px}
+@media(pointer:fine){.gal{cursor:grab}}.gal.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}.gal img{user-select:none;-webkit-user-drag:none}
 .galnav{display:flex;gap:8px;justify-content:space-between;padding:8px 20px;align-items:center;font-size:14px;color:var(--mut)}
 .ficha section{padding:0 20px}
 .price{font-family:Montserrat,system-ui,sans-serif;font-size:42px;font-weight:600;line-height:1.05;margin-top:10px}
@@ -395,6 +396,15 @@ function ficha(p,f){
   const g=$('gal'),go=d=>g.scrollTo({left:g.scrollLeft+d*g.clientWidth,behavior:'smooth'});
   $('gPrev').onclick=()=>go(-1);$('gNext').onclick=()=>go(1);
   g.onscroll=()=>{const n=g.querySelectorAll('img').length;if(n)$('gCount').textContent=(Math.round(g.scrollLeft/g.clientWidth)+1)+' / '+n};
+  {let wl=0;g.addEventListener('wheel',e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d||g.scrollWidth<=g.clientWidth)return;
+    const atStart=g.scrollLeft<=2,atEnd=g.scrollLeft>=g.scrollWidth-g.clientWidth-2;if((d<0&&atStart)||(d>0&&atEnd))return;
+    e.preventDefault();const t=Date.now();if(t-wl<350)return;wl=t;go(d>0?1:-1)},{passive:false});
+   let drag=null;g.addEventListener('dragstart',e=>e.preventDefault());
+   g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,l:g.scrollLeft,moved:false};g.classList.add('drag');g.setPointerCapture(e.pointerId)});
+   g.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>3)drag.moved=true;g.scrollLeft=drag.l-dx});
+   const end=e=>{if(!drag)return;const dx=e.clientX-drag.x,w=g.clientWidth,base=Math.round(drag.l/w);drag=null;g.classList.remove('drag');
+     const to=Math.abs(dx)>w*0.15?base+(dx<0?1:-1):base;g.scrollTo({left:Math.max(0,to)*w,behavior:'smooth'})};
+   g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);}
   g.tabIndex=0;g.onkeydown=e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)};
   if(p.mio) $('sDel').onclick=()=>{mine=mine.filter(x=>x.id!==p.id);delete fotos[p.id];store.set('mios',mine);store.set('fotos',fotos);close()};
 }
