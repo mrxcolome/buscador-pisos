@@ -333,7 +333,7 @@ function render(){
       .on('click',()=>open(p.id)).addTo(layer);
   });
   const n=rows.filter(r=>r.s.all).length;
-  $('sub').textContent=`Selecció a ${window.BUSQUEDA.actualizado.split('-').reverse().join('/')} · ${vis.filter(p=>!p.fora).length} pisos dins del marge del 10%${vis.some(p=>p.fora)?` · ${vis.filter(p=>p.fora).length} fora de criteri`:''} · ${n} compleixen tots els criteris`;
+  $('sub').textContent=`Selecció a ${window.BUSQUEDA.actualizado.split('-').reverse().join('/')} · ${vis.filter(p=>!p.fora).length} pisos${vis.some(p=>p.fora)?` · ${vis.filter(p=>p.fora).length} fora de criteri`:''} · ${n} compleixen tots els criteris`;
   if(sel&&all().some(p=>p.id===sel)) ficha(all().find(p=>p.id===sel),f); else lista(rows);
 }
 function lista(rows){
