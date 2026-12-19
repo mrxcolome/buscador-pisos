@@ -4,7 +4,7 @@
 // nou: data en què el pis va aparèixer per primer cop (la web el marca «NOU» 3 dies).
 // approx: true = l'anunci no dona el carrer; el cercle marca la zona probable.
 window.BUSQUEDA = {
-  actualizado: "2026-12-18",
+  actualizado: "2026-12-19",
   // criterios: els fa servir la recerca diària. Es canvien des de «Criteris de recerca» a la web.
   criterios: { precioMax: 575000, m2Min: 120, hab: 4, banos: 2, plantaMin: 3, estado: "reformar", ascensor: true, exterior: true, terraza: false, parking: false,
     portales: ["idealista", "fotocasa", "habitaclia", "yaencontre"], zona: [[41.40606,2.13356],[41.40647,2.13806],[41.40665,2.14553],[41.40598,2.14846],[41.40562,2.14994],[41.40189,2.15254],[41.39663,2.15904],[41.38959,2.13357],[41.39144,2.1315],[41.39696,2.1281],[41.40315,2.12796]], notas: "" }
