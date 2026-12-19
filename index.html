@@ -54,7 +54,7 @@ aside{border-left:1px solid var(--line);overflow-y:auto}
 .nou{font-style:normal;background:#ee7a12;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700;letter-spacing:.04em;margin-right:6px;vertical-align:2px}
 .pill.match{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .pill.fav{border-color:var(--ink);box-shadow:0 0 0 3px #8888}
-.pill.off{opacity:.45}.pill.hl{background:var(--acc);color:var(--onacc);border-color:var(--acc);transform:translate(-50%,-50%) scale(1.15);box-shadow:0 4px 12px #0004}.pill.hl .nou{background:#fff;color:#d96a08}.row.hl{background:var(--card)}@media(max-width:860px){.row .addr{display:none}}
+.pill.off{opacity:.45}.barbtn{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:600 13px Montserrat,sans-serif;box-shadow:0 2px 6px #0002}.barbtn .sw{width:28px;height:16px;border-radius:9px;background:var(--line);position:relative;transition:background .2s}.barbtn .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0004;transition:left .2s}.barbtn.on .sw{background:var(--acc)}.barbtn.on .sw::after{left:14px}.blbl{display:inline-block;transform:translate(-50%,-50%);text-align:center;font:700 12px Montserrat,sans-serif;color:#7a3a00;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}.blbl small{display:block;font-weight:500;font-size:10px;color:#5a3a1a}.pill.hl{background:var(--acc);color:var(--onacc);border-color:var(--acc);transform:translate(-50%,-50%) scale(1.15);box-shadow:0 4px 12px #0004}.pill.hl .nou{background:#fff;color:#d96a08}.row.hl{background:var(--card)}@media(max-width:860px){.row .addr{display:none}}
 .pill.sel{background:var(--ink);color:var(--bg)}
 .lbl{background:none;border:0;box-shadow:none;color:var(--mut);font:600 12px Montserrat,sans-serif;white-space:nowrap}
 .lbl.place{color:var(--ink);font-size:13px}
@@ -215,6 +215,7 @@ textarea#exp{width:100%;height:160px;font:calc(13px*var(--fz,1)) Montserrat,sans
 
 <script src="leaflet.js"></script>
 <script src="calles.js"></script>
+<script src="barris.js"></script>
 <script>document.write('<script src="data.js?v='+Date.now()+'"><\/script>')</script>
 <script src="hipoteca.js"></script>
 <script>
@@ -283,6 +284,18 @@ places.forEach(p=>{
   if(!p.park)L.circleMarker(p.c,{radius:6,color:ZINK(),weight:2,fillColor:ZBG(),fillOpacity:1,interactive:false}).addTo(map);
   L.tooltip({permanent:true,direction:'bottom',offset:[0,8],className:'lbl place',pane:'lbl'}).setLatLng(p.c).setContent(p.n).addTo(map);
 });
+// ---------- Preu del m² per barri (opcional) ----------
+{const B=window.BARRIS||[];if(B.length){
+  map.createPane('barris').style.zIndex=350;map.createPane('barlbl').style.zIndex=460;map.getPane('barlbl').style.pointerEvents='none';
+  const lo=Math.min(...B.map(b=>b.p)),hi=Math.max(...B.map(b=>b.p));
+  const col=v=>{const t=(v-lo)/(hi-lo);const a=[255,236,210],z=[217,95,2];return`rgb(${a.map((x,i)=>Math.round(x+(z[i]-x)*t)).join(',')})`};
+  const g=L.layerGroup();
+  B.forEach(b=>{L.polygon(b.g,{pane:'barris',color:'#c2620a',weight:1,opacity:.5,fillColor:col(b.p),fillOpacity:.38,interactive:false}).addTo(g);
+    L.marker(b.c,{pane:'barlbl',interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:null,html:`<span class="blbl"><small>${esc(b.n.replace(/^(el|la|les|l') ?/i,''))}</small>${b.p.toLocaleString('ca-ES',{useGrouping:'always'})} €/m²</span>`})}).addTo(g)});
+  const btn=L.control({position:'topright'});btn.onAdd=()=>{const d=L.DomUtil.create('button','barbtn');d.type='button';d.innerHTML='<span class="sw"></span>€/m² per barri';L.DomEvent.disableClickPropagation(d);
+    const set=on=>{d.classList.toggle('on',on);on?g.addTo(map):g.remove();localStorage.setItem('pisos.barris',on?'1':'0')};
+    d.onclick=()=>set(!d.classList.contains('on'));setTimeout(()=>set(localStorage.getItem('pisos.barris')==='1'),0);return d};btn.addTo(map);
+}}
 
 // ---------- Zona ----------
 function defaultZone(){
