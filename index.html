@@ -99,7 +99,7 @@ aside{border-left:1px solid var(--line);overflow-y:auto}
 .checks li{color:var(--c)}
 .checks li i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:var(--bg);font-size:calc(13px*var(--fz,1));font-weight:800}
 .checks .y{--c:var(--ok)}.checks .n{--c:var(--ko)}.checks .q{--c:var(--mut)}
-.vids{display:grid;gap:10px}.vids iframe,.vids video{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}.vlink{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:8px;color:var(--acc2);font-weight:600;text-decoration:none}.gcount{font-weight:600}
+.vids{display:grid;gap:10px}.vids iframe,.vids video{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}.vlink{justify-self:start;display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--acc);border-radius:999px;color:var(--acc2);font-weight:600;text-decoration:none;cursor:pointer}.vlink:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}.gcount{font-weight:600}
 .plt{font-size:calc(18px*var(--fz,1));margin:16px 0 8px;font-weight:700}.plans{display:grid;gap:8px}.plans img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}.plans a{color:var(--acc2);font-weight:600}.noplan{color:var(--mut);font-size:calc(14px*var(--fz,1));margin:0 0 8px}
 .nota{background:var(--card);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;margin:12px 0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
@@ -423,7 +423,7 @@ function vids(p){
     const e=EMBED&&vEmbed(v);
     if(e)return`<iframe src="${esc(e)}" title="${nom(v)} ${i+1}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
     if(EMBED&&(v.tipus==='mp4'||/\.mp4(\?|$)/i.test(v.url)))return`<video src="${esc(v.url)}" controls preload="metadata"></video>`;
-    return`<a class="vlink" href="${esc(v.url)}" target="_blank" rel="noopener">${v.tipus==='tour'?'🏠':'▶'} ${nom(v)}${vs.length>1?' '+(i+1):''} ↗</a>`;
+    return`<a class="vlink" href="${esc(v.url)}" target="_blank" rel="noopener">${v.tipus==='tour'?'🏠':'▶'} ${nom(v)}${(()=>{const g=vs.filter(x=>nom(x)===nom(v));return g.length>1?' '+(g.indexOf(v)+1):''})()} ↗</a>`;
   }).join('')}</div>`;
 }
 function ficha(p,f){
