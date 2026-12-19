@@ -1,4 +1,4 @@
-# Buscador de pisos
+# Flat-Hunter (buscador de pisos)
 
 Web amb la selecció de pisos en venda entre la Pl. Gala Placídia i la Pl. Francesc Macià (Barcelona): plànol amb etiquetes de preu clicables, fitxa de cada pis amb fotos, característiques, preu per m² i explicació, filtres, zona dibuixable i favorits.
 
@@ -9,3 +9,5 @@ Web amb la selecció de pisos en venda entre la Pl. Gala Placídia i la Pl. Fran
 - `fonts/`: tipografia Montserrat (SIL Open Font License).
 
 Es publica amb GitHub Pages des de la branca `main`.
+
+Guia completa per a desenvolupar-la (fitxers, dades, recerca diària, login, disseny): [CLAUDE.md](CLAUDE.md).
