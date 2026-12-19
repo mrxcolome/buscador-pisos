@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Buscador de pisos</title>
 <meta name="claude:search" content="Cercador de pisos en venda a Barcelona amb un plànol on cada pis apareix com una etiqueta de preu clicable que obre la seva fitxa amb fotos, característiques, preu per metre i explicació. Permet dibuixar una zona al plànol, filtrar per preu, metres, habitacions i requisits, marcar preferits i afegir pisos propis.">
 <link rel="stylesheet" href="leaflet.css">
@@ -26,7 +26,7 @@ header p{margin:4px 0 0;color:var(--mut);font-size:15px}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
 .crit{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;background:none;border:0;color:var(--mut);border-radius:12px;transition:color .15s}.crit:hover{color:var(--ink);background:none}.crit svg{width:28px;height:28px;transition:transform .4s}#bCrit:hover svg{transform:rotate(60deg)}.tools{display:flex;gap:4px}
 header .tools{margin-left:auto}
-@media(max-width:860px){header{flex-wrap:nowrap;align-items:flex-start}}
+@media(max-width:860px){header{flex-wrap:nowrap;align-items:flex-start}header .tools{position:fixed;left:0;right:0;bottom:0;z-index:1000;margin:0;justify-content:space-around;gap:0;background:var(--bg);border-top:1px solid var(--line);padding:4px 0 calc(4px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px #0001}body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}}
 .filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line);font-size:15px}
 .filters label{display:flex;gap:6px;align-items:center;color:var(--mut)}
 .filters input[type=number]{width:110px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
