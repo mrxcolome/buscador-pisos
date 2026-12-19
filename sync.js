@@ -76,7 +76,7 @@ async function init() {
       if (c) FH.applyCrit(c, s.data().actualitzat || null);
       if (admin && !s.data().admin) await pushCrit();
     } else if (admin) await pushCrit();
-    else if (inici) setTimeout(FH.benvinguda, 60); // quan ja s'ha tret la pantalla d'entrada
+    else { FH.senseCrit(); if (inici) setTimeout(FH.benvinguda, 60); } // usuari nou: tot buit; la benvinguda, quan ja s'ha tret la pantalla d'entrada
   }
   addEventListener('fh:crit', () => { localStorage.setItem(DIRTY, '1'); if (!user) return; critOk ? pushCrit() : FH.toast('Criteris desats només en aquest dispositiu'); });
 

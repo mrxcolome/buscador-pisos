@@ -40,13 +40,26 @@ let fails=0;const eq=(n,a,b)=>{const o=JSON.stringify(a)===JSON.stringify(b);if(
   await s.pg.reload();await s.pg.waitForTimeout(900);eq('es mantenen en recarregar',await s.rows(),16);
   const dbX=await s.db();await s.end();
 
-  // 3. Berta (convidada), primer cop: benvinguda, sense «fora de criteri», criteris propis
+  // 3. Berta (convidada), primer cop: benvinguda amb tot buit, sense «fora de criteri», criteris propis
   s=await ses('3 Berta convidada',{ls:{__user:B,__db:dbX}});
   eq('benvinguda oberta',[await s.pg.locator('#dCrit').isVisible(),(await s.pg.locator('#cIntro').textContent()).slice(0,22)],[true,'Et donem la benvinguda']);eq('pantalla d\'entrada fora',await s.splash(),false);
+  eq('formulari buit',await s.pg.evaluate(()=>[...['cPre','cM2','cHab','cBan','cPla','cEst','cNot'].map(i=>document.getElementById(i).value),...['cAsc','cExt','cTer','cPar'].map(i=>document.getElementById(i).checked),document.getElementById('cZonaTxt').textContent,document.getElementById('cZDraw').textContent,document.querySelectorAll('#cMap path[stroke-dasharray]').length,document.getElementById('cZDef')]),['','','','','','cualquiera','',false,false,false,false,'Encara no has dibuixat cap zona.','Dibuixar la zona',0,null]);
+  eq('darrere, cap pis ni cap zona',[await s.rows(),await s.pg.locator('#map .pill').count(),await s.pg.locator('#map path[stroke-dasharray]').count()],[0,0,0]);
   await s.shot('benvinguda-escriptori');
-  await s.pg.fill('#cPre','800000');await s.pg.fill('#cM2','100');await s.pg.click('#critForm button[type=submit]');await s.pg.waitForTimeout(400);
-  d=await s.db();eq('cerca de la Berta sense admin',[JSON.parse(d['cerques/ub'].json).precioMax,'admin' in d['cerques/ub']],[800000,false]);
-  eq('no veu els fora de criteri',await s.foras(),0);const nb=await s.rows();console.log('    files de la Berta:',nb);
+  await s.pg.fill('#cPre','800000');await s.pg.click('#critForm button[type=submit]');await s.pg.waitForTimeout(300);
+  eq('sense zona no es desa',[await s.pg.locator('#toast').textContent(),await s.pg.locator('#dCrit').isVisible(),'cerques/ub' in await s.db()],['Dibuixa la zona on vols buscar',true,false]);
+  // tancar sense desar: continua buit, amb el botó per definir els criteris; en recarregar torna la benvinguda
+  await s.pg.click('#cX');await s.pg.waitForTimeout(300);
+  eq('tancat sense desar: llista buida amb botó',[await s.rows(),await s.pg.locator('#bDef').isVisible(),await s.pg.locator('#map .pill').count()],[0,true,0]);await s.shot('sense-criteris-escriptori');
+  await s.pg.reload();await s.pg.waitForTimeout(900);eq('en recarregar torna la benvinguda buida',[await s.pg.locator('#dCrit').isVisible(),await s.pg.inputValue('#cPre'),await s.rows()],[true,'',0]);
+  // ara sí: preu, zona dibuixada i desar
+  await s.pg.fill('#cPre','800000');await s.pg.fill('#cM2','100');
+  await s.pg.click('#cZDraw');await s.pg.waitForTimeout(400);
+  {const bx=await s.pg.locator('#cMap').boundingBox();for(const[fx,fy]of[[.1,.1],[.9,.1],[.9,.9],[.1,.9]]){await s.pg.mouse.click(bx.x+bx.width*fx,bx.y+bx.height*fy);await s.pg.waitForTimeout(120)}}
+  await s.pg.click('#cZFin');await s.pg.waitForTimeout(300);eq('zona dibuixada',await s.pg.locator('#cZonaTxt').textContent(),'Zona dibuixada (4 punts).');
+  await s.pg.click('#critForm button[type=submit]');await s.pg.waitForTimeout(400);
+  d=await s.db();{const c=JSON.parse(d['cerques/ub'].json);eq('cerca de la Berta sense admin',[c.precioMax,c.m2Min,c.hab,c.banos,c.plantaMin,c.zona.length,'admin' in d['cerques/ub']],[800000,100,0,0,0,4,false])}
+  eq('no veu els fora de criteri',await s.foras()===0&&await s.rows()>0,true);const nb=await s.rows();console.log('    files de la Berta:',nb);
   await s.pg.click('#bUser');await s.pg.waitForTimeout(200);eq('sense secció de convidats',await s.pg.locator('#uAdm').isVisible(),false);await s.pg.click('#uX');
   await s.pg.reload();await s.pg.waitForTimeout(900);eq('en recarregar: mateixes files i sense benvinguda',[await s.rows(),await s.pg.locator('#dCrit').isVisible()],[nb,false]);
   eq('la cerca d\'en Xavi no ha canviat',JSON.parse((await s.db())['cerques/ux'].json).precioMax,600000);
