@@ -1,10 +1,12 @@
-// Sincronització de preferits, valoracions i comentaris entre dispositius (Entrar amb Google + Firestore).
-// Cada usuari té un sol document users/{uid} = {estado:{}, notes:{}, actualitzat}.
+// Comptes d'usuari (Entrar amb Google + Firestore). Cada persona convidada té:
+//   users/{uid}   = {estado:{}, notes:{}, actualitzat}   preferits, valoracions i comentaris (privat)
+//   cerques/{uid} = {json, actualitzat[, admin]}         els seus criteris de recerca, que llegeix la recerca diària
+// config/acces = {emails:[...]} és la llista de convidats; només la veu i la canvia l'administrador (regles a firestore.rules).
 const FH = window.FH;
 const cfg = window.FIREBASE_CONFIG;
 const btn = document.getElementById('bUser');
-const skip = document.getElementById('splSkip');
-if (skip) skip.onclick = () => { sessionStorage.setItem('pisos.skipLogin', '1'); FH && FH.splash(false); };
+const $ = id => document.getElementById(id);
+const denegat = e => e && e.code === 'permission-denied';
 if (cfg && FH && btn) init().catch(e => { console.error(e); FH.splash(false); FH.toast('No s\'ha pogut connectar la sincronització'); });
 
 async function init() {
@@ -16,6 +18,9 @@ async function init() {
   btn.hidden = false;
   let user = null, timer = null, writing = Promise.resolve(), lastJSON = '';
   const ref = () => fb.doc(db, 'users', user.uid);
+  const cref = () => fb.doc(db, 'cerques', user.uid);
+  const aref = fb.doc(db, 'config', 'acces');
+  let admin = false, convidats = [], critOk = false; // critOk: les regles noves ja hi són i es poden sincronitzar els criteris
   const snapshot = () => { const s = FH.getState(); return { estado: s.estado, notes: s.notes }; };
 
   async function push() {
@@ -45,31 +50,107 @@ async function init() {
     }
   }
 
+  // ---- Criteris de recerca de l'usuari ----
+  const DIRTY = 'pisos.critDirty'; // hi ha un canvi local que encara no ha arribat al núvol
+  async function pushCrit() {
+    if (!user || !critOk) return;
+    const d = { json: JSON.stringify(FH.getCrit()), actualitzat: new Date().toISOString() };
+    if (admin) d.admin = true; // la recerca diària sap quina és la cerca de l'administrador (per a les alertes)
+    try { await fb.setDoc(cref(), d); localStorage.removeItem(DIRTY); localStorage.setItem('pisos.critQuan', JSON.stringify(d.actualitzat)); FH.syncState('ok'); }
+    catch (e) { console.error(e); FH.syncState('err'); FH.toast('No s\'han pogut desar els criteris al núvol'); }
+  }
+  // Llegeix els criteris del núvol. La primera vegada: l'administrador hi puja els que ja tenia; la resta de persones els han de definir.
+  async function pullCrit(inici) {
+    if (!user) return;
+    let s;
+    try { s = await fb.getDoc(cref()); critOk = true; }
+    catch (e) { if (denegat(e)) { critOk = false; return; } throw e; } // regles antigues: tot continua com abans
+    if (inici) {
+      try { const a = await fb.getDoc(aref); admin = true; convidats = (a.exists() && a.data().emails) || []; }
+      catch (e) { if (!denegat(e)) throw e; admin = false; }
+      FH.setAdmin(admin);
+    }
+    if (localStorage.getItem(DIRTY)) return pushCrit();
+    if (s.exists()) {
+      let c = null; try { c = JSON.parse(s.data().json); } catch {}
+      if (c) FH.applyCrit(c, s.data().actualitzat || null);
+      if (admin && !s.data().admin) await pushCrit();
+    } else if (admin) await pushCrit();
+    else if (inici) setTimeout(FH.benvinguda, 60); // quan ja s'ha tret la pantalla d'entrada
+  }
+  addEventListener('fh:crit', () => { localStorage.setItem(DIRTY, '1'); if (!user) return; critOk ? pushCrit() : FH.toast('Criteris desats només en aquest dispositiu'); });
+
+  // ---- Sessió ----
+  const msg = t => { const m = $('splMsg'); m.textContent = t || ''; m.hidden = !t; };
+  const go = $('splGo'), goHTML = go.innerHTML;
+  const carregant = on => { go.disabled = on; if (on) go.textContent = 'Carregant…'; else go.innerHTML = goHTML; };
   fb.getRedirectResult(auth).catch(e => console.error(e));
   fb.onAuthStateChanged(auth, async u => {
-    user = u;
+    user = u; admin = false; critOk = false; lastJSON = '';
     FH.setUser(u ? { nom: u.displayName || u.email, foto: u.photoURL } : null);
-    FH.splash(!u && !sessionStorage.getItem('pisos.skipLogin'));
-    if (!u) return;
-    const k = 'pisos.syncUid';
-    const first = localStorage.getItem(k) !== u.uid;
-    try { await pull(first); localStorage.setItem(k, u.uid); FH.syncState('ok'); }
-    catch (e) { console.error(e); FH.syncState('err'); FH.toast('No s\'han pogut llegir les dades del núvol'); }
+    if (!u) { carregant(false); FH.splash(!sessionStorage.getItem('pisos.skipLogin')); return; }
+    const k = 'pisos.syncUid', abans = localStorage.getItem(k), first = abans !== u.uid;
+    if (abans && first) FH.reset(); // un altre usuari en aquest dispositiu: no s'han de barrejar les dades
+    // El primer cop en aquest dispositiu, la pantalla d'entrada es manté fins que se sap si el compte té accés
+    if (first) { msg(''); carregant(true); FH.splash(true); } else FH.splash(false);
+    try {
+      await pull(first && !abans);
+      await pullCrit(true);
+      localStorage.setItem(k, u.uid); FH.syncState('ok'); FH.splash(false); carregant(false);
+    } catch (e) {
+      console.error(e);
+      if (denegat(e)) { // el compte no és a la llista de convidats
+        const qui = u.email || 'Aquest compte';
+        await fb.signOut(auth).catch(() => {});
+        msg(qui + ' no té accés al Flat-Hunter. Demana que et convidin amb aquesta adreça.');
+        return;
+      }
+      FH.splash(false); carregant(false); FH.syncState('err'); FH.toast('No s\'han pogut llegir les dades del núvol');
+    }
   });
 
   addEventListener('fh:changed', () => { clearTimeout(timer); timer = setTimeout(push, 600); });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pull(false).catch(() => {}); else { clearTimeout(timer); push(); } });
-
-  btn.addEventListener('click', async () => {
-    if (user) {
-      if (confirm('Tens la sessió iniciada com a ' + (user.displayName || user.email) + '.\nVols tancar la sessió en aquest dispositiu?')) {
-        await push(); await fb.signOut(auth); localStorage.removeItem('pisos.syncUid'); FH.toast('Sessió tancada');
-      }
-      return;
-    }
-    login();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') { if (localStorage.getItem('pisos.syncUid') === (user && user.uid)) pull(false).then(() => pullCrit(false)).catch(() => {}); }
+    else { clearTimeout(timer); push(); }
   });
-  const go = document.getElementById('splGo'); go.addEventListener('click', login); go.disabled = false;
+
+  // ---- El meu compte: tancar la sessió i, per a l'administrador, la llista de persones convidades ----
+  const dUser = $('dUser');
+  const pinta = () => {
+    $('uLlista').innerHTML = '';
+    if (!convidats.length) { const li = document.createElement('li'); li.className = 'buit'; li.textContent = 'Encara no has convidat ningú.'; $('uLlista').appendChild(li); }
+    convidats.forEach(m => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      li.append(m); b.type = 'button'; b.textContent = 'Treure'; b.setAttribute('aria-label', 'Treure ' + m);
+      b.onclick = () => desaConvidats(convidats.filter(x => x !== m), m + ' ja no té accés');
+      li.appendChild(b); $('uLlista').appendChild(li);
+    });
+  };
+  async function desaConvidats(llista, text) {
+    try { await fb.setDoc(aref, { emails: llista, actualitzat: new Date().toISOString() }); convidats = llista; pinta(); FH.toast(text); return true; }
+    catch (e) { console.error(e); FH.toast('No s\'ha pogut desar la llista de convidats'); return false; }
+  }
+  $('uForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const m = $('uMail').value.trim().toLowerCase();
+    if (!m) return;
+    if (m === (user.email || '').toLowerCase() || convidats.includes(m)) { FH.toast('Aquesta adreça ja té accés'); return; }
+    if (await desaConvidats([...convidats, m], 'Convidat: ja pot entrar amb ' + m)) $('uMail').value = '';
+  });
+  $('uX').onclick = () => dUser.close();
+  $('uOut').onclick = async () => {
+    dUser.close(); clearTimeout(timer);
+    await push(); if (localStorage.getItem(DIRTY)) await pushCrit();
+    FH.reset(); await fb.signOut(auth); FH.toast('Sessió tancada');
+  };
+  btn.addEventListener('click', () => {
+    if (!user) return login();
+    $('uQui').textContent = 'Sessió iniciada com a ' + [user.displayName, user.email].filter(Boolean).join(' · ');
+    $('uAdm').hidden = !admin; if (admin) pinta();
+    dUser.showModal();
+  });
+  go.addEventListener('click', login); go.disabled = false;
 
   // Entrar amb Google anant a la pàgina de Google i tornant (sense finestres emergents, que alguns
   // navegadors no deixen tornar). Google retorna el token a l'adreça (#access_token=...).
@@ -78,10 +159,9 @@ async function init() {
   if (ret) {
     const st = sessionStorage.getItem('pisos.oauthState'); sessionStorage.removeItem('pisos.oauthState');
     if (ret.t && ret.s && ret.s === st) {
-      FH.splash(false);
+      carregant(true); FH.splash(true);
       fb.signInWithCredential(auth, fb.GoogleAuthProvider.credential(null, ret.t))
-        .then(() => FH.toast('Sessió iniciada: ara es sincronitza entre dispositius'))
-        .catch(e => { console.error(e); FH.toast('No s\'ha pogut iniciar la sessió'); FH.splash(true); });
+        .catch(e => { console.error(e); FH.toast('No s\'ha pogut iniciar la sessió'); carregant(false); FH.splash(true); });
     } else if (ret.e && ret.e !== 'access_denied') FH.toast('Google ha retornat un error: ' + ret.e);
   }
   async function login() {

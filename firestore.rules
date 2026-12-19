@@ -1,0 +1,36 @@
+// Regles de Firestore del projecte flat-hunter-c0c3e.
+// S'enganxen a la consola de Firebase (Firestore Database → Regles → Publica).
+// ADMIN_EMAIL és l'adreça del compte de Google de l'administrador: no es desa en aquest repositori.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null && request.auth.token.email == 'ADMIN_EMAIL';
+    }
+    // Només entren l'administrador i les adreces de la llista config/acces.emails
+    function convidat() {
+      return request.auth != null && request.auth.token.email_verified == true &&
+        (admin() || request.auth.token.email in get(/databases/$(database)/documents/config/acces).data.emails);
+    }
+
+    // Preferits, valoracions i comentaris: privats de cada persona
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid && convidat();
+    }
+
+    // Criteris de recerca de cada persona, sense nom ni adreça.
+    // La lectura és oberta perquè la recerca diària els pugui llegir sense cap clau.
+    match /cerques/{uid} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == uid && convidat()
+        && request.resource.data.keys().hasOnly(['json', 'actualitzat', 'admin'])
+        && request.resource.data.json is string && request.resource.data.json.size() < 20000
+        && (!('admin' in request.resource.data) || admin());
+    }
+
+    // Llista de persones convidades: només l'administrador
+    match /config/acces {
+      allow read, write: if admin();
+    }
+  }
+}

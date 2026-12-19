@@ -123,7 +123,8 @@ textarea#exp{width:100%;height:160px;font:calc(13px*var(--fz,1)) Montserrat,sans
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .twof{position:absolute;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:#0007;color:#fff;font-weight:600;font-size:calc(17px*var(--fz,1));opacity:0;pointer-events:none;transition:opacity .2s}.twof.on{opacity:1}
 .fora{font-style:normal;border:1.5px solid var(--mut);color:var(--mut);border-radius:999px;padding:0 7px;font-size:calc(11px*var(--fz,1));font-weight:700;letter-spacing:.04em;margin-left:8px;vertical-align:2px;white-space:nowrap}.pill.pfora{border-style:dashed}.foranota{border:1.5px dashed var(--mut);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:calc(14px*var(--fz,1));color:var(--ink)}
-#splash{position:fixed;inset:0;z-index:5000;background:var(--page,#fff);display:grid;place-items:center;padding:24px}#splash[hidden]{display:none}.spl{display:grid;justify-items:center;gap:14px;max-width:360px;text-align:center}.spl img{width:120px;height:120px}.spl h2{margin:4px 0 0;font-size:calc(30px*var(--fz,1));font-weight:800}.spl p{margin:0 0 10px;color:var(--mut);line-height:1.45}#splGo{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:2px solid var(--acc);color:var(--ink);background:var(--bg);font-weight:700}#splGo:hover{background:color-mix(in srgb,var(--acc) 12%,var(--bg))}#splSkip{border:0;background:none;color:var(--mut);text-decoration:underline;font-size:calc(14px*var(--fz,1))}
+#splash{position:fixed;inset:0;z-index:5000;background:var(--page,#fff);display:grid;place-items:center;padding:24px}#splash[hidden]{display:none}.spl{display:grid;justify-items:center;gap:14px;max-width:360px;text-align:center}.spl img{width:120px;height:120px}.spl h2{margin:4px 0 0;font-size:calc(30px*var(--fz,1));font-weight:800}.spl p{margin:0 0 10px;color:var(--mut);line-height:1.45}#splGo{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:2px solid var(--acc);color:var(--ink);background:var(--bg);font-weight:700}#splGo:hover{background:color-mix(in srgb,var(--acc) 12%,var(--bg))}.spl #splMsg{color:var(--ink);font-weight:600}.spl #splMsg[hidden]{display:none}
+#dUser h3{font-size:calc(18px*var(--fz,1));margin:18px 0 4px}#dUser .umut{color:var(--mut);margin:0 0 10px;font-size:calc(14px*var(--fz,1));line-height:1.45}#uQui{margin:0;font-size:calc(15px*var(--fz,1));overflow-wrap:anywhere}#uLlista{list-style:none;margin:0 0 10px;padding:0}#uLlista li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#uLlista li.buit{color:var(--mut);border:0}#uLlista button{flex:none;border:0;background:none;color:var(--mut);text-decoration:underline;min-height:44px;padding:0;font-size:calc(14px*var(--fz,1))}#uLlista button:hover{color:var(--ink)}#uForm{display:flex;gap:8px}#uForm input{flex:1;min-width:0}#dUser .bar{display:flex;gap:8px;justify-content:end;margin-top:18px}
 </style>
 </head>
 <body>
@@ -133,8 +134,8 @@ textarea#exp{width:100%;height:160px;font:calc(13px*var(--fz,1)) Montserrat,sans
   <img class="lg-l" src="icons/logo-clar.png" alt="" width="120" height="120"><img class="lg-d" src="icons/logo.png" alt="" width="120" height="120">
   <h2>Flat-Hunter</h2>
   <p>L'aplicació que et troba el pis que estàs buscant.</p>
+  <p id="splMsg" role="status" hidden></p>
   <button type="button" id="splGo" disabled><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg> Entrar amb Google</button>
-  <button type="button" id="splSkip">Continuar sense iniciar sessió</button>
 </div></div>
 <script>if(window.FIREBASE_CONFIG&&!localStorage.getItem('pisos.syncUid')&&!sessionStorage.getItem('pisos.skipLogin')&&!sessionStorage.getItem('pisos.oauth'))document.getElementById('splash').hidden=false</script>
 <header>
@@ -192,7 +193,7 @@ textarea#exp{width:100%;height:160px;font:calc(13px*var(--fz,1)) Montserrat,sans
 <dialog id="dCrit">
   <button type="button" class="dx" id="cX" aria-label="Tancar" title="Tancar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2 style="font-size:calc(28px*var(--fz,1));margin-bottom:6px">Criteris de recerca</h2>
-  <p style="color:var(--mut);margin-top:0;font-size:calc(15px*var(--fz,1))">El que busquen les recerques diàries de les 8:35. Si ho canvies, prem «Desar»: s'obrirà GitHub amb el canvi preparat i només hauràs de prémer <b>Submit new issue</b>. A partir de la recerca següent es faran servir aquests valors.</p>
+  <p id="cIntro" style="color:var(--mut);margin-top:0;font-size:calc(15px*var(--fz,1))"></p>
   <form id="critForm" method="dialog">
     <label>Preu màxim (€) <input id="cPre" type="number" step="5000" min="0" required></label>
     <label>Superfície mínima (m²) <input id="cM2" type="number" step="5" min="0" required></label>
@@ -216,8 +217,21 @@ textarea#exp{width:100%;height:160px;font:calc(13px*var(--fz,1)) Montserrat,sans
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="cZDraw">Dibuixar zona nova</button><button type="button" class="pri" id="cZFin" hidden>Acabar zona</button><button type="button" id="cZCan" hidden>Cancel·lar</button><button type="button" id="cZDef">Zona per defecte</button></div></fieldset>
     <label class="full">Altres indicacions <textarea id="cNot" rows="3" placeholder="Per exemple: accepto una 2a planta si és molt lluminós"></textarea></label>
     <p class="full" id="cInfo" style="margin:0;color:var(--mut);font-size:calc(13px*var(--fz,1))"></p>
-    <div class="bar"><button type="button" id="cCopy">Copiar per al xat</button><button class="pri" type="submit">Desar</button></div>
+    <div class="bar"><button class="pri" type="submit">Desar</button></div>
   </form>
+</dialog>
+
+<dialog id="dUser">
+  <button type="button" class="dx" id="uX" aria-label="Tancar" title="Tancar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 style="font-size:calc(28px*var(--fz,1));margin-bottom:6px">El meu compte</h2>
+  <p id="uQui"></p>
+  <section id="uAdm" hidden>
+    <h3>Persones convidades</h3>
+    <p class="umut">Només poden entrar els comptes de Google d'aquesta llista. Cada persona té els seus criteris de recerca, preferits i valoracions.</p>
+    <ul id="uLlista"></ul>
+    <form id="uForm"><input type="email" id="uMail" aria-label="Adreça del compte de Google" placeholder="nom@gmail.com" autocomplete="off" required><button class="pri" type="submit">Convidar</button></form>
+  </section>
+  <div class="bar"><button type="button" id="uOut">Tancar la sessió</button></div>
 </dialog>
 
 <dialog id="dExp">
@@ -336,6 +350,17 @@ function inZone(lat,lon){
   let c=false;for(let i=0,j=zone.length-1;i<zone.length;j=i++){const[yi,xi]=zone[i],[yj,xj]=zone[j];if(((yi>lat)!==(yj>lat))&&(lon<(xj-xi)*(lat-yi)/(yj-yi)+xi))c=!c}return c;
 }
 
+// metres fins a la zona (0 si és a dins): la zona també té marge, com a molt 200 m
+function foraZona(lat,lon){
+  if(inZone(lat,lon))return 0;let m=1e9;
+  for(let i=0;i<zone.length;i++){const a=zone[i],b=zone[(i+1)%zone.length],px=(lon-a[1])*MD*COS,py=(lat-a[0])*MD,bx=(b[1]-a[1])*MD*COS,by=(b[0]-a[0])*MD,t=Math.max(0,Math.min(1,(px*bx+py*by)/(bx*bx+by*by||1)));m=Math.min(m,Math.hypot(px-t*bx,py-t*by))}
+  return m;
+}
+const MARGE_ZONA=200;
+// Els pisos «FORA DE CRITERI» són excepcions demanades per l'administrador: només els veu ell
+let veuFora=!localStorage.getItem('pisos.syncUid')||localStorage.getItem('pisos.admin')!=='0';
+const fora=p=>veuFora&&p.fora?p.fora:'';
+
 // ---------- Datos y estado ----------
 let mine=store.get('mios',[]);
 let estado=store.get('estado',{}); // id -> 'fav' | 'desc'
@@ -369,20 +394,22 @@ const layer=L.layerGroup().addTo(map);
 function render(){
   const f=F(), showAll=$('fTodos').checked, showDesc=$('fDesc').checked;
   layer.clearLayers();
-  // marge màxim del 10% respecte als criteris: el que s'allunya més no es mostra mai
-  const marge=p=>!!p.fora||p.precio<=f.precio*1.1&&p.m2>=f.m2*0.9&&p.hab>=f.hab*0.9&&p.banos>=f.ban*0.9;
+  // La llista de pisos és comuna a tots els usuaris: cadascú veu només els que s'acosten als seus criteris.
+  // Marge màxim del 10% (i 200 m al voltant de la zona): el que s'allunya més no es mostra mai.
+  const cv=critVig(),no=(k,p)=>cv[k]&&p[k]===false;
+  const marge=p=>!!fora(p)||!!p.mio||p.precio<=f.precio*1.1&&p.m2>=f.m2*0.9&&p.hab>=f.hab*0.9&&p.banos>=f.ban*0.9&&foraZona(p.lat,p.lon)<=MARGE_ZONA&&!no('ascensor',p)&&!no('exterior',p)&&!no('terraza',p);
   const vis=all().filter(marge);
   const rows=vis.map(p=>({p,s:score(p,f)})).filter(({p,s})=>(showAll||s.all)&&(showDesc||estado[p.id]!=='desc'))
-    .sort((a,b)=>(!!a.p.fora-!!b.p.fora)||String(dataOrd(b.p)).localeCompare(String(dataOrd(a.p)))||(a.p.precio-b.p.precio));
+    .sort((a,b)=>(!!fora(a.p)-!!fora(b.p))||String(dataOrd(b.p)).localeCompare(String(dataOrd(a.p)))||(a.p.precio-b.p.precio));
   MK={};rows.forEach(({p,s})=>{
     if(p.approx) L.circle([p.lat,p.lon],{radius:110,color:ZINK(),weight:1,dashArray:'4 4',fillOpacity:.04,interactive:false}).addTo(layer);
-    const cls=['pill',p.fora?'pfora':'',s.all?'match':'',estado[p.id]==='fav'?'fav':'',sel===p.id?'sel':''].join(' ');
+    const cls=['pill',fora(p)?'pfora':'',s.all?'match':'',estado[p.id]==='fav'?'fav':'',sel===p.id?'sel':''].join(' ');
     L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:`<span class="${cls}">${esNou(p)?'<i class="nou">NOU</i>':''}${esFav(p.id)?'<b class="pfav">♥</b>':''}${esc(kfmt(p.precio))}</span>`,iconSize:null}),keyboard:true,title:p.titulo,zIndexOffset:sel===p.id?1000:s.all?500:0})
       .on('click',()=>open(p.id)).on('mouseover',()=>hl(p.id,1)).on('mouseout',()=>hl(p.id,0)).addTo(layer);
     MK[p.id]=layer.getLayers().at(-1);
   });
   const n=rows.filter(r=>r.s.all).length;
-  $('sub').textContent=`Selecció a ${window.BUSQUEDA.actualizado.split('-').reverse().join('/')} · ${vis.filter(p=>!p.fora).length} pisos${vis.some(p=>p.fora)?` · ${vis.filter(p=>p.fora).length} fora de criteri`:''} · ${n} compleixen tots els criteris`;
+  $('sub').textContent=`Selecció a ${window.BUSQUEDA.actualizado.split('-').reverse().join('/')} · ${vis.filter(p=>!fora(p)).length} pisos${vis.some(fora)?` · ${vis.filter(fora).length} fora de criteri`:''} · ${n} compleixen tots els criteris`;
   if(sel&&all().some(p=>p.id===sel)) ficha(all().find(p=>p.id===sel),f); else lista(rows);
 }
 let MK={};
@@ -409,7 +436,7 @@ function lista(rows){
     const ph=pics(p)[0];
     return `<button class="row" data-id="${esc(p.id)}">${cor(p.id,'hrow')}
       <span class="thumb" style="${ph?`background-image:url('${esc(ph)}')`:''}">${ph?'':'Sense foto'}</span>
-      <span>${esNou(p)?'<i class="nou">NOU</i>':''}<b>${esc(eur(p.precio))}</b>${p.fora?'<i class="fora">FORA DE CRITERI</i>':''}
+      <span>${esNou(p)?'<i class="nou">NOU</i>':''}<b>${esc(eur(p.precio))}</b>${fora(p)?'<i class="fora">FORA DE CRITERI</i>':''}
       <small>${esc(p.m2)} m² · ${esc(p.hab)} hab. · ${esc(p.banos)} banys · ${p.planta!=null?esc(p.planta)+'a':'planta ?'}</small>
       <small class="addr">${esc(p.zona)}</small>
       <span class="score">Compleix <i>${s.ok} de ${s.tot}</i> requisits</span>${estrelles(p.id)}${(notes[p.id]||{}).txt?'<span class="rnote">📝 Amb comentaris</span>':''}${dataAnunci(p)?`<span class="pdate">${dataAnunci(p)}</span>`:''}</span></button>`}).join('')}
@@ -460,7 +487,7 @@ function ficha(p,f){
         <button type="button" id="sHipo">Simular hipoteca</button>
         ${p.mio?'<button id="sDel">Esborrar</button>':''}
       </div>
-      ${p.fora?`<div class="foranota"><b>Fora de criteri.</b> ${esc(p.fora)}</div>`:''}
+      ${fora(p)?`<div class="foranota"><b>Fora de criteri.</b> ${esc(fora(p))}</div>`:''}
       <p class="meta">${p.agencia?esc(p.agencia)+' · ':''}vist el ${esc((p.visto||'').split('-').reverse().join('/'))}${p.approx?' · l\'anunci no publica el carrer':''}</p>
     </section></div>`;
   $('back').onclick=close;
@@ -526,13 +553,14 @@ if(CRIT.reformar===false&&!('estado' in ((window.BUSQUEDA||{}).criterios||{})))C
 const critFromForm=()=>({precioMax:+$('cPre').value,m2Min:+$('cM2').value,hab:+$('cHab').value,banos:+$('cBan').value,plantaMin:$('cPla').value===''?0:+$('cPla').value,estado:$('cEst').value,
   ascensor:$('cAsc').checked,exterior:$('cExt').checked,terraza:$('cTer').checked,parking:$('cPar').checked,
   portales:[...document.querySelectorAll('input[name=cPor]:checked')].map(x=>x.value),zona:critZona,notas:$('cNot').value.trim()});
-const critTxt=c=>['Preu màxim: '+eur(c.precioMax),'Mínim '+c.m2Min+' m², '+c.hab+'+ habitacions, '+c.banos+'+ banys','Planta mínima: '+(c.plantaMin||'qualsevol'),'Estat: '+({reformar:'a reformar',cualquiera:'qualsevol','buen-estado':'bon estat'})[c.estado],
-  'Imprescindible: '+([c.ascensor&&'ascensor',c.exterior&&'exterior',c.terraza&&'terrassa o balcó',c.parking&&'pàrquing'].filter(Boolean).join(', ')||'res més'),'Portals: '+c.portales.join(', '),
-  'Zona: '+(c.zona?'polígon dibuixat al mapa (lat,lon): '+c.zona.map(q=>q[0]+','+q[1]).join(' ; '):'entre la Pl. Gal·la Placídia i la Pl. Francesc Macià'),c.notas?'Altres indicacions: '+c.notas:''].filter(Boolean).join('\n');
 let critZona=null;
+// Cada usuari té els seus criteris: es desen aquí i, amb sessió iniciada, al núvol (sync.js), d'on els llegeix la recerca diària.
+// window.BUSQUEDA.criterios només és el punt de partida per a qui encara no n'ha desat.
 const CRITV=JSON.stringify(CRIT);
-const pendOk=()=>store.get('critPend',null)&&store.get('critPendBase',null)===CRITV;
-const critVig=()=>pendOk()?store.get('critPend',null):CRIT;
+const pendAntic=()=>store.get('critPendBase',null)===CRITV?store.get('critPend',null):null; // canvi pendent del sistema antic (issue de GitHub)
+let crit=Object.assign({},DEFCRIT,store.get('crit',null)||pendAntic()||CRIT);
+const critVig=()=>crit;
+function setCrit(c,quan){crit=Object.assign({},DEFCRIT,c);store.set('crit',crit);store.set('critQuan',quan||null);['critPend','critPendBase','critPendFecha'].forEach(k=>localStorage.removeItem('pisos.'+k));aplicaCrit(crit);render()}
 let cmap=null,cLayer=null,cDraw=null,cLine=null;
 function miniMap(){if(cmap){cmap.invalidateSize();return}
   cmap=L.map('cMap',{attributionControl:false,doubleClickZoom:false,minZoom:13,maxZoom:18,maxBounds:[[41.348,2.080],[41.437,2.220]]}).setView([41.398,2.142],14);
@@ -571,24 +599,23 @@ const iosTxt='<b>Instal·la el Flat-Hunter</b><br>Toca <svg width="14" height="1
  if(mob&&!st){const f=document.getElementById('foot');if(f){const bt=document.createElement('button');bt.className='instb';bt.textContent='Instal·lar l\'app al mòbil';bt.onclick=()=>mostra(true);f.appendChild(bt)}}}
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 $('bHipo').onclick=()=>window.obrirHipoteca();
-$('bCrit').onclick=()=>{omplirCrit(critVig());$('dCrit').showModal();setTimeout(()=>{miniMap();cShow(true)},30)};
+const INTRO='El que busca per a tu la recerca diària de les 8:35. Si ho canvies, prem «Desar»: la llista s\'actualitza de seguida i la recerca següent ja buscarà amb aquests valors.';
+const BENV='Et donem la benvinguda! Digue\'ns què busques i prem «Desar». Veuràs de seguida els pisos que ja tenim i s\'hi acosten, i la recerca diària de les 8:35 començarà a buscar per a tu.';
+function obreCrit(benv){if($('dCrit').open)return;$('cIntro').textContent=benv?BENV:INTRO;omplirCrit(critVig());$('dCrit').showModal();setTimeout(()=>{miniMap();cShow(true)},30)}
+$('bCrit').onclick=()=>obreCrit(false);
 function omplirCrit(c){
   $('cPre').value=c.precioMax;$('cM2').value=c.m2Min;$('cHab').value=c.hab;$('cBan').value=c.banos;$('cPla').value=c.plantaMin||0;$('cEst').value=c.estado;
   $('cAsc').checked=!!c.ascensor;$('cExt').checked=!!c.exterior;$('cTer').checked=!!c.terraza;$('cPar').checked=!!c.parking;
   document.querySelectorAll('input[name=cPor]').forEach(x=>x.checked=c.portales.includes(x.value));critZona=c.zona||null;zonaTxt();$('cNot').value=c.notas||'';
-  $('cInfo').textContent=pendOk()?'Tens un canvi desat el '+store.get('critPendFecha','')+' que s\'aplicarà a la propera recerca diària.':'Vigents des del '+window.BUSQUEDA.actualizado.split('-').reverse().join('/')+'.';}
+  const q=store.get('critQuan',null);$('cInfo').textContent=q?'Desats el '+new Date(q).toLocaleDateString('ca-ES')+'.':'';}
 $('cX').onclick=()=>$('dCrit').close();
-$('cCopy').onclick=async()=>{const t='Canvia els criteris de recerca del cercador a:\n'+critTxt(critFromForm());try{await navigator.clipboard.writeText(t);toast('Copiat: enganxa-ho al xat de Claude')}catch{toast('No s\'ha pogut copiar')}};
 $('critForm').onsubmit=e=>{e.preventDefault();const c=critFromForm();if(!c.portales.length){toast('Marca almenys un portal');return}
-  const body='Criteris nous per a les recerques diàries:\n\n'+critTxt(c)+'\n\n```json\n'+JSON.stringify(c)+'\n```\n';
-  const u='https://github.com/mrxcolome/buscador-pisos/issues/new?title='+encodeURIComponent('Criteris de recerca')+'&body='+encodeURIComponent(body);
-  window.open(u,'_blank','noopener');store.set('critPend',c);store.set('critPendBase',CRITV);store.set('critPendFecha',new Date().toLocaleDateString('ca-ES'));
-  aplicaCrit(c);$('dCrit').close();toast('Prem «Submit new issue» a GitHub per confirmar-ho')};
+  setCrit(c,new Date().toISOString());$('dCrit').close();toast('Criteris desats');dispatchEvent(new Event('fh:crit'))};
 function aplicaCrit(c){$('fPrecio').value=c.precioMax;$('fM2').value=c.m2Min;$('fHab').value=c.hab;$('fBan').value=c.banos;$('fAsc').checked=!!c.ascensor;$('fAlto').checked=(c.plantaMin||0)>=3;$('fExt').checked=!!c.exterior;$('fRef').checked=c.estado==='reformar';
   zone=c.zona||defaultZone();drawZone();store.set('filtros',null)}
 // cuando cambian los criterios vigentes (data.js), los filtros vuelven a ellos
 // els filtres ja no es veuen: sempre surten dels criteris vigents (o del canvi pendent d'aplicar)
-if(!pendOk())store.set('critPend',null);aplicaCrit(critVig());
+aplicaCrit(critVig());
 zone=critVig().zona||defaultZone();
 const fids=['fPrecio','fM2','fHab','fBan','fAsc','fAlto','fExt','fRef','fTodos','fDesc'];
 const saved=store.get('filtros',null);if(saved)fids.forEach(i=>{if(i in saved){const el=$(i);if(el.type==='checkbox')el.checked=saved[i];else el.value=saved[i]}});
@@ -612,9 +639,18 @@ window.FH={toast,
   },
   setUser(u){const b=$('bUser');b.dataset.ico=b.dataset.ico||b.innerHTML;b.classList.toggle('on',!!u);
     b.innerHTML=u&&u.foto?`<img src="${esc(u.foto)}" alt="" referrerpolicy="no-referrer">`:b.dataset.ico;
-    const t=u?'Sessió iniciada com a '+u.nom+' (sincronitzat). Clica per tancar-la':'Entrar amb Google per sincronitzar';b.title=t;b.setAttribute('aria-label',t)},
+    const t=u?'Sessió iniciada com a '+u.nom+'. Clica per veure el compte':'Entrar amb Google';b.title=t;b.setAttribute('aria-label',t)},
   syncState(s){$('bUser').classList.toggle('err',s==='err')},
-  splash(on){$('splash').hidden=!on}
+  splash(on){$('splash').hidden=!on},
+  // criteris de recerca de l'usuari
+  getCrit:()=>JSON.parse(JSON.stringify(crit)),
+  applyCrit(c,quan){if(JSON.stringify(Object.assign({},DEFCRIT,c))!==JSON.stringify(crit)||quan!==store.get('critQuan',null))setCrit(c,quan)},
+  benvinguda(){obreCrit(true)},
+  setAdmin(a){localStorage.setItem('pisos.admin',a?'1':'0');if(veuFora!==a){veuFora=a;render()}},
+  // en canviar d'usuari en aquest dispositiu, no s'han de barrejar les dades de l'anterior
+  reset(){for(const k of Object.keys(estado))delete estado[k];for(const k of Object.keys(notes))delete notes[k];
+    ['estado','notes','crit','critQuan','critDirty','admin','syncUid','critPend','critPendBase','critPendFecha'].forEach(k=>localStorage.removeItem('pisos.'+k));
+    crit=Object.assign({},DEFCRIT,CRIT);veuFora=true;aplicaCrit(crit);render()}
 };
 }
 </script>
