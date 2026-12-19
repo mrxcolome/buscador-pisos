@@ -170,7 +170,7 @@ window.PISOS = [
     actualitzat: "2026-11-20",
     extras: ["3 banys","Balcó","Finca dels anys 70","Aire condicionat i calefacció","Rebaixat de 630.000 €","Actualment llogat"],
     descripcion: "Pis exterior amb balcó, cuina àmplia i actual, saló amb sortida al balcó, finca dels anys 70 amb ascensor, aire condicionat i calefacció.",
-    nota: "Dins la zona, 120 m², 4a planta, exterior i amb ascensor. Falla en el preu (600.000 €) i no és per reformar. L'anunci diu que ara està llogat: cal preguntar-ho.",
+    nota: "Dins la zona, 120 m², 4a planta, exterior i amb ascensor. Falla en el preu (600.000 €) i no és per reformar. L'anunci diu que ara està llogat: cal preguntar-ho. A idealista abans era a 630.000 € (ha baixat un 5%).",
     videos: [{"tipus":"mp4","url":"https://st3v.idealista.com/8c/57/07/hd_1412063436.mp4"},{"tipus":"mp4","url":"https://st3v.idealista.com/17/95/ab/hd_1412063425.mp4"},{"tipus":"tour","url":"https://my.matterport.com/show/?m=vBny29ikQkf"}]
   },
   {
@@ -284,5 +284,32 @@ window.PISOS = [
     descripcion: "Pis de 136 m² útils en una segona planta d'una finca de 1944, ampli i lluminós. Saló-menjador, cuina independent, 2 habitacions dobles i 2 d'individuals, 2 banys complets i balcó exterior. En bon estat; finca tranquil·la amb 3 veïns per replà. L'anunci avisa que algunes fotos s'han fet amb IA per mostrar possibilitats de disseny.",
     nota: "Molts metres (136 m²) per 620.000 €, però és una 2a planta i no és per reformar. Compte: algunes fotos de l'anunci són fetes amb IA. Publicat al maig, fa temps que és al mercat.",
     videos: [{"tipus":"mp4","url":"https://st3v.idealista.com/8a/43/75/hd_1471407129.mp4"},{"tipus":"tour","url":"https://my.matterport.com/show/?m=eSWSmA1SjBn"}]
+  },
+  {
+    id: "id-112685904",
+    nou: "2026-12-19",
+    fotos: ["https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/5f/57/9a/1496435278.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/98/c8/f2/1496434180.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/83/c3/d7/1496434186.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/98/1f/c8/1496434131.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/c7/6f/8d/1496434114.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/fe/33/a0/1496434187.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/62/aa/0b/1496434181.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/e4/51/34/1496434182.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/c9/1d/3f/1496434205.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/6a/b9/f6/1496434134.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/9f/9a/63/1496434215.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/82/ff/e3/1496434206.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/ab/d3/31/1496434196.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/22/86/9d/1496434225.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/40/f7/10/1496434188.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/15/98/59/1496434226.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/8f/ee/e4/1496434132.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/f8/a8/9f/1496434183.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/07/a0/aa/1496434133.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/f8/0f/66/1496434184.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/39/56/14/1496434195.jpg","https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/9a/52/99/1487157282.jpg"],
+    planos: ["https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/47/c6/7f/1478621265.jpg"],
+    titulo: "Riera de Cassoles, 5a planta exterior, 4 hab. i 3 banys",
+    precio: 625000,
+    m2: 116,
+    hab: 4,
+    banos: 3,
+    planta: 5,
+    exterior: true,
+    ascensor: true,
+    reformar: false,
+    zona: "Av. de la Riera de Cassoles, a 1 minut de la Pl. Lesseps",
+    lat: 41.404108,
+    lon: 2.1505205,
+    approx: true,
+    portal: "idealista",
+    agencia: "BOMMAIN (ref. BM-516V)",
+    url: "https://www.idealista.com/inmueble/112685904/",
+    visto: "2026-12-19",
+    extras: ["Aire condicionat","Calefacció de gas natural","Armaris encastats","Traster","Orientació nord-oest","Finca de 1962","Foto de portada editada amb IA"],
+    descripcion: "Pis exterior en una cinquena planta, molt assolellat, a un minut de la Pl. Lesseps i del metro L3. 116 m² construïts segons el Cadastre (90 m² útils segons la cèdula). Quatre dormitoris i tres banys (un és un lavabo), saló-menjador exterior ampli, amb possibilitats d'actualització.",
+    nota: "Podria ser el mateix pis que el de Riera de Cassoles de 625.000 € (A-House, 6a planta): mateix carrer, preu, m² i 3 banys, però aquí diu 5a planta i 90 m² útils. Mira les fotos per comparar. Només és a idealista.",
+    videos: [{"tipus":"mp4","url":"https://st3v.idealista.com/ce/19/75/hd_1489054868.mp4"},{"tipus":"mp4","url":"https://st3v.idealista.com/a9/d1/23/hd_1478625212.mp4"},{"tipus":"tour","url":"https://floorfy.com/tour/2753227?lang=es"}]
   }
 ];
