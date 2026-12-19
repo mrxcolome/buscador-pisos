@@ -417,7 +417,7 @@ function vids(p){
   const vs=(p.videos||[]).filter(v=>v&&/^https?:\/\//.test(v.url||''));
   if(!vs.length)return'';
   const nom=v=>v.tipus==='tour'?'Visita virtual':'Vídeo';
-  return`<h3 class="plt">Vídeo i visita virtual</h3><div class="vids">${vs.map((v,i)=>{
+  return`<div class="vids">${vs.map((v,i)=>{
     const e=EMBED&&vEmbed(v);
     if(e)return`<iframe src="${esc(e)}" title="${nom(v)} ${i+1}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
     if(EMBED&&(v.tipus==='mp4'||/\.mp4(\?|$)/i.test(v.url)))return`<video src="${esc(v.url)}" controls preload="metadata"></video>`;
