@@ -24,7 +24,7 @@ header h1{font-size:clamp(28px,4vw,40px)}
 #home{color:inherit;text-decoration:none}
 header p{margin:4px 0 0;color:var(--mut);font-size:15px}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
-.crit{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;background:none;border:0;color:var(--mut);border-radius:12px;transition:color .15s}.crit:hover{color:var(--ink);background:none}.crit svg{width:28px;height:28px;transition:transform .4s}.crit:hover svg{transform:rotate(60deg)}
+.crit{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;background:none;border:0;color:var(--mut);border-radius:12px;transition:color .15s}.crit:hover{color:var(--ink);background:none}.crit svg{width:28px;height:28px;transition:transform .4s}#bCrit:hover svg{transform:rotate(60deg)}.tools{display:flex;gap:4px}
 header .tools{margin-left:auto}
 @media(max-width:860px){header{flex-wrap:nowrap;align-items:flex-start}}
 .filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line);font-size:15px}
@@ -100,6 +100,7 @@ dialog .bar{grid-column:1/-1;display:flex;gap:8px;justify-content:end;flex-wrap:
 textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .twof{position:absolute;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:#0007;color:#fff;font-weight:600;font-size:17px;opacity:0;pointer-events:none;transition:opacity .2s}.twof.on{opacity:1}
+.fora{font-style:normal;border:1.5px solid var(--mut);color:var(--mut);border-radius:999px;padding:0 7px;font-size:11px;font-weight:700;letter-spacing:.04em;margin-left:8px;vertical-align:2px;white-space:nowrap}.pill.pfora{border-style:dashed}.foranota{border:1.5px dashed var(--mut);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:14px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -109,7 +110,7 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
     <p id="sub">Selecció en curs · fins a 575.000 € · 120 m², 4 hab., 2 banys</p>
   </div>
   <div class="tools">
-    <button id="bCrit" class="crit" aria-label="Criteris de recerca" title="Criteris de recerca"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button id="bHipo" class="crit" aria-label="Simulador hipotecari" title="Simulador hipotecari"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button><button id="bCrit" class="crit" aria-label="Criteris de recerca" title="Criteris de recerca"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 </header>
 <div class="filters" id="filters" hidden>
@@ -196,6 +197,7 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
 <script src="leaflet.js"></script>
 <script src="calles.js"></script>
 <script>document.write('<script src="data.js?v='+Date.now()+'"><\/script>')</script>
+<script src="hipoteca.js"></script>
 <script>
 {
 const ZDARK=matchMedia('(prefers-color-scheme: dark)');const ZINK=()=>ZDARK.matches?'#ededed':'#141414',ZBG=()=>ZDARK.matches?'#0e0e0e':'#fff';
@@ -311,13 +313,13 @@ function render(){
   const f=F(), showAll=$('fTodos').checked, showDesc=$('fDesc').checked;
   layer.clearLayers();
   // marge màxim del 10% respecte als criteris: el que s'allunya més no es mostra mai
-  const marge=p=>p.precio<=f.precio*1.1&&p.m2>=f.m2*0.9&&p.hab>=f.hab*0.9&&p.banos>=f.ban*0.9;
+  const marge=p=>!!p.fora||p.precio<=f.precio*1.1&&p.m2>=f.m2*0.9&&p.hab>=f.hab*0.9&&p.banos>=f.ban*0.9;
   const vis=all().filter(marge);
   const rows=vis.map(p=>({p,s:score(p,f)})).filter(({p,s})=>(showAll||s.all)&&(showDesc||estado[p.id]!=='desc'))
     .sort((a,b)=>(b.s.all-a.s.all)||(b.s.ok/b.s.tot-a.s.ok/a.s.tot)||(a.p.precio-b.p.precio));
   rows.forEach(({p,s})=>{
     if(p.approx) L.circle([p.lat,p.lon],{radius:110,color:ZINK(),weight:1,dashArray:'4 4',fillOpacity:.04,interactive:false}).addTo(layer);
-    const cls=['pill',s.all?'match':'',estado[p.id]==='fav'?'fav':'',sel===p.id?'sel':''].join(' ');
+    const cls=['pill',p.fora?'pfora':'',s.all?'match':'',estado[p.id]==='fav'?'fav':'',sel===p.id?'sel':''].join(' ');
     L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:`<span class="${cls}">${esNou(p)?'<i class="nou">NOU</i>':''}${esc(kfmt(p.precio))}</span>`,iconSize:null}),keyboard:true,title:p.titulo,zIndexOffset:sel===p.id?1000:s.all?500:0})
       .on('click',()=>open(p.id)).addTo(layer);
   });
@@ -331,7 +333,7 @@ function lista(rows){
     const ph=pics(p)[0];
     return `<button class="row" data-id="${esc(p.id)}">
       <span class="thumb" style="${ph?`background-image:url('${esc(ph)}')`:''}">${ph?'':'Sense foto'}</span>
-      <span>${esNou(p)?'<i class="nou">NOU</i>':''}<b>${esc(eur(p.precio))}</b>${estado[p.id]==='fav'?' ★':''}
+      <span>${esNou(p)?'<i class="nou">NOU</i>':''}<b>${esc(eur(p.precio))}</b>${p.fora?'<i class="fora">FORA DE CRITERI</i>':''}${estado[p.id]==='fav'?' ★':''}
       <small>${esc(p.m2)} m² · ${esc(p.hab)} hab. · ${esc(p.banos)} banys · ${p.planta!=null?esc(p.planta)+'a':'planta ?'}</small>
       <small>${esc(p.zona)}</small>
       <span class="score">Compleix <i>${s.ok} de ${s.tot}</i> requisits</span>${dataAnunci(p)?`<span class="pdate">${dataAnunci(p)}</span>`:''}</span></button>`}).join('')}
@@ -367,7 +369,7 @@ function ficha(p,f){
     <div class="galnav"><button id="gPrev" aria-label="Foto anterior">‹</button><span class="gcount" id="gCount">${ph.length?'1 / '+ph.length:''}</span><button id="gNext" aria-label="Foto següent">›</button></div>
     <section>
       <h2 style="font-size:26px;margin-top:6px">${esc(p.titulo)}</h2>
-      <div class="price">${esc(eur(p.precio))}</div>
+      <div class="price">${esc(eur(p.precio))}</div>${p.fora?`<div class="foranota"><b>Fora de criteri.</b> ${esc(p.fora)}</div>`:''}
       <div class="ppm">${esc(Math.round(p.precio/p.m2).toLocaleString('ca-ES'))} €/m² · ${esc(p.zona)}${p.approx?' · ubicació aproximada':''}</div>
       <div class="specs"><div><b>${esc(p.m2)}</b>m²</div><div><b>${esc(p.hab)}</b>hab.</div><div><b>${esc(p.banos)}</b>banys</div><div><b>${p.planta!=null?esc(p.planta)+'a':'?'}</b>planta</div></div>
       <ul class="checks">${c.map(([t,v])=>{const[k,s]=yn(v);return`<li class="${k}">${s} ${esc(t)}</li>`}).join('')}</ul>
@@ -379,11 +381,13 @@ function ficha(p,f){
       ${p.extras&&p.extras.length?`<div class="tags">${p.extras.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
       <div class="acts">
         ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">Veure l'anunci a ${esc(portalDe(p.url))}</a>`:''}
+        <button type="button" id="sHipo">Simular hipoteca</button>
         ${p.mio?'<button id="sDel">Esborrar</button>':''}
       </div>
       <p class="meta">${p.agencia?esc(p.agencia)+' · ':''}vist el ${esc((p.visto||'').split('-').reverse().join('/'))}${p.approx?' · l\'anunci no publica el carrer':''}</p>
     </section></div>`;
   $('back').onclick=close;
+  $('sHipo').onclick=()=>window.obrirHipoteca(p.precio,p.titulo);
   const g=$('gal'),go=d=>g.scrollTo({left:g.scrollLeft+d*g.clientWidth,behavior:'smooth'});
   $('gPrev').onclick=()=>go(-1);$('gNext').onclick=()=>go(1);
   g.onscroll=()=>{const n=g.querySelectorAll('img').length;if(n)$('gCount').textContent=(Math.round(g.scrollLeft/g.clientWidth)+1)+' / '+n};
@@ -453,6 +457,7 @@ $('cZDraw').onclick=()=>{cDraw=[];if(cLayer)cmap.removeLayer(cLayer);cLayer=null
 $('cZFin').onclick=()=>{if(!cDraw||cDraw.length<3){toast('Marca almenys 3 punts');return}critZona=cDraw.map(c=>[+c[0].toFixed(5),+c[1].toFixed(5)]);cStop();zonaTxt(false)};
 $('cZDef').onclick=()=>{cStop();critZona=null;zonaTxt(true)};
 $('dCrit').addEventListener('close',()=>{cStop();zone=critVig().zona||defaultZone();drawZone();render()});
+$('bHipo').onclick=()=>window.obrirHipoteca();
 $('bCrit').onclick=()=>{omplirCrit(critVig());$('dCrit').showModal();setTimeout(()=>{miniMap();cShow(true)},30)};
 function omplirCrit(c){
   $('cPre').value=c.precioMax;$('cM2').value=c.m2Min;$('cHab').value=c.hab;$('cBan').value=c.banos;$('cPla').value=c.plantaMin||0;$('cEst').value=c.estado;
