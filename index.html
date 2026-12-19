@@ -511,9 +511,10 @@ $('dCrit').addEventListener('close',()=>{cStop();zone=critVig().zona||defaultZon
  let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;{const d=document.querySelector('.inst');if(d&&!d.querySelector('#iOk'))d.remove()}setTimeout(()=>window.mostraInstal&&window.mostraInstal(false),0)});
  addEventListener('appinstalled',()=>{const d=document.querySelector('.inst');if(d)d.remove()});
 const iosTxt='<b>Instal·la el Buscador de pisos</b><br>Toca <svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px"><path d="M7 1v10M3.5 4.5 7 1l3.5 3.5M2 7.5V15h10V7.5"/></svg> Compartir i després «Afegir a la pantalla d\'inici».';
- const andTxt='<b>Instal·la el Buscador de pisos</b><br>Obre el menú del navegador <b>⋮</b> i tria «Instal·lar l\'aplicació» o «Afegir a la pantalla d\'inici».';
+ const andTxt='<b>Instal·la el Buscador de pisos</b><br>Obre el menú <b>⋮</b> de Chrome i tria «Afegeix a la pantalla d\'inici» i després «Instal·la».';
  const mob=matchMedia('(max-width:860px)').matches||/android|iphone|ipad/i.test(navigator.userAgent);
- const mostra=(forca)=>{if(st||document.querySelector('.inst')||(!forca&&!cal))return;if(ev)bar('<b>Instal·la el Buscador de pisos</b><br>Tindràs l\'app a la pantalla d\'inici.',async()=>{ev.prompt();await ev.userChoice;ev=null});else bar(ios?iosTxt:andTxt)};
+ let jaInst=false;if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(a=>{jaInst=a.length>0}).catch(()=>{});
+ const mostra=(forca)=>{if(st||document.querySelector('.inst')||(!forca&&!cal))return;if(jaInst&&!ev){bar('<b>Ja tens l\'app instal·lada</b><br>Per posar la icona nova, esborra-la (dit a sobre de la icona › Desinstal·la) i torna a obrir aquesta web.');return}if(ev)bar('<b>Instal·la el Buscador de pisos</b><br>Tindràs l\'app a la pantalla d\'inici.',async()=>{ev.prompt();await ev.userChoice;ev=null});else bar(ios?iosTxt:andTxt)};
  window.mostraInstal=mostra;
  if(mob)setTimeout(()=>mostra(location.hash==='#instal'),2500);
  if(mob&&!st){const f=document.getElementById('foot');if(f){const bt=document.createElement('button');bt.className='instb';bt.textContent='Instal·lar l\'app al mòbil';bt.onclick=()=>mostra(true);f.appendChild(bt)}}}
