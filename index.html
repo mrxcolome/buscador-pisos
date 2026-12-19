@@ -26,7 +26,7 @@ header p{margin:4px 0 0;color:var(--mut);font-size:15px}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
 .crit{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;background:none;border:0;color:var(--mut);border-radius:12px;transition:color .15s}.crit:hover{color:var(--ink);background:none}.crit svg{width:28px;height:28px;transition:transform .4s}#bCrit:hover svg{transform:rotate(60deg)}.tools{display:flex;gap:4px}
 header .tools{margin-left:auto}
-@media(max-width:860px){header{flex-wrap:nowrap;align-items:flex-start}#foot .tools{margin:0;justify-content:space-around;gap:0;border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}}
+@media(max-width:860px){header{flex-wrap:nowrap;align-items:flex-start}header .tools{display:none}#foot .tools{display:flex;margin:0;justify-content:space-around;gap:0;border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}}
 .filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line);font-size:15px}
 .filters label{display:flex;gap:6px;align-items:center;color:var(--mut)}
 .filters input[type=number]{width:110px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
