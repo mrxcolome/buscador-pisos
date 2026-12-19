@@ -1,6 +1,6 @@
 {
-  "name": "Buscador de pisos",
-  "short_name": "Pisos",
+  "name": "Flat-Hunter",
+  "short_name": "Flat-Hunter",
   "description": "Pisos en venda entre la Pl. Gal·la Placídia i la Pl. Francesc Macià, amb la recerca diària i el simulador hipotecari.",
   "lang": "ca",
   "start_url": "./",
