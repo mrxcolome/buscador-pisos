@@ -84,13 +84,13 @@ aside{border-left:1px solid var(--line);overflow-y:auto}
 @media(pointer:fine){.gal{cursor:grab}}.gal.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}.gal img{user-select:none;-webkit-user-drag:none}
 .gwrap{position:relative}.gal::-webkit-scrollbar{display:none}.galnav{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:space-between;align-items:center;padding:0 12px}.galnav .gcount{display:none}.galnav button{pointer-events:auto;width:40px;height:40px;min-height:0;padding:0;border:0;background:#ffffffd9;color:#16181d;font-size:24px;line-height:1;box-shadow:0 2px 8px #0003;opacity:0;transition:opacity .2s}.gwrap:hover .galnav button,.galnav button:focus-visible{opacity:1}@media(hover:none){.galnav{display:none}}
 .ficha section{padding:0 20px}
-.price{font-family:Montserrat,system-ui,sans-serif;font-size:42px;font-weight:600;line-height:1.05;margin-top:10px}
+.price{font-family:Montserrat,system-ui,sans-serif;font-size:42px;font-weight:800;line-height:1.05;margin-top:10px}
 .ppm{color:var(--mut);font-size:15px}
 .specs{display:flex;flex-wrap:wrap;gap:10px 28px;margin:16px 0}@media(max-width:860px){.specs{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}}
 .specs div{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);line-height:1.2}
 .specs svg{width:30px;height:30px;flex:none;color:var(--ink)}
 .specs b{display:block;font-size:20px;color:var(--ink)}
-.ftit{font-size:26px;margin:4px 0 6px;line-height:1.2}
+.fpr{margin-top:6px}@media(min-width:861px){.fpr{margin-top:28px}.ficha .specs{margin:32px 0}}.ftit{font-size:26px;margin:4px 0 6px;line-height:1.2}
 .checks{list-style:none;padding:0;margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
 .checks li{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;font-weight:600;background:color-mix(in srgb,currentColor 9%,var(--bg))}
 .checks li{color:var(--c)}
@@ -388,7 +388,7 @@ function ficha(p,f){
     <div class="gwrap"><div class="gal" id="gal">${ph.length?ph.map((u,i)=>`<img src="${esc(u)}" alt="Foto ${i+1}" loading="${i?'lazy':'eager'}" referrerpolicy="no-referrer">`).join(''):`<div class="noph"><div>Encara no hi ha fotos desades.<br><a href="${esc(p.url)}" target="_blank" rel="noopener">Veure les fotos a l'anunci</a></div></div>`}</div>
     <div class="galnav"><button id="gPrev" aria-label="Foto anterior">‹</button><span class="gcount" id="gCount">${ph.length?'1 / '+ph.length:''}</span><button id="gNext" aria-label="Foto següent">›</button></div></div>
     <section>
-      <div class="price" style="margin-top:6px">${esc(eur(p.precio))}</div>
+      <div class="price fpr">${esc(eur(p.precio))}</div>
       <h2 class="ftit">${esc(p.titulo)}</h2>
       <div class="ppm">${esc(Math.round(p.precio/p.m2).toLocaleString('ca-ES'))} €/m² · ${esc(p.zona)}${p.approx?' · ubicació aproximada':''}</div>
       <div class="specs"><div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg><span><b>${esc(p.m2)} m²</b>superfície</span></div><div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 17h20"/></svg><span><b>${esc(p.hab)}</b>habitacions</span></div><div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.68 3 4 3.68 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><line x1="10" y1="5" x2="8" y2="7"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="7" y1="19" x2="7" y2="21"/><line x1="17" y1="19" x2="17" y2="21"/></svg><span><b>${esc(p.banos)}</b>banys</span></div><div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg><span><b>${p.planta!=null?esc(p.planta)+'a':'?'}</b>planta</span></div></div>
