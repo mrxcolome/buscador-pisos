@@ -44,7 +44,7 @@ main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);height:calc(
 #map{height:100%;background:var(--map)}
 aside{border-left:1px solid var(--line);overflow-y:auto}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);height:auto}#map{height:46.5vh}aside{border-left:0;border-top:1px solid var(--line);overflow:visible}}
-#home{display:inline-flex;align-items:center;gap:12px}.logo{width:1.35em;height:1.35em;flex:none}#bHipo:hover,#bCrit:hover{color:var(--acc2)}@media(min-width:861px){body{background:var(--page);padding:0 clamp(16px,3vw,48px) 24px}header,main{max-width:1680px;margin-inline:auto}header{border-bottom:0;padding:20px 4px 16px}main{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;height:calc(100vh - 140px);box-shadow:0 1px 2px #0000000d,0 8px 30px #0000000f}}
+#home{display:inline-flex;align-items:center;gap:12px}.logo{width:1.35em;height:1.35em;flex:none}.lg-l{border-radius:22.5%;box-shadow:0 0 0 1px var(--line),0 2px 6px #0000000f}.lg-d{display:none}@media(prefers-color-scheme:dark){.lg-l{display:none}.lg-d{display:block}}:root[data-theme=dark] .lg-l{display:none}:root[data-theme=dark] .lg-d{display:block}:root[data-theme=light] .lg-l{display:block}:root[data-theme=light] .lg-d{display:none}#bHipo:hover,#bCrit:hover{color:var(--acc2)}@media(min-width:861px){body{background:var(--page);padding:0 clamp(16px,3vw,48px) 24px}header,main{max-width:1680px;margin-inline:auto}header{border-bottom:0;padding:20px 4px 16px}main{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;height:calc(100vh - 140px);box-shadow:0 1px 2px #0000000d,0 8px 30px #0000000f}}
 .hint{position:absolute;z-index:500;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:14px;display:none;max-width:90%}
 .mapwrap{position:relative;height:100%}
 .attr{position:absolute;right:0;bottom:0;z-index:500;background:color-mix(in srgb,var(--bg) 75%,transparent);color:var(--mut);font-size:10px;line-height:1.4;padding:1px 6px;border-top-left-radius:6px}.attr a{color:inherit}
@@ -123,7 +123,7 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
 <body>
 <header>
   <div>
-    <h1><a id="home" href="./" title="Tornar a l'inici"><img class="logo" src="icons/logo.png" alt="" width="128" height="128">Buscador de pisos</a></h1>
+    <h1><a id="home" href="./" title="Tornar a l'inici"><img class="logo lg-l" src="icons/logo-clar.png" alt="" width="128" height="128"><img class="logo lg-d" src="icons/logo.png" alt="" width="128" height="128">Buscador de pisos</a></h1>
     <p id="sub">Selecció en curs · fins a 575.000 € · 120 m², 4 hab., 2 banys</p>
   </div>
   <div class="tools">
