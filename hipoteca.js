@@ -96,14 +96,6 @@ const html=`
   </div>
   <h3>Diners que necessites el dia de la compra</h3>
   <table class="desg" id="oDesg"></table>
-  <h3>Cost total de l'operació</h3>
-  <table class="desg" id="oCost"></table>
-  <h3 id="oSensT">Si l'interès canvia</h3>
-  <table class="desg" id="oSens"></table>
-  <h3>Evolució del préstec</h3>
-  <svg class="bars" id="oChart" viewBox="0 0 600 190" role="img" aria-label="Capital i interessos pagats cada any"></svg>
-  <div class="ley"><span><i style="background:var(--ink)"></i>Capital</span><span><i style="background:var(--mut);opacity:.45"></i>Interessos</span><span><i style="background:none;border-top:2px dashed var(--ko);height:0;border-radius:0"></i>Deute pendent</span></div>
-  <details><summary>Quadre d'amortització per anys</summary><div class="amortw"><table class="amort" id="oAmort"></table></div></details>
  </div>
 </div>
 <p id="hMsg" style="color:var(--mut);font-size:13px;margin:10px 0 0"></p>
@@ -160,23 +152,6 @@ function calc(){
   $('oAvisos').innerHTML=av.map(([c,t])=>`<p class="avis ${c}">${esc(t)}</p>`).join('');
   const row=(a,b,c='')=>`<tr class="${c}"><td>${esc(a)}</td><td>${esc(b)}</td></tr>`;
   $('oDesg').innerHTML=row(`Entrada (${pct(st.entradaPct)})`,eur(entrada))+row(st.itpReduit?'ITP (5%)':`ITP Catalunya (${pct(preu?imp/preu*100:0)} efectiu)`,eur(imp))+row('Notaria, registre, gestoria i taxació',eur(st.despeses))+(ref&&!st.reformaHipo?row('Reforma',eur(ref)):'')+row('Total',eur(necessari),'tot');
-  $('oCost').innerHTML=row('Preu',eur(preu))+row('Impostos i despeses',eur(imp+st.despeses))+(ref?row('Reforma',eur(ref)):'')+row('Interessos',eur(inter))+row('Total',eur(preu+imp+st.despeses+ref+inter),'tot');
-  const sens=[-1,0,1,2].map(d=>{const t=Math.max(0,tin+d);return row(`TIN ${pct(t)}${d?` (${d>0?'+':''}${d} punt${Math.abs(d)>1?'s':''})`:' (actual)'}`,eur2(quota(prest,t,st.anys))+'/mes')}).join('');
-  $('oSensT').textContent=fix?'Comparativa amb altres interessos':"Si l'Euríbor puja o baixa";$('oSens').innerHTML=sens;
-  // amortització anual
-  const i=tin/100/12;let deute=prest;const anys=[];
-  for(let a=1;a<=st.anys;a++){let c=0,it=0;for(let m=0;m<12;m++){const im=deute*i;const cap=Math.min(deute,q-im);it+=im;c+=cap;deute-=cap}anys.push({a,c,it,deute:Math.max(0,deute)})}
-  $('oAmort').innerHTML='<tr><th>Any</th><th>Capital</th><th>Interessos</th><th>Deute pendent</th></tr>'+anys.map(r=>`<tr><td>${r.a}</td><td>${eur(r.c)}</td><td>${eur(r.it)}</td><td>${eur(r.deute)}</td></tr>`).join('');
-  // gràfic
-  const W=600,H=190,pad=24,bw=(W-pad*2)/anys.length,maxY=q*12||1;
-  let g='';anys.forEach((r,k)=>{const x=pad+k*bw,hc=r.c/maxY*(H-pad*2),hi=r.it/maxY*(H-pad*2);
-    g+=`<rect x="${x+1}" y="${H-pad-hc}" width="${Math.max(1,bw-2)}" height="${hc}" fill="var(--ink)"/><rect x="${x+1}" y="${H-pad-hc-hi}" width="${Math.max(1,bw-2)}" height="${hi}" fill="var(--mut)" opacity=".45"/>`});
-  const pts=[[pad,pad],...anys.map((r,k)=>[pad+(k+1)*bw,pad+(1-r.deute/(prest||1))*(H-pad*2)])].map(p=>p.join(',')).join(' ');
-  g+=`<polyline points="${pts}" fill="none" stroke="var(--ko)" stroke-width="2" stroke-dasharray="5 4"/>`;
-  g+=`<line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="var(--line)"/>`;
-  [1,Math.ceil(st.anys/2),st.anys].forEach(a=>{g+=`<text x="${pad+(a-.5)*bw}" y="${H-6}" font-size="11" text-anchor="middle" fill="var(--mut)">any ${a}</text>`});
-  g+=`<text x="${pad}" y="14" font-size="11" fill="var(--mut)">${esc(eur(q*12))}/any</text>`;
-  $('oChart').innerHTML=g;
 }
 window.obrirHipoteca=function(preu,titol){
   build();st=llegir();pis=null;
