@@ -21,44 +21,44 @@ const quota=(P,iAnual,anys)=>{const n=anys*12,i=iAnual/100/12;return P<=0?0:i===
 const css=`
 #dHipo{max-width:980px}
 #dHipo .hx{position:sticky;top:0;float:right;z-index:5;width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--bg);color:var(--mut);margin:-6px -6px 0 8px}#dHipo .hx:hover{color:var(--ink);background:var(--card)}
-#dHipo h2{font-size:28px;margin:0 0 4px}
-#dHipo .hsub{color:var(--mut);margin:0 0 14px;font-size:15px}
+#dHipo h2{font-size:calc(28px*var(--fz,1));margin:0 0 4px}
+#dHipo .hsub{color:var(--mut);margin:0 0 14px;font-size:calc(15px*var(--fz,1))}
 #dHipo .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px}
 #dHipo .hform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
-#dHipo .hform label{display:grid;gap:4px;font-size:14px;color:var(--mut);align-content:end}
+#dHipo .hform label{display:grid;gap:4px;font-size:calc(14px*var(--fz,1));color:var(--mut);align-content:end}
 #dHipo input[type=range]{accent-color:var(--acc);padding:0;border:0}
 #dHipo .hform .full{grid-column:1/-1}
 #dHipo .hform input,#dHipo .hform select{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-#dHipo .hform small{color:var(--mut);font-size:12px}
+#dHipo .hform small{color:var(--mut);font-size:calc(12px*var(--fz,1))}
 #dHipo .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 #dHipo .seg button{flex:1;border:0;border-radius:0;min-height:40px;background:var(--bg);color:var(--ink)}
 #dHipo .seg button.on{background:var(--acc);color:var(--onacc);font-weight:600}
 #dHipo .chk{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important}
 #dHipo .chk input{width:18px;height:18px;accent-color:var(--acc)}
 #dHipo .big{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:12px}
-#dHipo .big .q{font-size:42px;font-weight:800;line-height:1.1}
-#dHipo .big .ql{color:var(--mut);font-size:14px}
+#dHipo .big .q{font-size:calc(42px*var(--fz,1));font-weight:800;line-height:1.1}
+#dHipo .big .ql{color:var(--mut);font-size:calc(14px*var(--fz,1))}
 #dHipo .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
 #dHipo .kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-#dHipo .kpi b{display:block;font-size:19px}
-#dHipo .kpi span{color:var(--mut);font-size:13px}
-#dHipo .avis{border:1.5px dashed var(--mut);border-radius:8px;padding:8px 12px;font-size:14px;margin:0 0 10px}
+#dHipo .kpi b{display:block;font-size:calc(19px*var(--fz,1))}
+#dHipo .kpi span{color:var(--mut);font-size:calc(13px*var(--fz,1))}
+#dHipo .avis{border:1.5px dashed var(--mut);border-radius:8px;padding:8px 12px;font-size:calc(14px*var(--fz,1));margin:0 0 10px}
 #dHipo .avis.ok{border-style:solid;border-color:var(--ok);color:var(--ok)}
 #dHipo .avis.ko{border-color:var(--ko);color:var(--ko)}
-#dHipo h3{font-size:16px;margin:14px 0 6px}
-#dHipo .desg{width:100%;border-collapse:collapse;font-size:14px}
+#dHipo h3{font-size:calc(16px*var(--fz,1));margin:14px 0 6px}
+#dHipo .desg{width:100%;border-collapse:collapse;font-size:calc(14px*var(--fz,1))}
 #dHipo .desg td{padding:4px 0;border-bottom:1px solid var(--line)}#dHipo .desg td:last-child{text-align:right;font-weight:600}
 #dHipo .desg tr.tot td{border-bottom:0;font-weight:800}
 #dHipo .bars{width:100%;height:auto;display:block}
-#dHipo .ley{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:4px}
+#dHipo .ley{display:flex;gap:14px;font-size:calc(12px*var(--fz,1));color:var(--mut);margin-top:4px}
 #dHipo .ley i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 #dHipo details{margin-top:10px}#dHipo summary{cursor:pointer;font-weight:600}
-#dHipo .amort{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+#dHipo .amort{width:100%;border-collapse:collapse;font-size:calc(13px*var(--fz,1));margin-top:6px}
 #dHipo .amort th,#dHipo .amort td{padding:4px 6px;text-align:right;border-bottom:1px solid var(--line)}#dHipo .amort th:first-child,#dHipo .amort td:first-child{text-align:left}
 #dHipo .amortw{max-height:260px;overflow:auto}
 #dHipo .hbar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
-#dHipo .hpis{font-size:14px;color:var(--ink);background:var(--card);border-radius:8px;padding:6px 10px;margin-bottom:10px}
-@media(max-width:860px){#dHipo .hgrid{grid-template-columns:minmax(0,1fr)}#dHipo .hres{order:-1}#dHipo .big .q{font-size:36px}}
+#dHipo .hpis{font-size:calc(14px*var(--fz,1));color:var(--ink);background:var(--card);border-radius:8px;padding:6px 10px;margin-bottom:10px}
+@media(max-width:860px){#dHipo .hgrid{grid-template-columns:minmax(0,1fr)}#dHipo .hres{order:-1}#dHipo .big .q{font-size:calc(36px*var(--fz,1))}}
 `;
 const html=`
 <button type="button" class="hx" id="hX" aria-label="Tancar" title="Tancar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -71,7 +71,7 @@ const html=`
   <label>Entrada (%) <input id="hEntPct" type="number" min="0" max="100" step="1"></label>
   <label>Entrada (€) <input id="hEntEur" type="number" min="0" step="1000"></label>
   <label class="full">Anys d'hipoteca <input id="hAnys" type="range" min="5" max="40" step="1"><small id="hAnysT"></small></label>
-  <div class="full"><div style="font-size:14px;color:var(--mut);margin-bottom:4px">Tipus d'interès</div>
+  <div class="full"><div style="font-size:calc(14px*var(--fz,1));color:var(--mut);margin-bottom:4px">Tipus d'interès</div>
    <div class="seg" role="group" aria-label="Tipus d'interès"><button type="button" data-t="fix">Fix</button><button type="button" data-t="variable">Variable</button></div></div>
   <label class="tFix full">Interès fix (TIN, %) <input id="hFix" type="number" min="0" max="15" step="0.05"></label>
   <label class="tVar">Euríbor (%) <input id="hEur" type="number" min="-1" max="10" step="0.05"></label>
@@ -98,7 +98,7 @@ const html=`
   <table class="desg" id="oDesg"></table>
  </div>
 </div>
-<p id="hMsg" style="color:var(--mut);font-size:13px;margin:10px 0 0"></p>
+<p id="hMsg" style="color:var(--mut);font-size:calc(13px*var(--fz,1));margin:10px 0 0"></p>
 <div class="hbar"><button type="button" class="pri" id="hSave">Desar preferències</button></div>`;
 
 let st=llegir(), pis=null, dlg;
