@@ -3,7 +3,9 @@
 const FH = window.FH;
 const cfg = window.FIREBASE_CONFIG;
 const btn = document.getElementById('bUser');
-if (cfg && FH && btn) init().catch(e => { console.error(e); FH.toast('No s\'ha pogut connectar la sincronització'); });
+const skip = document.getElementById('splSkip');
+if (skip) skip.onclick = () => { sessionStorage.setItem('pisos.skipLogin', '1'); FH && FH.splash(false); };
+if (cfg && FH && btn) init().catch(e => { console.error(e); FH.splash(false); FH.toast('No s\'ha pogut connectar la sincronització'); });
 
 async function init() {
   const fb = await import('./firebase.js');
@@ -47,6 +49,7 @@ async function init() {
   fb.onAuthStateChanged(auth, async u => {
     user = u;
     FH.setUser(u ? { nom: u.displayName || u.email, foto: u.photoURL } : null);
+    FH.splash(!u && !sessionStorage.getItem('pisos.skipLogin'));
     if (!u) return;
     const k = 'pisos.syncUid';
     const first = localStorage.getItem(k) !== u.uid;
@@ -64,6 +67,11 @@ async function init() {
       }
       return;
     }
+    login();
+  });
+  const go = document.getElementById('splGo'); go.addEventListener('click', login); go.disabled = false;
+
+  async function login() {
     const prov = new fb.GoogleAuthProvider();
     prov.setCustomParameters({ prompt: 'select_account' });
     try { await fb.signInWithPopup(auth, prov); FH.toast('Sessió iniciada: ara es sincronitza entre dispositius'); }
@@ -71,5 +79,5 @@ async function init() {
       if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') return fb.signInWithRedirect(auth, prov);
       if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') { console.error(e); FH.toast('No s\'ha pogut iniciar la sessió'); }
     }
-  });
+  }
 }
