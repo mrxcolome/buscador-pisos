@@ -259,7 +259,8 @@ CALLES.forEach(s=>{if(!s.n||s.k>4)return;const name=short(s.n);
       cands.push({n:name,k:s.k,ll:[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],ang,len:L0,m:null})})})});
 cands.sort((a,b)=>a.k-b.k||b.len-a.len);
 const MINZ={1:14,2:15,3:16,4:17};
-function labels(){
+const MAINMAP=()=>map;
+function labels(m2,K='m'){const map=m2||MAINMAP();
   const z=map.getZoom(),mpp=156543.03*COS/Math.pow(2,z),grid=new Map(),G=16,fs=z>=17?12:11,cw=fs*.56;
   const hit=(x,y)=>{const gx=Math.floor(x/G),gy=Math.floor(y/G);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const c=grid.get((gx+i)+','+(gy+j));if(c&&c.some(q=>Math.hypot(q[0]-x,q[1]-y)<G))return true}return false};
   const put=(x,y)=>{const k=Math.floor(x/G)+','+Math.floor(y/G);(grid.get(k)||grid.set(k,[]).get(k)).push([x,y])};
@@ -268,11 +269,11 @@ function labels(){
     const w=c.n.length*cw+8;let ok=z>=MINZ[c.k]&&c.len/mpp>w*1.1&&vb.contains(c.ll),pts=[];
     if(ok){const p=map.latLngToLayerPoint(c.ll),r=c.ang*Math.PI/180;for(let d=-w/2;d<=w/2;d+=G*.8)pts.push([p.x+d*Math.cos(r),p.y+d*Math.sin(r)]);ok=!pts.some(q=>hit(q[0],q[1]))}
     if(ok){pts.forEach(q=>put(q[0],q[1]));
-      if(!c.m)c.m=L.marker(c.ll,{pane:'lbl',interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:null,html:`<span class="slbl k${c.k}" style="transform:translate(-50%,-50%) rotate(${c.ang.toFixed(1)}deg)">${esc(c.n)}</span>`})});
-      if(!map.hasLayer(c.m))c.m.addTo(map)}
-    else if(c.m&&map.hasLayer(c.m))map.removeLayer(c.m)});
+      if(!c[K])c[K]=L.marker(c.ll,{pane:'lbl',interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:null,html:`<span class="slbl k${c.k}" style="transform:translate(-50%,-50%) rotate(${c.ang.toFixed(1)}deg)">${esc(c.n)}</span>`})});
+      if(!map.hasLayer(c[K]))c[K].addTo(map)}
+    else if(c[K]&&map.hasLayer(c[K]))map.removeLayer(c[K])});
 }
-const far=()=>map.getContainer().classList.toggle('zfar',map.getZoom()<15);map.on('zoomend',()=>{restyle();far()});far();map.on('moveend',labels);restyle();labels();
+const far=()=>map.getContainer().classList.toggle('zfar',map.getZoom()<15);map.on('zoomend',()=>{restyle();far()});far();map.on('moveend',()=>labels());restyle();labels();
 const places=[
   {n:'Pl. Francesc Macià',c:FM},{n:'Pl. Gal·la Placídia',c:GP},
   {n:'Turó Parc',c:[41.3946,2.1407],park:1},{n:'Mercat de Galvany',c:[41.3974,2.1431]},{n:'Pl. Adrià',c:[41.4013,2.1392],park:1}
@@ -482,7 +483,9 @@ function miniMap(){if(cmap){cmap.invalidateSize();return}
   const r=L.svg({padding:.3});
   (window.AREAS||[]).forEach(a=>{if(a.t!=='plaza')L.polygon(a.p,{className:'ar-'+a.t,stroke:false,fillOpacity:1,interactive:false,renderer:r}).addTo(cmap)});
   CALLES.forEach(s=>{if(s.k<=3)L.polyline(s.l,{className:'st-fill k'+s.k,weight:s.k===1?5:s.k===2?3.5:2,interactive:false,renderer:r}).addTo(cmap)});
-  places.forEach(p=>L.tooltip({permanent:true,direction:'center',className:'lbl place'}).setLatLng(p.c).setContent(p.n).addTo(cmap));
+  cmap.createPane('lbl').style.zIndex=450;cmap.getPane('lbl').style.pointerEvents='none';
+  places.forEach(p=>L.tooltip({permanent:true,direction:'center',className:'lbl place',pane:'lbl'}).setLatLng(p.c).setContent(p.n).addTo(cmap));
+  cmap.on('moveend zoomend',()=>labels(cmap,'cm'));labels(cmap,'cm');
   cmap.on('click',e=>{if(!cDraw)return;cDraw.push([e.latlng.lat,e.latlng.lng]);if(cLine)cmap.removeLayer(cLine);cLine=L.polygon(cDraw,{color:ZINK(),dashArray:'6 6',weight:2,fillOpacity:.08,interactive:false}).addTo(cmap)})}
 function cShow(fit){if(!cmap)return;if(cLayer)cmap.removeLayer(cLayer);cLayer=L.polygon(critZona||defaultZone(),{color:ZINK(),weight:2.5,dashArray:'2 7',lineCap:'round',fill:false,interactive:false}).addTo(cmap);if(fit)cmap.fitBounds(cLayer.getBounds(),{padding:[20,20]})}
 function cStop(){if($('cZona').classList.contains('zfull')){$('cZona').classList.remove('zfull');setTimeout(()=>{cmap.invalidateSize();cShow(true)},30)}$('cZCan').hidden=true;cDraw=null;if(cLine&&cmap)cmap.removeLayer(cLine);cLine=null;$('cZFin').hidden=true;$('cZDraw').hidden=false;$('cMap').classList.remove('drawing')}
