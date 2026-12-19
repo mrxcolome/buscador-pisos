@@ -82,7 +82,7 @@ aside{border-left:1px solid var(--line);overflow-y:auto}
 .gal>*{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;object-fit:cover;width:100%}
 .noph{display:grid;place-items:center;text-align:center;color:var(--mut);padding:20px;font-size:15px}
 @media(pointer:fine){.gal{cursor:grab}}.gal.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}.gal img{user-select:none;-webkit-user-drag:none}
-.galnav{display:flex;gap:8px;justify-content:space-between;padding:8px 20px;align-items:center;font-size:14px;color:var(--mut)}
+.gwrap{position:relative}.gal::-webkit-scrollbar{display:none}.galnav{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:space-between;align-items:center;padding:0 12px}.galnav .gcount{display:none}.galnav button{pointer-events:auto;width:40px;height:40px;min-height:0;padding:0;border:0;background:#ffffffd9;color:#16181d;font-size:24px;line-height:1;box-shadow:0 2px 8px #0003;opacity:0;transition:opacity .2s}.gwrap:hover .galnav button,.galnav button:focus-visible{opacity:1}@media(hover:none){.galnav{display:none}}
 .ficha section{padding:0 20px}
 .price{font-family:Montserrat,system-ui,sans-serif;font-size:42px;font-weight:600;line-height:1.05;margin-top:10px}
 .ppm{color:var(--mut);font-size:15px}
@@ -384,8 +384,8 @@ function ficha(p,f){
   const ph=pics(p), st=estado[p.id], c=checks(p,f);
   $('side').innerHTML=`<div class="ficha">
     <div class="top"><button id="back">← Tots els pisos</button></div>
-    <div class="gal" id="gal">${ph.length?ph.map((u,i)=>`<img src="${esc(u)}" alt="Foto ${i+1}" loading="${i?'lazy':'eager'}" referrerpolicy="no-referrer">`).join(''):`<div class="noph"><div>Encara no hi ha fotos desades.<br><a href="${esc(p.url)}" target="_blank" rel="noopener">Veure les fotos a l'anunci</a></div></div>`}</div>
-    <div class="galnav"><button id="gPrev" aria-label="Foto anterior">‹</button><span class="gcount" id="gCount">${ph.length?'1 / '+ph.length:''}</span><button id="gNext" aria-label="Foto següent">›</button></div>
+    <div class="gwrap"><div class="gal" id="gal">${ph.length?ph.map((u,i)=>`<img src="${esc(u)}" alt="Foto ${i+1}" loading="${i?'lazy':'eager'}" referrerpolicy="no-referrer">`).join(''):`<div class="noph"><div>Encara no hi ha fotos desades.<br><a href="${esc(p.url)}" target="_blank" rel="noopener">Veure les fotos a l'anunci</a></div></div>`}</div>
+    <div class="galnav"><button id="gPrev" aria-label="Foto anterior">‹</button><span class="gcount" id="gCount">${ph.length?'1 / '+ph.length:''}</span><button id="gNext" aria-label="Foto següent">›</button></div></div>
     <section>
       <div class="price" style="margin-top:6px">${esc(eur(p.precio))}</div>
       <h2 class="ftit">${esc(p.titulo)}</h2>
