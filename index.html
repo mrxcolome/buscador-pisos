@@ -33,7 +33,7 @@ header h1{font-size:clamp(28px,4vw,40px)}
 #home{color:inherit;text-decoration:none}
 #sub{display:none!important}header p{margin:4px 0 0;color:var(--mut);font-size:calc(15px*var(--fz,1))}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
-.crit{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;background:none;border:0;color:var(--mut);border-radius:12px;transition:color .15s}.crit:hover{color:var(--ink);background:none}.crit svg{width:28px;height:28px;transition:transform .4s}#bCrit:hover svg{transform:rotate(60deg)}.tools{display:flex;gap:4px}
+.crit{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;background:none;border:0;color:var(--mut);border-radius:12px;transition:color .15s}.crit:hover{color:var(--ink);background:none}.crit svg{width:28px;height:28px;transition:transform .4s}#bCrit:hover svg{transform:rotate(60deg)}.tools{display:flex;gap:4px}#bUser img{width:30px;height:30px;border-radius:50%;display:block}#bUser.on{position:relative}#bUser.on::after{content:'';position:absolute;right:8px;bottom:8px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--page,#fff)}#bUser.err::after{background:#d33}
 header .tools{margin-left:auto}
 @media(max-width:860px){header{flex-wrap:nowrap;align-items:flex-start}header .tools{display:none}#foot .tools{display:flex;margin:0;justify-content:space-around;gap:0;border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}}
 .filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line);font-size:calc(15px*var(--fz,1))}
@@ -131,7 +131,7 @@ textarea#exp{width:100%;height:160px;font:calc(13px*var(--fz,1)) Montserrat,sans
     <h1><a id="home" href="./" title="Tornar a l'inici"><img class="logo lg-l" src="icons/logo-clar.png" alt="" width="128" height="128"><img class="logo lg-d" src="icons/logo.png" alt="" width="128" height="128">Flat-Hunter</a></h1>
     <p id="sub">Selecció en curs · fins a 575.000 € · 120 m², 4 hab., 2 banys</p>
   </div>
-  <div class="tools">
+  <div class="tools"><button id="bUser" class="crit" hidden aria-label="Entrar amb Google per sincronitzar" title="Entrar amb Google per sincronitzar"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
     <button id="bHipo" class="crit" aria-label="Simulador hipotecari" title="Simulador hipotecari"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></button><button id="bCrit" class="crit" aria-label="Criteris de recerca" title="Criteris de recerca"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 </header>
@@ -222,6 +222,7 @@ textarea#exp{width:100%;height:160px;font:calc(13px*var(--fz,1)) Montserrat,sans
 <script src="barris.js"></script>
 <script>document.write('<script src="data.js?v='+Date.now()+'"><\/script>')</script>
 <script src="hipoteca.js"></script>
+<script src="firebase-config.js"></script>
 <script>
 {
 const ZDARK=matchMedia('(prefers-color-scheme: dark)');const ZINK=()=>ZDARK.matches?'#ededed':'#141414',ZBG=()=>ZDARK.matches?'#0e0e0e':'#fff';
@@ -233,7 +234,7 @@ const eur=n=>n.toLocaleString('es-ES')+' €';
 const esNou=p=>p.nou&&(Date.now()-new Date(p.nou+'T00:00:00'))<3*864e5;
 const portalDe=u=>{const h=(u.match(/\/\/(?:www\.)?([^/.]+)/)||[])[1]||'';return({idealista:'idealista',fotocasa:'fotocasa',habitaclia:'habitaclia',yaencontre:'yaencontre'})[h]||h||'el portal'};
 const kfmt=n=>n>=1e6?(n/1e6).toFixed(2).replace('.',',')+' M€':Math.round(n/1000)+'k €';
-const store={get(k,d){try{return JSON.parse(localStorage.getItem('pisos.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pisos.'+k,JSON.stringify(v));return true}catch{toast('No s\'ha pogut desar en aquest navegador');return false}}};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('pisos.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pisos.'+k,JSON.stringify(v));if(k==='estado'||k==='notes')dispatchEvent(new Event('fh:changed'));return true}catch{toast('No s\'ha pogut desar en aquest navegador');return false}}};
 const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)};
 
 // ---------- Callejero real (calles.js) ----------
@@ -586,7 +587,26 @@ $('fTodos').checked=true;$('fDesc').checked=false; // ja no es mostren: sempre e
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==sel){sel=h;render()}});
 drawZone();render();
 setTimeout(()=>{map.invalidateSize();if(zoneLayer&&!sel)map.fitBounds(zoneLayer.getBounds(),{padding:[20,20]})},200);
+
+// Pont amb sync.js (Entrar amb Google): preferits, valoracions i comentaris sincronitzats.
+window.FH={toast,
+  getState:()=>({estado:{...estado},notes:JSON.parse(JSON.stringify(notes))}),
+  applyRemote(d){
+    for(const k of Object.keys(estado))delete estado[k];Object.assign(estado,d.estado||{});
+    for(const k of Object.keys(notes))delete notes[k];Object.assign(notes,d.notes||{});
+    try{localStorage.setItem('pisos.estado',JSON.stringify(estado));localStorage.setItem('pisos.notes',JSON.stringify(notes))}catch{}
+    render();
+    document.querySelectorAll('.heart[data-fav]').forEach(h=>{const on=esFav(h.dataset.fav);h.classList.toggle('on',on);h.setAttribute('aria-pressed',on)});
+    const sec=document.querySelector('.valor[data-vid]');
+    if(sec&&document.activeElement!==$('nTxt')){const t=document.createElement('div');t.innerHTML=valor(sec.dataset.vid);sec.replaceWith(t.firstElementChild)}
+  },
+  setUser(u){const b=$('bUser');b.dataset.ico=b.dataset.ico||b.innerHTML;b.classList.toggle('on',!!u);
+    b.innerHTML=u&&u.foto?`<img src="${esc(u.foto)}" alt="" referrerpolicy="no-referrer">`:b.dataset.ico;
+    const t=u?'Sessió iniciada com a '+u.nom+' (sincronitzat). Clica per tancar-la':'Entrar amb Google per sincronitzar';b.title=t;b.setAttribute('aria-label',t)},
+  syncState(s){$('bUser').classList.toggle('err',s==='err')}
+};
 }
 </script>
+<script type="module" src="sync.js"></script>
 </body>
 </html>
