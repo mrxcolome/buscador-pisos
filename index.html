@@ -324,6 +324,7 @@ function checks(p,f){
   if(f.alto) r.push(['Planta alta',p.planta==null?null:p.planta>=3]);
   if(f.ext) r.push(['Exterior',p.exterior]);
   if(f.ref) r.push(['A reformar',p.reformar]);
+  if((critVig()||{}).terraza){const t=Object.entries(p).filter(([k])=>!/^(fotos|planos|videos|url)$/.test(k)).map(e=>String(e[1])).join(' ');r.push(['Terrassa o balcó',p.terraza??(/terrass|balc[oó]/i.test(t)?true:null)])}
   return r;
 }
 const score=(p,f)=>{const c=checks(p,f);return{ok:c.filter(x=>x[1]===true).length,tot:c.length,all:c.every(x=>x[1]!==false)}};

@@ -7,8 +7,8 @@
 window.BUSQUEDA = {
   actualizado: "2026-12-19",
   // criterios: els fa servir la recerca diària. Es canvien des de «Criteris de recerca» a la web.
-  criterios: { precioMax: 575000, m2Min: 120, hab: 4, banos: 2, plantaMin: 3, estado: "reformar", ascensor: true, exterior: true, terraza: false, parking: false,
-    portales: ["idealista", "fotocasa", "habitaclia", "yaencontre"], zona: [[41.40606,2.13356],[41.40647,2.13806],[41.40665,2.14553],[41.40598,2.14846],[41.40562,2.14994],[41.40189,2.15254],[41.39663,2.15904],[41.38959,2.13357],[41.39144,2.1315],[41.39696,2.1281],[41.40315,2.12796]], notas: "" }
+  criterios: { precioMax: 575000, m2Min: 120, hab: 4, banos: 2, plantaMin: 3, estado: "reformar", ascensor: true, exterior: false, terraza: true, parking: false,
+    portales: ["idealista", "fotocasa", "habitaclia", "yaencontre"], zona: [[41.40134,2.16504],[41.39819,2.15813],[41.40186,2.15405],[41.40624,2.15015],[41.41019,2.14607],[41.41409,2.13736],[41.41087,2.12698],[41.40476,2.11856],[41.39664,2.11316],[41.38525,2.11127],[41.38985,2.132],[41.38905,2.13891],[41.38618,2.1435],[41.38802,2.15041],[41.3875,2.15444],[41.38702,2.15676],[41.39262,2.16444],[41.39742,2.17024]], notas: "" }
 };
 window.PISOS = [
   {
