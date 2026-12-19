@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Buscador de pisos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pisos">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="Cercador de pisos en venda a Barcelona amb un plànol on cada pis apareix com una etiqueta de preu clicable que obre la seva fitxa amb fotos, característiques, preu per metre i explicació. Permet dibuixar una zona al plànol, filtrar per preu, metres, habitacions i requisits, marcar preferits i afegir pisos propis.">
 <link rel="stylesheet" href="leaflet.css">
 <style>
@@ -482,6 +491,7 @@ $('cZDef').onclick=()=>{cStop();critZona=null;zonaTxt(true)};
 $('dCrit').addEventListener('close',()=>{cStop();zone=critVig().zona||defaultZone();drawZone();render()});
 {const foot=document.createElement('footer');foot.id='foot';document.body.appendChild(foot);const tools=document.querySelector('header .tools'),hdr=tools.parentNode,mq=matchMedia('(max-width:860px)');
  const place=()=>{(mq.matches?foot:hdr).appendChild(tools)};place();mq.addEventListener('change',place);}
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 $('bHipo').onclick=()=>window.obrirHipoteca();
 $('bCrit').onclick=()=>{omplirCrit(critVig());$('dCrit').showModal();setTimeout(()=>{miniMap();cShow(true)},30)};
 function omplirCrit(c){
