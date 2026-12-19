@@ -90,6 +90,7 @@ aside{border-left:1px solid var(--line);overflow-y:auto}
 .meta{color:var(--mut);font-size:13px;margin-top:12px}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);max-width:760px;width:calc(100% - 24px);padding:20px}
 #cMap{height:340px;border-radius:8px;border:1px solid var(--line);background:var(--map);margin-bottom:8px}#cMap.drawing{cursor:crosshair}
+.dx{position:sticky;top:0;float:right;z-index:5;width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--bg);color:var(--mut);margin:-6px -6px 0 8px}.dx:hover{color:var(--ink);background:var(--card)}
 dialog::backdrop{background:#0008}
 dialog form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 dialog label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
@@ -157,6 +158,7 @@ textarea#exp{width:100%;height:160px;font:13px Montserrat,sans-serif}
 </dialog>
 
 <dialog id="dCrit">
+  <button type="button" class="dx" id="cX" aria-label="Tancar" title="Tancar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2 style="font-size:28px;margin-bottom:6px">Criteris de recerca</h2>
   <p style="color:var(--mut);margin-top:0;font-size:15px">El que busquen les recerques diàries de les 8:35. Si ho canvies, prem «Desar»: s'obrirà GitHub amb el canvi preparat i només hauràs de prémer <b>Submit new issue</b>. A partir de la recerca següent es faran servir aquests valors.</p>
   <form id="critForm" method="dialog">
@@ -465,6 +467,7 @@ function omplirCrit(c){
   document.querySelectorAll('input[name=cPor]').forEach(x=>x.checked=c.portales.includes(x.value));critZona=c.zona||null;zonaTxt();$('cNot').value=c.notas||'';
   $('cInfo').textContent=pendOk()?'Tens un canvi desat el '+store.get('critPendFecha','')+' que s\'aplicarà a la propera recerca diària.':'Vigents des del '+window.BUSQUEDA.actualizado.split('-').reverse().join('/')+'.';}
 $('cCancel').onclick=()=>$('dCrit').close();
+$('cX').onclick=()=>$('dCrit').close();
 $('cCopy').onclick=async()=>{const t='Canvia els criteris de recerca del cercador a:\n'+critTxt(critFromForm());try{await navigator.clipboard.writeText(t);toast('Copiat: enganxa-ho al xat de Claude')}catch{toast('No s\'ha pogut copiar')}};
 $('critForm').onsubmit=e=>{e.preventDefault();const c=critFromForm();if(!c.portales.length){toast('Marca almenys un portal');return}
   const body='Criteris nous per a les recerques diàries:\n\n'+critTxt(c)+'\n\n```json\n'+JSON.stringify(c)+'\n```\n';
