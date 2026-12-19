@@ -316,7 +316,7 @@ function render(){
   const marge=p=>!!p.fora||p.precio<=f.precio*1.1&&p.m2>=f.m2*0.9&&p.hab>=f.hab*0.9&&p.banos>=f.ban*0.9;
   const vis=all().filter(marge);
   const rows=vis.map(p=>({p,s:score(p,f)})).filter(({p,s})=>(showAll||s.all)&&(showDesc||estado[p.id]!=='desc'))
-    .sort((a,b)=>(b.s.all-a.s.all)||(b.s.ok/b.s.tot-a.s.ok/a.s.tot)||(a.p.precio-b.p.precio));
+    .sort((a,b)=>(!!a.p.fora-!!b.p.fora)||(b.s.all-a.s.all)||(b.s.ok/b.s.tot-a.s.ok/a.s.tot)||(a.p.precio-b.p.precio));
   rows.forEach(({p,s})=>{
     if(p.approx) L.circle([p.lat,p.lon],{radius:110,color:ZINK(),weight:1,dashArray:'4 4',fillOpacity:.04,interactive:false}).addTo(layer);
     const cls=['pill',p.fora?'pfora':'',s.all?'match':'',estado[p.id]==='fav'?'fav':'',sel===p.id?'sel':''].join(' ');
@@ -324,7 +324,7 @@ function render(){
       .on('click',()=>open(p.id)).addTo(layer);
   });
   const n=rows.filter(r=>r.s.all).length;
-  $('sub').textContent=`Selecció a ${window.BUSQUEDA.actualizado.split('-').reverse().join('/')} · ${vis.length} pisos dins del marge del 10% · ${n} compleixen tots els criteris`;
+  $('sub').textContent=`Selecció a ${window.BUSQUEDA.actualizado.split('-').reverse().join('/')} · ${vis.filter(p=>!p.fora).length} pisos dins del marge del 10%${vis.some(p=>p.fora)?` · ${vis.filter(p=>p.fora).length} fora de criteri`:''} · ${n} compleixen tots els criteris`;
   if(sel&&all().some(p=>p.id===sel)) ficha(all().find(p=>p.id===sel),f); else lista(rows);
 }
 function lista(rows){
