@@ -281,7 +281,7 @@ const places=[
   {n:'Turó Parc',c:[41.3946,2.1407],park:1},{n:'Mercat de Galvany',c:[41.3974,2.1431]},{n:'Pl. Adrià',c:[41.4013,2.1392],park:1}
 ];
 places.forEach(p=>{
-  if(!p.park)L.circleMarker(p.c,{radius:6,color:ZINK(),weight:2,fillColor:ZBG(),fillOpacity:1,interactive:false}).addTo(map);
+  if(!p.park)return;
   L.tooltip({permanent:true,direction:'bottom',offset:[0,8],className:'lbl place',pane:'lbl'}).setLatLng(p.c).setContent(p.n).addTo(map);
 });
 // ---------- Preu del m² per barri (opcional, tot Barcelona) ----------
