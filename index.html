@@ -54,7 +54,7 @@ aside{border-left:1px solid var(--line);overflow-y:auto}
 .nou{font-style:normal;background:#ee7a12;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700;letter-spacing:.04em;margin-right:6px;vertical-align:2px}
 .pill.match{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .pill.fav{border-color:var(--ink);box-shadow:0 0 0 3px #8888}
-.pill.off{opacity:.45}
+.pill.off{opacity:.45}.pill.hl{background:var(--acc);color:var(--onacc);border-color:var(--acc);transform:translate(-50%,-50%) scale(1.15);box-shadow:0 4px 12px #0004}.pill.hl .nou{background:#fff;color:#d96a08}.row.hl{background:var(--card)}@media(max-width:860px){.row .addr{display:none}}
 .pill.sel{background:var(--ink);color:var(--bg)}
 .lbl{background:none;border:0;box-shadow:none;color:var(--mut);font:600 12px Montserrat,sans-serif;white-space:nowrap}
 .lbl.place{color:var(--ink);font-size:13px}
@@ -340,16 +340,19 @@ function render(){
   const vis=all().filter(marge);
   const rows=vis.map(p=>({p,s:score(p,f)})).filter(({p,s})=>(showAll||s.all)&&(showDesc||estado[p.id]!=='desc'))
     .sort((a,b)=>(!!a.p.fora-!!b.p.fora)||String(dataOrd(b.p)).localeCompare(String(dataOrd(a.p)))||(a.p.precio-b.p.precio));
-  rows.forEach(({p,s})=>{
+  MK={};rows.forEach(({p,s})=>{
     if(p.approx) L.circle([p.lat,p.lon],{radius:110,color:ZINK(),weight:1,dashArray:'4 4',fillOpacity:.04,interactive:false}).addTo(layer);
     const cls=['pill',p.fora?'pfora':'',s.all?'match':'',estado[p.id]==='fav'?'fav':'',sel===p.id?'sel':''].join(' ');
     L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:`<span class="${cls}">${esNou(p)?'<i class="nou">NOU</i>':''}${esc(kfmt(p.precio))}</span>`,iconSize:null}),keyboard:true,title:p.titulo,zIndexOffset:sel===p.id?1000:s.all?500:0})
-      .on('click',()=>open(p.id)).addTo(layer);
+      .on('click',()=>open(p.id)).on('mouseover',()=>hl(p.id,1)).on('mouseout',()=>hl(p.id,0)).addTo(layer);
+    MK[p.id]=layer.getLayers().at(-1);
   });
   const n=rows.filter(r=>r.s.all).length;
   $('sub').textContent=`Selecció a ${window.BUSQUEDA.actualizado.split('-').reverse().join('/')} · ${vis.filter(p=>!p.fora).length} pisos${vis.some(p=>p.fora)?` · ${vis.filter(p=>p.fora).length} fora de criteri`:''} · ${n} compleixen tots els criteris`;
   if(sel&&all().some(p=>p.id===sel)) ficha(all().find(p=>p.id===sel),f); else lista(rows);
 }
+let MK={};
+function hl(id,on){const m=MK[id];if(m){const el=m.getElement()?.querySelector('.pill');if(el)el.classList.toggle('hl',!!on);m.setZIndexOffset(on?3000:(el&&el.classList.contains('sel')?1000:0))}const r=document.querySelector('.row[data-id="'+CSS.escape(id)+'"]');if(r)r.classList.toggle('hl',!!on)}
 function lista(rows){
   const f=F();
   $('side').innerHTML=`<div class="list">${rows.length?'':'<p class="empty">Cap pis amb aquests filtres.</p>'}${rows.map(({p,s})=>{
@@ -358,10 +361,10 @@ function lista(rows){
       <span class="thumb" style="${ph?`background-image:url('${esc(ph)}')`:''}">${ph?'':'Sense foto'}</span>
       <span>${esNou(p)?'<i class="nou">NOU</i>':''}<b>${esc(eur(p.precio))}</b>${p.fora?'<i class="fora">FORA DE CRITERI</i>':''}${estado[p.id]==='fav'?' ★':''}
       <small>${esc(p.m2)} m² · ${esc(p.hab)} hab. · ${esc(p.banos)} banys · ${p.planta!=null?esc(p.planta)+'a':'planta ?'}</small>
-      <small>${esc(p.zona)}</small>
+      <small class="addr">${esc(p.zona)}</small>
       <span class="score">Compleix <i>${s.ok} de ${s.tot}</i> requisits</span>${dataAnunci(p)?`<span class="pdate">${dataAnunci(p)}</span>`:''}</span></button>`}).join('')}
     </div>`;
-  $('side').querySelectorAll('.row').forEach(b=>b.onclick=()=>open(b.dataset.id));
+  $('side').querySelectorAll('.row').forEach(b=>{b.onclick=()=>open(b.dataset.id);b.onmouseenter=()=>hl(b.dataset.id,1);b.onmouseleave=()=>hl(b.dataset.id,0)});
 }
 function open(id){sel=id;try{history.replaceState(null,'','#'+id)}catch{}const p=all().find(x=>x.id===id);if(p)map.panTo([p.lat,p.lon]);render();$('side').scrollTop=0;if(innerWidth<=860)$('side').scrollIntoView({behavior:'smooth'});else{const t=$('side').getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight;if(scrollY>t)scrollTo({top:t})}}
 function close(){sel=null;try{history.replaceState(null,'',location.pathname+location.search)}catch{}render()}
