@@ -19,17 +19,17 @@ let fails=0;const eq=(n,a,b)=>{const o=JSON.stringify(a)===JSON.stringify(b);if(
 
   // 0. Sense sessió (mode de proves)
   let s=await ses('0 sense sessió',{ss:{'pisos.skipLogin':'1'}});
-  const base=await s.rows();eq('files',[base,await s.foras()],[15,3]);eq('sense pantalla d\'entrada',await s.splash(),false);await s.end();
+  const base=await s.rows();eq('files',[base,await s.foras()],[17,3]);eq('sense pantalla d\'entrada',await s.splash(),false);await s.end();
 
   // 1. Xavi amb les regles antigues (abans d'enganxar les noves): tot com abans
   s=await ses('1 Xavi, regles antigues',{ls:{__user:X,__rules:'old','pisos.syncUid':'ux',__db:{'users/ux':{estado:{'id-113156276':'fav'},notes:{}}}}});
-  eq('files',[await s.rows(),await s.foras()],[15,3]);eq('favorit del núvol',await s.pg.locator('.row .heart.on').count(),1);
+  eq('files',[await s.rows(),await s.foras()],[17,3]);eq('favorit del núvol',await s.pg.locator('.row .heart.on').count(),1);
   await s.pg.click('#bCrit');await s.pg.waitForTimeout(300);await s.pg.fill('#cPre','560000');await s.pg.click('#critForm button[type=submit]');await s.pg.waitForTimeout(300);
   eq('avís de desat local',await s.pg.locator('#toast').textContent(),'Criteris desats només en aquest dispositiu');eq('cap document de cerca',Object.keys(await s.db()),['users/ux']);await s.end();
 
   // 2. Xavi amb les regles noves: migració dels criteris i invitacions
   s=await ses('2 Xavi, regles noves',{ls:{__user:X,'pisos.syncUid':'ux',__db:{'users/ux':{estado:{},notes:{}}}}});
-  let d=await s.db();eq('files',[await s.rows(),await s.foras()],[15,3]);
+  let d=await s.db();eq('files',[await s.rows(),await s.foras()],[17,3]);
   eq('cerca migrada amb admin',[!!d['cerques/ux'],d['cerques/ux']&&d['cerques/ux'].admin,d['cerques/ux']&&JSON.parse(d['cerques/ux'].json).precioMax],[true,true,575000]);
   eq('zona de 18 punts',JSON.parse(d['cerques/ux'].json).zona.length,18);
   await s.pg.click('#bUser');await s.pg.waitForTimeout(200);eq('secció de convidats visible',await s.pg.locator('#uAdm').isVisible(),true);
@@ -37,8 +37,8 @@ let fails=0;const eq=(n,a,b)=>{const o=JSON.stringify(a)===JSON.stringify(b);if(
   d=await s.db();eq('convidat desat',d['config/acces'].emails,['b@example.com']);await s.shot('compte-escriptori');
   await s.pg.click('#uX');await s.pg.click('#bCrit');await s.pg.waitForTimeout(400);await s.shot('criteris-escriptori');
   await s.pg.fill('#cPre','600000');await s.pg.click('#critForm button[type=submit]');await s.pg.waitForTimeout(400);
-  d=await s.db();eq('criteris al núvol',JSON.parse(d['cerques/ux'].json).precioMax,600000);eq('més pisos amb 600.000',await s.rows(),16);
-  await s.pg.reload();await s.pg.waitForTimeout(900);eq('es mantenen en recarregar',await s.rows(),16);
+  d=await s.db();eq('criteris al núvol',JSON.parse(d['cerques/ux'].json).precioMax,600000);eq('pisos amb 600.000',await s.rows(),17);
+  await s.pg.reload();await s.pg.waitForTimeout(900);eq('es mantenen en recarregar',await s.rows(),17);
   const dbX=await s.db();await s.end();
 
   // 3. Berta (convidada), primer cop: benvinguda amb tot buit, sense «fora de criteri», criteris propis
@@ -83,7 +83,7 @@ let fails=0;const eq=(n,a,b)=>{const o=JSON.stringify(a)===JSON.stringify(b);if(
 
   // 6. Xavi en un dispositiu nou amb dades locals: s'ajunten amb el núvol
   s=await ses('6 Xavi, dispositiu nou',{ls:{__user:X,__db:dbB,'pisos.estado':{'id-111469805':'fav'}}});
-  d=await s.db();eq('favorit local pujat',d['users/ux'].estado,{'id-111469805':'fav'});eq('criteris del núvol',[await s.rows(),await s.foras()],[16,3]);const db6=await s.db();await s.end();
+  d=await s.db();eq('favorit local pujat',d['users/ux'].estado,{'id-111469805':'fav'});eq('criteris del núvol',[await s.rows(),await s.foras()],[17,3]);const db6=await s.db();await s.end();
 
   // 10. Compte compartit: en Xavi comparteix el seu compte amb la Núria
   s=await ses('10 Xavi comparteix el compte',{ls:{__user:X,__db:db6,'pisos.syncUid':'ux'}});
@@ -94,7 +94,7 @@ let fails=0;const eq=(n,a,b)=>{const o=JSON.stringify(a)===JSON.stringify(b);if(
 
   // 11. La Núria entra amb el seu Google: veu i canvia el mateix que en Xavi
   s=await ses('11 Núria, compte compartit',{ls:{__user:N,__db:db10}});
-  eq('veu el mateix que en Xavi',[await s.rows(),await s.foras(),await s.pg.locator('.row .heart.on').count(),await s.pg.locator('#dCrit').isVisible(),await s.splash()],[16,3,1,false,false]);
+  eq('veu el mateix que en Xavi',[await s.rows(),await s.foras(),await s.pg.locator('.row .heart.on').count(),await s.pg.locator('#dCrit').isVisible(),await s.splash()],[17,3,1,false,false]);
   await s.pg.locator('.row[data-id="id-112795926"] .heart').click();await s.pg.waitForTimeout(1200);
   d=await s.db();eq('el seu preferit va al compte d\'en Xavi',[d['users/ux'].estado,d['users/ux'].compartit,Object.keys(d).filter(k=>k==='users/un'||k==='cerques/un')],[{'id-111469805':'fav','id-112795926':'fav'},['nuria@example.com'],[]]);
   await s.pg.click('#bCrit');await s.pg.waitForTimeout(400);eq('criteris d\'en Xavi al formulari',[await s.pg.inputValue('#cPre'),await s.pg.locator('#cZonaTxt').textContent()],['600000','Zona dibuixada (18 punts).']);
@@ -128,7 +128,7 @@ let fails=0;const eq=(n,a,b)=>{const o=JSON.stringify(a)===JSON.stringify(b);if(
   await s.pg.click('#bUser');await s.pg.waitForTimeout(200);eq('sense panell, però pot compartir el seu compte',[await s.pg.locator('#uStats').isVisible(),await s.pg.locator('#uComp').isVisible()],[false,true]);await s.end();
   // amb les regles d'abans dels comptes compartits, tot continua funcionant
   s=await ses('15 regles sense compartits',{ls:{__user:X,__db:db12,__rules:'v1','pisos.syncUid':'ux'}});
-  eq('funciona igual',[await s.rows(),await s.foras()],[15,3]);await s.end();
+  eq('funciona igual',[await s.rows(),await s.foras()],[17,3]);await s.end();
 
   // 7. Aspecte: fosc i mòbil
   s=await ses('7 fosc',{ls:{__user:X,__db:dbB,'pisos.syncUid':'ux'},opts:{colorScheme:'dark'}});await s.pg.click('#bUser');await s.pg.waitForTimeout(300);await s.shot('compte-fosc');await s.end();
