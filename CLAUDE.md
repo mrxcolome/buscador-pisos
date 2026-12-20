@@ -87,6 +87,9 @@ Eina personal d'en Xavi (GitHub `mrxcolome`) per buscar pis a Barcelona. És una
   - Xecs verds i vermells.
   - Estrelles i comentaris sense títol ni fons, alineats amb el marge.
   - Botons d'acció tots iguals: contorn taronja i píndola.
+  - Botó «Descartar» / «Recuperar el pis» al costat dels altres botons d'acció. Un pis descartat (`estado[id]='desc'`) no s'amaga: es veu apagat (opacitat i foto en gris) a la llista i al mapa, amb l'etiqueta «DESCARTAT». Preferit i descartat són excloents.
+- Ordre de la llista, sempre: preferits, nous, la resta, «FORA DE CRITERI» i, al final, els descartats. Dins de cada grup, per data i després per preu.
+- El preu i les etiquetes («NOU», «DESCARTAT», «FORA DE CRITERI») van en una línia flexible (`.rp` a la llista, `.fpr` a la fitxa): si no hi caben, salta l'etiqueta sencera, mai el «€».
 - El mapa principal és només de consulta. La zona es dibuixa a «Criteris de recerca», amb el mapa a pantalla completa i noms de carrer.
 - Capa «€/m² per barri»: amaga els pisos i manté el zoom. Les etiquetes són negres i sense halo.
 
