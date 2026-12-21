@@ -5,7 +5,7 @@
 // fora: motiu pel qual el pis és fora de criteri (Xavi l'ha volgut veure igualment); es mostra encara que surti del marge.
 // approx: true = l'anunci no dona el carrer; el cercle marca la zona probable.
 window.BUSQUEDA = {
-  actualizado: "2026-12-20",
+  actualizado: "2026-12-21",
   // criterios: els fa servir la recerca diària. Es canvien des de «Criteris de recerca» a la web.
   criterios: { precioMax: 575000, m2Min: 120, hab: 4, banos: 2, plantaMin: 3, estado: "reformar", ascensor: true, exterior: false, terraza: true, parking: false,
     portales: ["idealista", "fotocasa", "habitaclia", "yaencontre"], zona: [[41.40134,2.16504],[41.39819,2.15813],[41.40186,2.15405],[41.40624,2.15015],[41.41019,2.14607],[41.41409,2.13736],[41.41087,2.12698],[41.40476,2.11856],[41.39664,2.11316],[41.38525,2.11127],[41.38985,2.132],[41.38905,2.13891],[41.38618,2.1435],[41.38802,2.15041],[41.3875,2.15444],[41.38702,2.15676],[41.39262,2.16444],[41.39742,2.17024]], notas: "" }
@@ -82,7 +82,7 @@ window.PISOS = [
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/eb/3c/48/1499749391.jpg",
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/31/65/0e/1499749390.jpg"
     ],
-    "visto": "2026-12-20",
+    "visto": "2026-12-21",
     "nou": "2026-12-19"
   },
   {
@@ -149,7 +149,7 @@ window.PISOS = [
     "planos": [
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/86/1e/54/1482382840.jpg"
     ],
-    "visto": "2026-12-20",
+    "visto": "2026-12-21",
     "nou": "2026-12-19"
   },
   {
@@ -220,7 +220,7 @@ window.PISOS = [
     "planos": [
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/1e/87/89/1488579970.jpg"
     ],
-    "visto": "2026-12-20",
+    "visto": "2026-12-21",
     "nou": "2026-12-19"
   },
   {
@@ -273,7 +273,7 @@ window.PISOS = [
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/0c/0b/5f/1481969709.jpg"
     ],
     "planos": [],
-    "visto": "2026-12-20",
+    "visto": "2026-12-21",
     "nou": "2026-12-19"
   },
   {
@@ -342,7 +342,7 @@ window.PISOS = [
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/1e/20/ca/1384384096.jpg"
     ],
     "planos": [],
-    "visto": "2026-12-20",
+    "visto": "2026-12-21",
     "nou": "2026-12-19"
   },
   {
@@ -382,7 +382,7 @@ window.PISOS = [
     "planos": [
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/28/19/b2/1460548583.jpg"
     ],
-    "visto": "2026-12-20",
+    "visto": "2026-12-21",
     "nou": "2026-12-19"
   },
   {
@@ -439,7 +439,7 @@ window.PISOS = [
     "portal": "yaencontre · fotocasa · habitaclia",
     "agencia": "Carolina Martí (ref. CM1581)",
     "url": "https://www.yaencontre.com/venta/piso/inmueble-59915-100443050",
-    "visto": "2026-12-20",
+    "visto": "2026-12-21",
     "actualitzat": "2026-11-20",
     "extras": [
       "3 banys",
@@ -514,7 +514,7 @@ window.PISOS = [
     "portal": "yaencontre · fotocasa · habitaclia",
     "agencia": "Carolina Martí (ref. CM1714)",
     "url": "https://www.yaencontre.com/venta/piso/inmueble-59915-113177081",
-    "visto": "2026-12-20",
+    "visto": "2026-12-21",
     "actualitzat": "2026-12-10",
     "extras": [
       "Plaça de pàrquing a la finca",
@@ -590,7 +590,7 @@ window.PISOS = [
     "portal": "fotocasa · habitaclia",
     "agencia": "A-House (ref. 02079BR)",
     "url": "https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-calefaccion-trastero-ascensor/191473041/d",
-    "visto": "2026-12-20",
+    "visto": "2026-12-21",
     "publicat": "2026-11-23",
     "extras": [
       "Doble orientació est-oest",
@@ -668,7 +668,7 @@ window.PISOS = [
     "portal": "yaencontre · fotocasa · habitaclia",
     "agencia": "A-House (ref. 02082BDR)",
     "url": "https://www.yaencontre.com/venta/piso/inmueble-63305-113177259",
-    "visto": "2026-12-20",
+    "visto": "2026-12-21",
     "publicat": "2026-11-23",
     "extras": [
       "Terrassa gran",
@@ -790,7 +790,7 @@ window.PISOS = [
     "portal": "yaencontre · fotocasa · habitaclia",
     "agencia": "All4Flat (ref. 003657)",
     "url": "https://www.yaencontre.com/venta/piso/inmueble-51565-111548565",
-    "visto": "2026-12-20",
+    "visto": "2026-12-21",
     "publicat": "2026-05-22",
     "extras": [
       "Balcó",
@@ -859,7 +859,7 @@ window.PISOS = [
     "portal": "idealista",
     "agencia": "BOMMAIN (ref. BM-516V)",
     "url": "https://www.idealista.com/inmueble/112685904/",
-    "visto": "2026-12-20",
+    "visto": "2026-12-21",
     "extras": [
       "Aire condicionat",
       "Calefacció de gas natural",
@@ -934,7 +934,7 @@ window.PISOS = [
     "portal": "idealista",
     "agencia": "AB Asesor Inmobiliario (ref. 25/26)",
     "url": "https://www.idealista.com/inmueble/113031553/",
-    "visto": "2026-12-20",
+    "visto": "2026-12-21",
     "extras": [
       "Terrassa",
       "Dos ascensors",
@@ -957,62 +957,6 @@ window.PISOS = [
         "url": "https://st3v.idealista.com/e0/d3/a4/hd_1498042463.mp4"
       }
     ]
-  },
-  {
-    "id": "id-113272989",
-    "fotos": [
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/3e/d4/ae/1499343388.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/b8/e2/bf/1499343553.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/0a/1e/b5/1499343649.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/bc/7c/23/1499343638.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/bc/93/26/1499343371.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/6c/dc/93/1499343645.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/bd/82/78/1499343396.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/cc/1c/b3/1499343609.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/50/d8/01/1499343631.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/f2/5f/7d/1499343563.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/a3/fa/e9/1499343489.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/2d/f1/84/1499343339.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/7a/3c/0e/1499343387.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/38/b5/3c/1499343342.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/20/27/91/1499343508.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/c8/55/01/1499343646.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/87/b7/94/1499343501.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/38/26/a8/1499343492.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/80/97/07/1499343650.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/a2/45/d3/1499343484.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/48/fa/de/1499343498.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/54/ae/9b/1501280274.jpg"
-    ],
-    "planos": [],
-    "titulo": "Pau Alsina, 5 habitacions amb pàrquing",
-    "precio": 595000,
-    "m2": 141,
-    "hab": 5,
-    "banos": 2,
-    "planta": 3,
-    "exterior": true,
-    "ascensor": true,
-    "reformar": true,
-    "zona": "Carrer de Pau Alsina, 131, la Salut (Gràcia)",
-    "lat": 41.4120217,
-    "lon": 2.1601656,
-    "approx": false,
-    "portal": "idealista",
-    "agencia": "Particular",
-    "url": "https://www.idealista.com/inmueble/113272989/",
-    "visto": "2026-12-20",
-    "extras": [
-      "Balcó",
-      "Pàrquing inclòs (un 2n per 12.000 €)",
-      "Armaris encastats",
-      "Aire condicionat",
-      "Orientació sud-est"
-    ],
-    "descripcion": "Pis ampli d'un particular a la Salut (Gràcia): 5 habitacions, 2 banys complets i balcó. Plaça d'aparcament inclosa al preu, i una segona disponible per 12.000 € més. La fitxa diu 141 m² construïts, però el text parla de 120 m². Per reformar.",
-    "nota": "Molt bé de preu i m², 3a planta i per reformar, però queda fora de la zona (a la Salut, uns 700 m al nord-est). Compte: el text de l'anunci parla de 120 m².",
-    "fora": "Fora de la zona: la Salut (Gràcia), uns 700 m més enllà del límit.",
-    "videos": []
   },
   {
     "id": "id-111998510",
@@ -1064,7 +1008,7 @@ window.PISOS = [
     "portal": "idealista",
     "agencia": "JFont Gestió de Patrimoni (ref. 2742)",
     "url": "https://www.idealista.com/inmueble/111998510/",
-    "visto": "2026-12-20",
+    "visto": "2026-12-21",
     "extras": [
       "Balcó",
       "Pàrquing gran inclòs",
@@ -1137,7 +1081,7 @@ window.PISOS = [
       "https://media.yaencontre.com/img/photo/w1024/55761/55761-55269374-1442944865.jpg"
     ],
     "videos": [],
-    "visto": "2026-12-20",
+    "visto": "2026-12-21",
     "nou": "2026-12-20"
   },
   {
@@ -1214,7 +1158,7 @@ window.PISOS = [
     ],
     "planos": [],
     "videos": [],
-    "visto": "2026-12-20",
+    "visto": "2026-12-21",
     "nou": "2026-12-20"
   }
 ];
