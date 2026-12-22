@@ -5,86 +5,12 @@
 // fora: motiu pel qual el pis és fora de criteri (Xavi l'ha volgut veure igualment); es mostra encara que surti del marge.
 // approx: true = l'anunci no dona el carrer; el cercle marca la zona probable.
 window.BUSQUEDA = {
-  actualizado: "2026-12-21",
+  actualizado: "2026-12-22",
   // criterios: els fa servir la recerca diària. Es canvien des de «Criteris de recerca» a la web.
   criterios: { precioMax: 575000, m2Min: 120, hab: 4, banos: 2, plantaMin: 3, estado: "reformar", ascensor: true, exterior: false, terraza: true, parking: false,
     portales: ["idealista", "fotocasa", "habitaclia", "yaencontre"], zona: [[41.40134,2.16504],[41.39819,2.15813],[41.40186,2.15405],[41.40624,2.15015],[41.41019,2.14607],[41.41409,2.13736],[41.41087,2.12698],[41.40476,2.11856],[41.39664,2.11316],[41.38525,2.11127],[41.38985,2.132],[41.38905,2.13891],[41.38618,2.1435],[41.38802,2.15041],[41.3875,2.15444],[41.38702,2.15676],[41.39262,2.16444],[41.39742,2.17024]], notas: "" }
 };
 window.PISOS = [
-  {
-    "id": "id-113156276",
-    "titulo": "Pg. Sant Gervasi, 6a planta amb balcó i pàrquing",
-    "precio": 550000,
-    "m2": 113,
-    "hab": 4,
-    "banos": 2,
-    "planta": 6,
-    "exterior": true,
-    "ascensor": true,
-    "reformar": false,
-    "terraza": true,
-    "zona": "Passeig de Sant Gervasi (Putxet i el Farró)",
-    "lat": 41.4137085,
-    "lon": 2.137661,
-    "approx": true,
-    "portal": "idealista",
-    "agencia": "Barnaquatre (ref. sgervasi7261)",
-    "url": "https://www.idealista.com/inmueble/113156276/",
-    "publicat": "2026-11-24",
-    "extras": [
-      "Balcó ampli amb vistes",
-      "Pàrquing inclòs (c. Craywinckel 3)",
-      "Porteria",
-      "Cuina independent",
-      "Galeria"
-    ],
-    "descripcion": "4 habitacions (2 dobles i 2 individuals) i 2 banys complets. Saló-menjador exterior amb sortida a un balcó amb vistes panoràmiques, cuina independent i galeria. Parquet, alumini amb doble vidre i calefacció. Inclou una plaça de pàrquing a 200 m. Finca amb ascensor i porteria. FGC Av. Tibidabo a prop.",
-    "nota": "Dins de preu (550.000 €), 6a planta, ascensor i balcó. Falla en dues coses: 113 m² (menys de 120) i és en bon estat, no per reformar. També és a fotocasa i yaencontre.",
-    "videos": [
-      {
-        "tipus": "tour",
-        "url": "https://my.matterport.com/show/?m=emuAQ6tCUrx"
-      }
-    ],
-    "fotos": [
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/9e/f4/91/1499749359.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/d4/8d/fb/1499749264.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/95/69/23/1499749360.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/6c/45/43/1499749361.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/b5/41/2e/1499749362.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/5c/45/b6/1499749368.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/df/59/02/1499749369.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/9e/5b/cd/1499749371.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/90/79/a8/1499749363.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/aa/a6/81/1499749372.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/e7/e6/85/1499749364.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/e8/bd/41/1499749373.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/18/ce/62/1499749375.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/e6/96/1e/1499749374.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/bf/d5/0b/1499749376.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/66/98/94/1499749385.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/34/4d/58/1499749377.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/5b/c4/c3/1499749378.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/35/ec/ab/1499749386.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/7b/2d/f4/1499749379.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/28/9c/c8/1499749380.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/99/13/99/1499749381.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/bb/40/ab/1499749387.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/9c/65/4e/1499749388.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/02/28/57/1499749382.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/b6/8f/2c/1499749389.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/5e/88/b6/1499749395.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/5b/6f/dd/1499749405.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/34/63/58/1499749396.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/99/b0/30/1501305397.jpg"
-    ],
-    "planos": [
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/eb/3c/48/1499749391.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/31/65/0e/1499749390.jpg"
-    ],
-    "visto": "2026-12-21",
-    "nou": "2026-12-19"
-  },
   {
     "id": "id-112795926",
     "titulo": "Rosselló / Pg. Sant Joan, 3a planta per reformar",
@@ -149,7 +75,7 @@ window.PISOS = [
     "planos": [
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/86/1e/54/1482382840.jpg"
     ],
-    "visto": "2026-12-21",
+    "visto": "2026-12-22",
     "nou": "2026-12-19"
   },
   {
@@ -220,7 +146,7 @@ window.PISOS = [
     "planos": [
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/1e/87/89/1488579970.jpg"
     ],
-    "visto": "2026-12-21",
+    "visto": "2026-12-22",
     "nou": "2026-12-19"
   },
   {
@@ -273,7 +199,7 @@ window.PISOS = [
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/0c/0b/5f/1481969709.jpg"
     ],
     "planos": [],
-    "visto": "2026-12-21",
+    "visto": "2026-12-22",
     "nou": "2026-12-19"
   },
   {
@@ -342,7 +268,7 @@ window.PISOS = [
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/1e/20/ca/1384384096.jpg"
     ],
     "planos": [],
-    "visto": "2026-12-21",
+    "visto": "2026-12-22",
     "nou": "2026-12-19"
   },
   {
@@ -382,7 +308,7 @@ window.PISOS = [
     "planos": [
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/28/19/b2/1460548583.jpg"
     ],
-    "visto": "2026-12-21",
+    "visto": "2026-12-22",
     "nou": "2026-12-19"
   },
   {
@@ -439,7 +365,7 @@ window.PISOS = [
     "portal": "yaencontre · fotocasa · habitaclia",
     "agencia": "Carolina Martí (ref. CM1581)",
     "url": "https://www.yaencontre.com/venta/piso/inmueble-59915-100443050",
-    "visto": "2026-12-21",
+    "visto": "2026-12-22",
     "actualitzat": "2026-11-20",
     "extras": [
       "3 banys",
@@ -514,7 +440,7 @@ window.PISOS = [
     "portal": "yaencontre · fotocasa · habitaclia",
     "agencia": "Carolina Martí (ref. CM1714)",
     "url": "https://www.yaencontre.com/venta/piso/inmueble-59915-113177081",
-    "visto": "2026-12-21",
+    "visto": "2026-12-22",
     "actualitzat": "2026-12-10",
     "extras": [
       "Plaça de pàrquing a la finca",
@@ -590,7 +516,7 @@ window.PISOS = [
     "portal": "fotocasa · habitaclia",
     "agencia": "A-House (ref. 02079BR)",
     "url": "https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-calefaccion-trastero-ascensor/191473041/d",
-    "visto": "2026-12-21",
+    "visto": "2026-12-22",
     "publicat": "2026-11-23",
     "extras": [
       "Doble orientació est-oest",
@@ -668,7 +594,7 @@ window.PISOS = [
     "portal": "yaencontre · fotocasa · habitaclia",
     "agencia": "A-House (ref. 02082BDR)",
     "url": "https://www.yaencontre.com/venta/piso/inmueble-63305-113177259",
-    "visto": "2026-12-21",
+    "visto": "2026-12-22",
     "publicat": "2026-11-23",
     "extras": [
       "Terrassa gran",
@@ -790,7 +716,7 @@ window.PISOS = [
     "portal": "yaencontre · fotocasa · habitaclia",
     "agencia": "All4Flat (ref. 003657)",
     "url": "https://www.yaencontre.com/venta/piso/inmueble-51565-111548565",
-    "visto": "2026-12-21",
+    "visto": "2026-12-22",
     "publicat": "2026-05-22",
     "extras": [
       "Balcó",
@@ -859,7 +785,7 @@ window.PISOS = [
     "portal": "idealista",
     "agencia": "BOMMAIN (ref. BM-516V)",
     "url": "https://www.idealista.com/inmueble/112685904/",
-    "visto": "2026-12-21",
+    "visto": "2026-12-22",
     "extras": [
       "Aire condicionat",
       "Calefacció de gas natural",
@@ -934,7 +860,7 @@ window.PISOS = [
     "portal": "idealista",
     "agencia": "AB Asesor Inmobiliario (ref. 25/26)",
     "url": "https://www.idealista.com/inmueble/113031553/",
-    "visto": "2026-12-21",
+    "visto": "2026-12-22",
     "extras": [
       "Terrassa",
       "Dos ascensors",
@@ -1008,7 +934,7 @@ window.PISOS = [
     "portal": "idealista",
     "agencia": "JFont Gestió de Patrimoni (ref. 2742)",
     "url": "https://www.idealista.com/inmueble/111998510/",
-    "visto": "2026-12-21",
+    "visto": "2026-12-22",
     "extras": [
       "Balcó",
       "Pàrquing gran inclòs",
@@ -1081,7 +1007,7 @@ window.PISOS = [
       "https://media.yaencontre.com/img/photo/w1024/55761/55761-55269374-1442944865.jpg"
     ],
     "videos": [],
-    "visto": "2026-12-21",
+    "visto": "2026-12-22",
     "nou": "2026-12-20"
   },
   {
@@ -1158,7 +1084,7 @@ window.PISOS = [
     ],
     "planos": [],
     "videos": [],
-    "visto": "2026-12-21",
+    "visto": "2026-12-22",
     "nou": "2026-12-20"
   }
 ];
