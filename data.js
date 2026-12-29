@@ -5,7 +5,7 @@
 // fora: motiu pel qual el pis és fora de criteri (Xavi l'ha volgut veure igualment); es mostra encara que surti del marge.
 // approx: true = l'anunci no dona el carrer; el cercle marca la zona probable.
 window.BUSQUEDA = {
-  actualizado: "2026-12-27",
+  actualizado: "2026-12-29",
   // criterios: els fa servir la recerca diària. Es canvien des de «Criteris de recerca» a la web.
   criterios: { precioMax: 575000, m2Min: 120, hab: 4, banos: 2, plantaMin: 3, estado: "reformar", ascensor: true, exterior: false, terraza: true, parking: false,
     portales: ["idealista", "fotocasa", "habitaclia", "yaencontre"], zona: [[41.40134,2.16504],[41.39819,2.15813],[41.40186,2.15405],[41.40624,2.15015],[41.41019,2.14607],[41.41409,2.13736],[41.41087,2.12698],[41.40476,2.11856],[41.39664,2.11316],[41.38525,2.11127],[41.38985,2.132],[41.38905,2.13891],[41.38618,2.1435],[41.38802,2.15041],[41.3875,2.15444],[41.38702,2.15676],[41.39262,2.16444],[41.39742,2.17024]], notas: "" }
@@ -75,7 +75,7 @@ window.PISOS = [
     "planos": [
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/86/1e/54/1482382840.jpg"
     ],
-    "visto": "2026-12-27",
+    "visto": "2026-12-29",
     "nou": "2026-12-19"
   },
   {
@@ -146,7 +146,7 @@ window.PISOS = [
     "planos": [
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/1e/87/89/1488579970.jpg"
     ],
-    "visto": "2026-12-27",
+    "visto": "2026-12-29",
     "nou": "2026-12-19"
   },
   {
@@ -199,7 +199,7 @@ window.PISOS = [
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/0c/0b/5f/1481969709.jpg"
     ],
     "planos": [],
-    "visto": "2026-12-27",
+    "visto": "2026-12-29",
     "nou": "2026-12-19"
   },
   {
@@ -268,7 +268,7 @@ window.PISOS = [
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/1e/20/ca/1384384096.jpg"
     ],
     "planos": [],
-    "visto": "2026-12-27",
+    "visto": "2026-12-29",
     "nou": "2026-12-19"
   },
   {
@@ -308,7 +308,7 @@ window.PISOS = [
     "planos": [
       "https://img4.idealista.com/blur/WEB_DETAIL_TOP-L-L/0/id.pro.es.image.master/28/19/b2/1460548583.jpg"
     ],
-    "visto": "2026-12-27",
+    "visto": "2026-12-29",
     "nou": "2026-12-19"
   },
   {
@@ -365,7 +365,7 @@ window.PISOS = [
     "portal": "yaencontre · fotocasa · habitaclia",
     "agencia": "Carolina Martí (ref. CM1581)",
     "url": "https://www.yaencontre.com/venta/piso/inmueble-59915-100443050",
-    "visto": "2026-12-27",
+    "visto": "2026-12-29",
     "actualitzat": "2026-11-20",
     "extras": [
       "3 banys",
@@ -389,71 +389,6 @@ window.PISOS = [
       {
         "tipus": "tour",
         "url": "https://my.matterport.com/show/?m=vBny29ikQkf"
-      }
-    ]
-  },
-  {
-    "id": "ya-59915-113177081",
-    "fotos": [
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536553867.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536553868.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536553869.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549931.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549933.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549934.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549935.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549936.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549937.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549938.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549939.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549940.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549941.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549942.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549943.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549944.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549945.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549946.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549947.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549948.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549949.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549950.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549951.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536549952.jpg",
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1536976742.jpg"
-    ],
-    "planos": [
-      "https://media.yaencontre.com/img/photo/w1024/59915/59915-57959208-1539736617.jpg"
-    ],
-    "titulo": "Av. República Argentina, per reformar, amb pàrquing a la finca",
-    "precio": 585000,
-    "m2": 121,
-    "hab": 4,
-    "banos": 2,
-    "planta": 3,
-    "exterior": true,
-    "ascensor": true,
-    "reformar": true,
-    "zona": "Av. de la República Argentina, el Putxet (al costat de la Pl. Lesseps)",
-    "lat": 41.4078,
-    "lon": 2.1476,
-    "approx": false,
-    "portal": "yaencontre · fotocasa · habitaclia",
-    "agencia": "Carolina Martí (ref. CM1714)",
-    "url": "https://www.yaencontre.com/venta/piso/inmueble-59915-113177081",
-    "visto": "2026-12-27",
-    "actualitzat": "2026-12-10",
-    "extras": [
-      "Plaça de pàrquing a la finca",
-      "Assolellat",
-      "Vistes obertes",
-      "Planta quadrada"
-    ],
-    "descripcion": "Pis exterior i assolellat amb vistes obertes, quatre dormitoris i dos banys, planta quadrada amb les peces exteriors al carrer. Pàrquing a la mateixa finca.",
-    "nota": "Compleix gairebé tot: per reformar, 121 m², 3a planta, exterior i amb ascensor. Només falla per 10.000 € de preu i perquè queda uns 200 m al nord de la zona.",
-    "videos": [
-      {
-        "tipus": "tour",
-        "url": "https://my.matterport.com/show/?m=z4SUAfoCX52"
       }
     ]
   },
@@ -516,7 +451,7 @@ window.PISOS = [
     "portal": "fotocasa · habitaclia",
     "agencia": "A-House (ref. 02079BR)",
     "url": "https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-calefaccion-trastero-ascensor/191473041/d",
-    "visto": "2026-12-27",
+    "visto": "2026-12-29",
     "publicat": "2026-11-23",
     "extras": [
       "Doble orientació est-oest",
@@ -594,7 +529,7 @@ window.PISOS = [
     "portal": "yaencontre · fotocasa · habitaclia",
     "agencia": "A-House (ref. 02082BDR)",
     "url": "https://www.yaencontre.com/venta/piso/inmueble-63305-113177259",
-    "visto": "2026-12-27",
+    "visto": "2026-12-29",
     "publicat": "2026-11-23",
     "extras": [
       "Terrassa gran",
@@ -716,7 +651,7 @@ window.PISOS = [
     "portal": "yaencontre · fotocasa · habitaclia",
     "agencia": "All4Flat (ref. 003657)",
     "url": "https://www.yaencontre.com/venta/piso/inmueble-51565-111548565",
-    "visto": "2026-12-27",
+    "visto": "2026-12-29",
     "publicat": "2026-05-22",
     "extras": [
       "Balcó",
@@ -785,7 +720,7 @@ window.PISOS = [
     "portal": "idealista",
     "agencia": "BOMMAIN (ref. BM-516V)",
     "url": "https://www.idealista.com/inmueble/112685904/",
-    "visto": "2026-12-27",
+    "visto": "2026-12-29",
     "extras": [
       "Aire condicionat",
       "Calefacció de gas natural",
@@ -860,7 +795,7 @@ window.PISOS = [
     "portal": "idealista",
     "agencia": "AB Asesor Inmobiliario (ref. 25/26)",
     "url": "https://www.idealista.com/inmueble/113031553/",
-    "visto": "2026-12-27",
+    "visto": "2026-12-29",
     "extras": [
       "Terrassa",
       "Dos ascensors",
@@ -934,7 +869,7 @@ window.PISOS = [
     "portal": "idealista",
     "agencia": "JFont Gestió de Patrimoni (ref. 2742)",
     "url": "https://www.idealista.com/inmueble/111998510/",
-    "visto": "2026-12-27",
+    "visto": "2026-12-29",
     "extras": [
       "Balcó",
       "Pàrquing gran inclòs",
@@ -1007,7 +942,7 @@ window.PISOS = [
       "https://media.yaencontre.com/img/photo/w1024/55761/55761-55269374-1442944865.jpg"
     ],
     "videos": [],
-    "visto": "2026-12-27",
+    "visto": "2026-12-29",
     "nou": "2026-12-20"
   },
   {
@@ -1084,7 +1019,71 @@ window.PISOS = [
     ],
     "planos": [],
     "videos": [],
-    "visto": "2026-12-27",
+    "visto": "2026-12-29",
     "nou": "2026-12-20"
+  },
+  {
+    "id": "id-113383132",
+    "titulo": "Nil Fabra (Vila de Gràcia), 1a planta per reformar",
+    "precio": 550000,
+    "m2": 126,
+    "hab": 4,
+    "banos": 2,
+    "planta": 1,
+    "exterior": true,
+    "ascensor": true,
+    "reformar": true,
+    "terraza": null,
+    "zona": "Carrer de Nil Fabra, Vila de Gràcia",
+    "lat": 41.40489,
+    "lon": 2.1519635,
+    "approx": true,
+    "portal": "idealista · fotocasa · yaencontre",
+    "agencia": "Abarca",
+    "url": "https://www.idealista.com/inmueble/113383132/",
+    "extras": [
+      "Orientació sud",
+      "Pati interior de 8 m²",
+      "4 habitacions dobles",
+      "Calefacció de gas"
+    ],
+    "descripcion": "Pis de 126 m² (112 útils) per reformar, gairebé tot exterior i orientat a sud. 4 habitacions dobles, 2 banys amb dutxa, saló-menjador de 26 m² i pati interior d'uns 8 m². Primera planta amb ascensor i calefacció de gas.",
+    "nota": "Punts forts: preu baix per la superfície (4.365 €/m²), 4 habitacions dobles, 2 banys, orientació sud, ascensor i per reformar al gust. Punts febles: és una 1a planta, l'anunci no esmenta terrassa ni balcó (només un pati interior) i no té plànol. Ubicació aproximada, al límit de la zona.",
+    "publicat": "2026-12-28",
+    "fotos": [
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704740.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704741.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704742.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704743.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704744.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704745.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704746.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704747.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704748.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704749.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704750.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704751.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704752.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704753.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704754.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704755.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704756.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704757.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704758.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704759.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704760.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704761.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704762.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704763.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704764.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704765.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704766.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704767.jpg",
+      "https://media.yaencontre.com/img/photo/w1024/59952/59952-58091712-1542704768.jpg"
+    ],
+    "planos": [],
+    "videos": [],
+    "visto": "2026-12-29",
+    "nou": "2026-12-29"
   }
 ];
