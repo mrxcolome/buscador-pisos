@@ -419,7 +419,7 @@ function render(){
   const marge=p=>!!fora(p)||!!p.mio||p.precio<=f.precio*1.1&&p.m2>=f.m2*0.9&&p.hab>=f.hab*0.9&&p.banos>=f.ban*0.9&&foraZona(p.lat,p.lon)<=MARGE_ZONA&&!no('ascensor',p)&&!no('exterior',p)&&!no('terraza',p);
   const vis=buit?[]:all().filter(marge);
   // ordre de la llista: primer els preferits, després els nous, la resta, els «fora de criteri» i, al final, els descartats
-  const rang=p=>esFav(p.id)?0:esDesc(p.id)?4:fora(p)?3:esNou(p)?1:2;
+  const rang=p=>esDesc(p.id)?4:esNou(p)?0:esFav(p.id)?1:fora(p)?3:2;
   const rows=vis.map(p=>({p,s:score(p,f)})).filter(({s})=>showAll||s.all)
     .sort((a,b)=>(rang(a.p)-rang(b.p))||String(dataOrd(b.p)).localeCompare(String(dataOrd(a.p)))||(a.p.precio-b.p.precio));
   MK={};rows.forEach(({p,s})=>{
